@@ -11,6 +11,9 @@ on:
 
 permissions:
   contents: write
+  # To dispatch the deploy below. A push made with GITHUB_TOKEN does not fire
+  # `push` workflows, so the deploy has to be asked for explicitly.
+  actions: write
 
 concurrency:
   group: sync-patches
@@ -61,3 +64,13 @@ jobs:
           git add src/data/patches.json
           git commit -m "Update kernel patch status"
           git push
+
+      # GitHub deliberately does not fire `push` workflows for a push made with
+      # GITHUB_TOKEN, to stop a workflow triggering itself for ever. The commit
+      # above is one of those, so without this the patch status lands in the
+      # repository and the published site never rebuilds from it.
+      - name: Publish the new status
+        if: steps.patches.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
