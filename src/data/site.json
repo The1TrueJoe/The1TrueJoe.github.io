@@ -1,16 +1,32 @@
 {
   "name": "Joseph Telaak",
   "shortName": "Joseph Telaak",
-  "role": "Computer Engineer",
-  "lede": "Chief Executive Officer at Parkeze. I build things from PCB design and bare-metal firmware all the way up to distributed backend systems.",
+  "role": "Chief Executive Officer",
+  "lede": "I build things from PCB design and bare-metal firmware all the way up to distributed backend systems.",
+  "companies": [
+    {
+      "name": "Parkeze",
+      "url": "https://parkeze.com",
+      "logo": "/assets/brand/parkeze.png",
+      "height": 52
+    },
+    {
+      "name": "Pulzr",
+      "url": "https://pulzr.net",
+      "mark": "/assets/brand/pulzr-mark.svg",
+      "logo": "/assets/brand/pulzr-wordmark.svg",
+      "height": 21,
+      "markHeight": 30
+    }
+  ],
   "now": {
     "label": "Now",
-    "statement": "Building ultra-low-power parking sensors and the cloud that reads them, as CEO of Parkeze."
+    "statement": "Building ultra-low-power parking sensors and the cloud that reads them, as CEO of Parkeze and Pulzr."
   },
   "contact": {
     "heading": "Let's talk",
-    "blurb": "Hardware, firmware, or the cloud behind it — happy to get into the details.",
-    "email": "jttelaak04@gmail.com",
+    "blurb": "Hardware, firmware, or the cloud behind it \u2014 happy to get into the details.",
+    "email": "joseph@telaak.dev",
     "github": "https://github.com/The1TrueJoe",
     "linkedin": "https://www.linkedin.com/in/jtelaak/",
     "resume": "https://telaak.dev/The1TrueJoe/resume.pdf"

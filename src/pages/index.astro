@@ -17,7 +17,6 @@ type Entry = Record<string, string | string[] | undefined>;
 const sections = resumeData.sections as Record<string, Entry[] | undefined>;
 const at = (name: string) => sections[name] ?? [];
 const list = (value: string | string[] | undefined) => (Array.isArray(value) ? value : []);
-const text = (value: string | string[] | undefined) => (typeof value === "string" ? value : "");
 
 const experience = at("experience");
 const education = at("education");
@@ -68,20 +67,63 @@ for (let i = 0; i < work.length; i++) {
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
-/** Spelled out, to sit as a label rather than a statistic. */
-const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-  "eleven", "twelve"];
-const count = WORDS[work.length] ?? String(work.length);
+
+/** The companies I run, shown as their own marks rather than set as text. */
+type Company = {
+  name: string;
+  url: string;
+  logo: string;
+  mark?: string;
+  height: number;
+  markHeight?: number;
+};
+const companies = site.companies as Company[];
+
+/** The hero shows the companies as marks, so the crawler gets them in words. */
+const description = `${site.role} at ${companies.map((c) => c.name).join(" and ")}. ${site.lede}`;
 
 ---
 
-<Base title={site.name} description={site.lede} current="work">
+<Base title={site.name} description={description} current="work">
   <section class="hero" id="top">
-    <div class="eyebrow hero__eyebrow">{site.role}</div>
     <h1 class="hero__name">
       {site.name.split(" ").map((part, i) => (i === 0 ? part.toUpperCase() : [<br />, part.toUpperCase()]))}
     </h1>
     <p class="hero__lede">{site.lede}</p>
+
+    <div class="hero__roles">
+      <div class="overline text-muted">{site.role} at</div>
+      <div class="brands">
+        {
+          companies.map((company) => (
+            <a
+              class="brand"
+              href={company.url}
+              target="_blank"
+              rel="noopener"
+              aria-label={company.name}
+            >
+              {company.mark && (
+                <img
+                  class="brand__mark"
+                  src={company.mark}
+                  alt=""
+                  style={`--brand-h: ${company.markHeight ?? company.height}px`}
+                  loading="eager"
+                />
+              )}
+              <img
+                class="brand__logo"
+                src={company.logo}
+                alt={company.name}
+                style={`--brand-h: ${company.height}px`}
+                loading="eager"
+              />
+            </a>
+          ))
+        }
+      </div>
+    </div>
     <div class="actions">
       <a class="btn btn-primary" href="#work">See the work ↓</a>
       <a class="btn btn-secondary" href={site.contact.github} target="_blank" rel="noopener">GitHub</a>
@@ -93,7 +135,6 @@ const count = WORDS[work.length] ?? String(work.length);
   <section class="section" id="work">
     <div class="section-head">
       <h2>SELECTED WORK</h2>
-      <div class="overline text-muted">{count} {work.length === 1 ? "project" : "projects"}</div>
     </div>
 
     {

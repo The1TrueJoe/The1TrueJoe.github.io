@@ -1,0 +1,258 @@
+---
+import { render } from "astro:content";
+
+import Base from "@layouts/Base.astro";
+import shop from "@data/shop.json";
+import { getProducts, money, skuOf, displayName } from "@lib/shop";
+import { jsonLd } from "@lib/jsonld";
+
+export async function getStaticPaths() {
+  const products = await getProducts();
+  return products.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const variants = data.variants.map((variant) => ({
+  ...variant,
+  sku: skuOf(entry.id, variant.label),
+  buyable: !variant.soldOut,
+}));
+
+/* The first variant that can actually be bought is the one selected on arrival,
+   so the default choice is never a dead button. */
+const initial = Math.max(0, variants.findIndex((variant) => variant.buyable));
+const addonSku = data.addon ? skuOf(entry.id, "addon") : null;
+
+/* A product every configuration of which is sold out still gets a page — it
+   just points at Contact instead of a dead buy button. */
+const purchasable = variants.some((variant) => variant.buyable);
+
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: data.title,
+  description: data.blurb,
+  category: data.category,
+  ...(data.image ? { image: new URL(data.image, Astro.site).href } : {}),
+  brand: { "@type": "Brand", name: "openHC" },
+  offers: variants.map((variant) => ({
+    "@type": "Offer",
+    name: variant.label,
+    price: variant.price,
+    priceCurrency: shop.currency,
+    url: new URL(`/shop/${entry.id}`, Astro.site).href,
+    availability: variant.soldOut
+      ? "https://schema.org/OutOfStock"
+      : "https://schema.org/InStock",
+  })),
+};
+---
+
+<Base title={data.title} description={data.blurb} type="article" current="shop">
+  <nav class="shop-breadcrumb" aria-label="Breadcrumb">
+    <a href="/shop">Shop</a> <span class="text-muted">/ {data.title}</span>
+  </nav>
+
+  {/* The single-configuration case renders no option buttons, so the page's one
+      SKU rides on the section itself for the script to find. */}
+  <section
+    class="product"
+    data-product
+    data-initial={initial}
+    data-sku={variants[initial].sku}
+    data-price={variants[initial].price}
+  >
+    <div class="product__media">
+      <div class="product__frame grayscale">
+        {
+          data.image ? (
+            <img src={data.image} alt={data.imageAlt ?? data.title} />
+          ) : (
+            <span class="product-card__placeholder">{displayName(entry)}</span>
+          )
+        }
+      </div>
+      {
+        data.gallery.length > 0 && (
+          <div class="product__gallery">
+            {data.gallery.slice(0, 2).map((shot) => (
+              <div class="product__frame grayscale">
+                <img src={shot.image} alt={shot.alt ?? data.title} loading="lazy" />
+              </div>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <div class="product__buy">
+      <div class="eyebrow">{data.kicker}</div>
+      <h1>{data.title.toUpperCase()}</h1>
+      <p class="product__blurb">{data.blurb}</p>
+
+      <div class="product__pricebar">
+        <div class="product__price" data-price-label>{money(variants[initial].price)}</div>
+        <div class="eyebrow">{data.stockLabel}</div>
+      </div>
+
+      {
+        variants.length > 1 && (
+          <div class="product__block">
+            <div class="eyebrow">Configuration</div>
+            <div class="product__options">
+              {variants.map((variant, index) => (
+                <button
+                  type="button"
+                  class="product__option"
+                  data-variant
+                  data-sku={variant.sku}
+                  data-price={variant.price}
+                  data-buyable={String(variant.buyable)}
+                  aria-pressed={index === initial ? "true" : "false"}
+                  disabled={variant.soldOut}
+                >
+                  <span class="product__option-label">{variant.label}</span>
+                  <span>{variant.soldOut ? "Sold out" : money(variant.price)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )
+      }
+
+      {
+        data.addon && addonSku && (
+          <div class="product__block">
+            <div class="eyebrow">Add-on</div>
+            <button
+              type="button"
+              class="product__addon"
+              data-addon
+              data-sku={addonSku}
+              data-price={data.addon.price}
+              aria-pressed="false"
+            >
+              <span>
+                <span class="product__option-label">{data.addon.label}</span>
+                {data.addon.note && <span class="product__addon-note">{data.addon.note}</span>}
+              </span>
+              <span class="product__option-label">+{money(data.addon.price)}</span>
+            </button>
+          </div>
+        )
+      }
+
+      <div class="actions product__actions">
+        {
+          purchasable ? (
+            <>
+              <button type="button" class="btn btn-primary" data-add>
+                Add to cart, <span data-total-label>{money(variants[initial].price)}</span>
+              </button>
+              <a class="btn btn-secondary" href="/shop/cart">
+                Go to cart
+              </a>
+            </>
+          ) : (
+            <a class="btn btn-primary" href="/#contact">
+              Ask about this →
+            </a>
+          )
+        }
+      </div>
+      <p class="product__added" data-added hidden>Added to your cart.</p>
+
+      {
+        data.specs.length > 0 && (
+          <div class="product__block table-scroll">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Spec</th>
+                  <th>{displayName(entry)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.specs.map((spec) => (
+                  <tr>
+                    <td class="product__spec-key">{spec.k}</td>
+                    <td>{spec.v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+      }
+
+      <p class="product__disclaimer">{data.disclaimer ?? shop.disclaimer}</p>
+    </div>
+  </section>
+
+  <div class="prose product__prose">
+    <Content />
+  </div>
+
+  <nav class="article-nav">
+    <a class="btn btn-secondary" href="/shop">← All products</a>
+  </nav>
+
+  <script type="application/ld+json" set:html={jsonLd(productSchema)} is:inline />
+</Base>
+
+<script>
+  import { add, money } from "@scripts/cart";
+
+  const root = document.querySelector<HTMLElement>("[data-product]");
+  if (root) {
+    const variants = [...root.querySelectorAll<HTMLButtonElement>("[data-variant]")];
+    const addon = root.querySelector<HTMLButtonElement>("[data-addon]");
+    const priceLabel = root.querySelector<HTMLElement>("[data-price-label]");
+    const totalLabel = root.querySelector<HTMLElement>("[data-total-label]");
+    const addButton = root.querySelector<HTMLButtonElement>("[data-add]");
+    const added = root.querySelector<HTMLElement>("[data-added]");
+
+    /* With a single configuration there are no buttons to read the choice from,
+       so the page's one SKU comes off the add button's own dataset instead. */
+    const single = variants.length === 0;
+    let chosen = variants[Number(root.dataset.initial ?? 0)] ?? null;
+
+    const price = (el: HTMLElement | null) => Number(el?.dataset.price ?? 0);
+    const addonOn = () => addon?.getAttribute("aria-pressed") === "true";
+
+    function paint() {
+      const base = single ? Number(root!.dataset.price ?? 0) : price(chosen);
+      if (priceLabel && !single) priceLabel.textContent = money(base);
+      if (totalLabel) totalLabel.textContent = money(base + (addonOn() ? price(addon) : 0));
+      for (const button of variants) {
+        button.setAttribute("aria-pressed", String(button === chosen));
+      }
+      if (addButton) addButton.disabled = !single && chosen?.dataset.buyable !== "true";
+    }
+
+    for (const button of variants) {
+      button.addEventListener("click", () => {
+        chosen = button;
+        paint();
+      });
+    }
+
+    addon?.addEventListener("click", () => {
+      addon.setAttribute("aria-pressed", String(!addonOn()));
+      paint();
+    });
+
+    addButton?.addEventListener("click", () => {
+      const sku = chosen?.dataset.sku ?? root.dataset.sku;
+      if (!sku) return;
+      add(sku);
+      if (addonOn() && addon?.dataset.sku) add(addon.dataset.sku);
+      added?.removeAttribute("hidden");
+    });
+
+    paint();
+  }
+</script>

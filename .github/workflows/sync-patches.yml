@@ -1,0 +1,59 @@
+name: Sync kernel patches
+
+# Where my kernel patches stand changes without anything happening in this
+# repository: a maintainer applies one, linux-next picks it up, a release is
+# tagged. So this runs on a clock rather than on a push, and the commit it makes
+# is what triggers the ordinary Pages deploy.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-patches
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      # The bare clones are the entire cost of this job — without the cache it
+      # re-clones mainline and linux-next every morning. The run_id key never
+      # hits, which is deliberate: it always restores the newest prefix match
+      # and then saves a fresh entry, so the cache keeps moving forward.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .cache/kernel-patch-tracker
+          key: kernel-patches-${{ github.run_id }}
+          restore-keys: kernel-patches-
+
+      - uses: The1TrueJoe/kernel-patch-tracker@475cc8a22e0e722492ab5b6ca1224d71eb61a0f1 # v0.1.1
+        id: patches
+        with:
+          authors: joseph@telaak.dev
+          trees: |
+            mainline
+            linux-next
+            net
+            net-next
+            iwl-next
+            iio
+            asoc
+            drm-misc
+          output: src/data/patches.json
+
+      # `changed` ignores the timestamp, so a day where nothing moved makes no
+      # commit and rebuilds nothing.
+      - name: Commit the new status
+        if: steps.patches.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/patches.json
+          git commit -m "Update kernel patch status"
+          git push

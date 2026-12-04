@@ -1,0 +1,64 @@
+name: Deploy checkout Worker
+
+# Only when the Worker itself changes. The site deploys on every push to main,
+# but the Worker is unrelated to content — a note or a product does not need it
+# redeployed, and the catalog it validates against is fetched at request time
+# rather than baked in.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "worker/**"
+      - ".github/workflows/deploy-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      # `ci`, not `install`: this job holds the live Stripe key, so the
+      # dependency tree it runs must be the one in the lockfile and not whatever
+      # the registry resolves to today.
+      - name: Install Wrangler
+        working-directory: worker
+        run: npm ci
+
+      # The attack suite gates the deploy: origin handling, the bounds, and the
+      # guarantee that a price in the request body never reaches Stripe. It is
+      # hermetic — no credentials, no network — so there is no reason to skip it.
+      - name: Test
+        working-directory: worker
+        run: npm test
+
+      # Actions are pinned to commit SHAs, not floating tags. This step has
+      # STRIPE_SECRET_KEY in its environment, so a tag repointed at malicious
+      # code in a third-party action would be a direct key disclosure. A SHA
+      # cannot be repointed.
+      #
+      # `secrets` pushes the named secrets to the Worker as part of the deploy,
+      # so the Stripe key only ever exists in GitHub's secret store and in
+      # Cloudflare — never on a laptop, never in the repository, and never in
+      # the log (the action masks it, and it is passed by name, not by value).
+      - uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          secrets: |
+            STRIPE_SECRET_KEY
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}

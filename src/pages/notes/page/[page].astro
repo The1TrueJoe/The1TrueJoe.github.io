@@ -1,0 +1,36 @@
+---
+import Base from "@layouts/Base.astro";
+import NoteList from "@components/NoteList.astro";
+import Pager from "@components/Pager.astro";
+import { getNotes, PAGE_SIZE } from "@lib/notes";
+
+/* Page one is /notes itself, so this only generates two onwards — there is no
+   /notes/page/1 to compete with it for the same content. */
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  const total = Math.ceil(notes.length / PAGE_SIZE);
+
+  return Array.from({ length: Math.max(0, total - 1) }, (_, index) => {
+    const page = index + 2;
+    return {
+      params: { page: String(page) },
+      props: { page, total, notes: notes.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) },
+    };
+  });
+}
+
+const { page, total, notes } = Astro.props;
+const description = `Notes on hardware, firmware, and the systems behind them — page ${page}.`;
+---
+
+<Base title={`Notes — page ${page}`} description={description} current="notes">
+  <section class="article-head">
+    <div class="eyebrow" style="margin-bottom: 20px">Writing — page {page} of {total}</div>
+    <h1>NOTES</h1>
+  </section>
+
+  <section style="padding-top: 40px">
+    <NoteList notes={notes} />
+    <Pager current={page} total={total} base="/notes" />
+  </section>
+</Base>

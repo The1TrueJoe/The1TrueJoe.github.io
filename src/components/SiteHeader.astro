@@ -6,7 +6,7 @@ import site from "@data/site.json";
  * landing page; `current` marks the section this page belongs to.
  */
 interface Props {
-  current?: "work" | "resume" | "notes";
+  current?: "work" | "resume" | "kernel" | "notes" | "shop";
 }
 
 const { current } = Astro.props;
@@ -14,7 +14,9 @@ const { current } = Astro.props;
 const links = [
   { href: "/#work", label: "Work", key: "work" },
   { href: "/#resume", label: "Résumé", key: "resume" },
+  { href: "/kernel", label: "Kernel", key: "kernel" },
   { href: "/notes", label: "Notes", key: "notes" },
+  { href: "/shop", label: "Shop", key: "shop" },
   { href: "/#contact", label: "Contact", key: "contact" },
 ];
 ---
@@ -34,14 +36,30 @@ const links = [
           </a>
         ))
       }
-      <a
-        class="btn btn-primary"
-        href={site.contact.resume}
-        target="_blank"
-        rel="noopener"
-      >
+      <a class="btn btn-primary" href={site.contact.resume} target="_blank" rel="noopener">
         RESUME PDF ↓
+      </a>
+      {/* Hidden until the cart has something in it, so a first-time visitor is
+          not shown an empty cart they never opened. */}
+      <a class="btn btn-secondary site-nav__cart" href="/shop/cart" data-cart-link hidden>
+        CART (<span data-cart-badge>0</span>)
       </a>
     </nav>
   </div>
 </header>
+
+<script>
+  import { count, onChange } from "@scripts/cart";
+
+  const link = document.querySelector<HTMLElement>("[data-cart-link]");
+  const badge = document.querySelector<HTMLElement>("[data-cart-badge]");
+
+  function paint() {
+    const total = count();
+    if (badge) badge.textContent = String(total);
+    if (link) link.hidden = total === 0;
+  }
+
+  onChange(paint);
+  paint();
+</script>

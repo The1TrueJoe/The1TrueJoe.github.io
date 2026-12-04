@@ -22,7 +22,7 @@ const { title, summary, tags, image, imageAlt } = entry.data;
 
 {
   image && (
-    <figure class="frame grayscale">
+    <figure class="frame">
       <img src={image} alt={imageAlt ?? title} loading="lazy" decoding="async" />
     </figure>
   )

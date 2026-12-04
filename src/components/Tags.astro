@@ -3,18 +3,29 @@ interface Props {
   items: string[];
   /** `accent` is reserved for the one tag that names the thing itself. */
   variant?: "outline" | "accent" | "neutral";
+  /** Prefix that turns each tag into a link to its archive — `/notes/tags`.
+      Left off, tags stay plain labels, which is what a writeup wants. */
+  hrefBase?: string;
   class?: string;
 }
 
-const { items, variant = "outline", class: className } = Astro.props;
+import { tagSlug } from "@lib/notes";
+
+const { items, variant = "outline", hrefBase, class: className } = Astro.props;
 ---
 
 {
   items.length > 0 && (
     <div class:list={["tags", className]}>
-      {items.map((item) => (
-        <span class:list={["tag", `tag-${variant}`]}>{item}</span>
-      ))}
+      {items.map((item) =>
+        hrefBase ? (
+          <a class:list={["tag", `tag-${variant}`]} href={`${hrefBase}/${tagSlug(item)}`}>
+            {item}
+          </a>
+        ) : (
+          <span class:list={["tag", `tag-${variant}`]}>{item}</span>
+        )
+      )}
     </div>
   )
 }

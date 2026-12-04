@@ -1,0 +1,21 @@
+{
+  "heading": "SHOP",
+  "lede": "Boards, kits and mail-in work from the openHC project. Small runs, sourced and flashed once you order.",
+  "currency": "USD",
+  "checkoutEndpoint": "",
+  "shipping": {
+    "heading": "Shipping & returns",
+    "blurb": "Boards are sourced, flashed and tested once you order, so lead time is quoted by email rather than promised here. US addresses only. Thirty days to send anything back, unmodified. Hobbyist hardware, sold without warranty.",
+    "note": "Shipping and tax are calculated by Stripe at checkout."
+  },
+  "disclaimer": "Hobbyist hardware, sold without warranty. Firmware and board files are MIT licensed.",
+  "emptyCart": "Nothing in the cart yet.",
+  "comparison": {
+    "heading": "Compare the boards",
+    "columns": ["SoC", "Zones", "Ports", "Restore", "Home Assistant"]
+  },
+  "thanks": {
+    "heading": "ORDER PLACED",
+    "blurb": "Stripe has emailed you a receipt. I'll follow up from joseph@telaak.dev with a lead time once the boards are sourced."
+  }
+}

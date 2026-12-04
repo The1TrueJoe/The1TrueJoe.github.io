@@ -3,46 +3,40 @@
   "note": "No writeup yet",
   "projects": [
     {
+      "name": "PiSwitch",
+      "description": "A 7-port managed network switch built around a Raspberry Pi CM4 — custom controller board, a web UI for VLAN management, and out-of-band management over a dedicated serial console.",
+      "tags": ["Python", "React", "KiCad", "Linux", "iptables"],
+      "repo": ""
+    },
+    {
+      "name": "Pick-n-Place Machine",
+      "description": "A desktop PCB component placer built from aluminum extrusion — Marlin for motion control, OpenPNP for feeders, fiducials and vision-corrected placement.",
+      "tags": ["Marlin", "OpenPNP", "KiCad", "C++"],
+      "repo": ""
+    },
+    {
+      "name": "LLM Voice Assistant",
+      "description": "A far-field mic array with an XMOS DSP for beamforming and noise cancellation. Zephyr on an i.MX RT as the main controller, an ESP32 as the Wi-Fi NIC, OTA firmware for all three chips, and real-time audio streamed into an LLM pipeline.",
+      "tags": ["Zephyr RTOS", "C", "XMOS", "ESP-IDF", "KiCad"],
+      "repo": ""
+    },
+    {
+      "name": "Agentic Audio Streamer",
+      "description": "A multi-room audio system using a SigmaDSP for crossover and room correction, PCM DACs, and a Raspberry Pi CM5 for control — Spotify Connect plus a REST API so an agent can drive the house instead of an app.",
+      "tags": ["Python", "SigmaDSP", "Raspberry Pi", "Spotify SDK", "KiCad"],
+      "repo": ""
+    },
+    {
+      "name": "RISC-V CPU",
+      "description": "A pipelined RV32I implementation on an FPGA, written from scratch in SystemVerilog, with hazard handling and a GPIO peripheral so the core drives real pins rather than only passing a testbench.",
+      "tags": ["SystemVerilog", "Quartus", "FPGA", "RISC-V"],
+      "repo": ""
+    },
+    {
       "name": "Multi-Core Nios II Image Scaler",
       "description": "Multi-core Nios II image scaler on an FPGA with a custom DMA fabric, SDRAM frame buffering, and hardware-accelerated bilinear interpolation for real-time video.",
       "tags": ["Nios II", "Quartus", "FPGA", "SDRAM"],
       "repo": ""
-    },
-    {
-      "name": "sgx545-ce",
-      "description": "Linux driver for the Imagination PowerVR SGX545 GPU, as found in the Intel Atom CE5310. The graphics half of getting a modern kernel onto Control4 hardware.",
-      "tags": ["C", "Linux Kernel", "PowerVR"],
-      "repo": "https://github.com/The1TrueJoe/sgx545-ce"
-    },
-    {
-      "name": "t2i-zephyr",
-      "description": "Custom Zephyr firmware for the RTI T2i, a Zigbee and RF remote with no open toolchain of its own.",
-      "tags": ["Zephyr RTOS", "C", "Zigbee"],
-      "repo": "https://github.com/The1TrueJoe/t2i-zephyr"
-    },
-    {
-      "name": "openSpeakerPoint",
-      "description": "Custom Buildroot firmware for the 2006 Control4 SpeakerPoint, bringing a twenty-year-old in-wall speaker endpoint back under its owner's control.",
-      "tags": ["Buildroot", "C", "Linux"],
-      "repo": "https://github.com/The1TrueJoe/openSpeakerPoint"
-    },
-    {
-      "name": "CEC-Dongle",
-      "description": "An HDMI-CEC dongle for Control4, so a controller can drive displays that only speak CEC.",
-      "tags": ["C++", "HDMI-CEC", "PCB Design"],
-      "repo": "https://github.com/The1TrueJoe/CEC-Dongle"
-    },
-    {
-      "name": "access-controller",
-      "description": "An ESP32 access controller for my garage door, with logging and remote entry.",
-      "tags": ["ESP32", "C", "Access Control"],
-      "repo": "https://github.com/The1TrueJoe/access-controller"
-    },
-    {
-      "name": "keycloak-twilio-verify",
-      "description": "A Keycloak service provider for the Twilio Verify API, adding phone-based verification to an IAM that ships without it.",
-      "tags": ["Java", "Keycloak", "Twilio"],
-      "repo": "https://github.com/The1TrueJoe/keycloak-twilio-verify"
     }
   ]
 }

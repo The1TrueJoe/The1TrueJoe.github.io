@@ -1,0 +1,30 @@
+---
+import { displayName, priceLabel, type Product } from "@lib/shop";
+
+interface Props {
+  product: Product;
+  /** The three-up run at the top of the page prints larger and drops the blurb. */
+  featured?: boolean;
+}
+
+const { product, featured = false } = Astro.props;
+const { data } = product;
+---
+
+<a class:list={["product-card", featured && "product-card--featured"]} href={`/shop/${product.id}`}>
+  <div class="product-card__frame grayscale">
+    {
+      data.image ? (
+        <img src={data.image} alt={data.imageAlt ?? data.title} loading="lazy" decoding="async" />
+      ) : (
+        <span class="product-card__placeholder">{displayName(product)}</span>
+      )
+    }
+  </div>
+  <div class="product-card__body">
+    {!featured && <div class="eyebrow product-card__kicker">{data.kicker}</div>}
+    <span class="product-card__name">{displayName(product)}</span>
+    {!featured && <p class="product-card__blurb">{data.blurb}</p>}
+    <span class="product-card__price">{priceLabel(product)}</span>
+  </div>
+</a>

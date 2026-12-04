@@ -1,0 +1,30 @@
+---
+import Base from "@layouts/Base.astro";
+import NoteList from "@components/NoteList.astro";
+import { getNotes, getTags } from "@lib/notes";
+
+export async function getStaticPaths() {
+  const tags = await getTags(await getNotes());
+  return tags.map((tag) => ({ params: { tag: tag.slug }, props: { tag } }));
+}
+
+const { tag } = Astro.props;
+const count = tag.notes.length;
+const description = `${count} ${count === 1 ? "note" : "notes"} tagged ${tag.label}.`;
+---
+
+<Base title={`${tag.label} — Notes`} description={description} current="notes">
+  <section class="article-head">
+    <div class="eyebrow" style="margin-bottom: 20px">Tagged</div>
+    <h1>{tag.label.toUpperCase()}</h1>
+    <p class="article-head__lede">{description}</p>
+  </section>
+
+  <section style="padding-top: 40px">
+    <NoteList notes={tag.notes} />
+  </section>
+
+  <nav class="article-nav">
+    <a class="btn btn-secondary" href="/notes">← All notes</a>
+  </nav>
+</Base>

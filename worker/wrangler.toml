@@ -1,0 +1,23 @@
+name = "telaak-checkout"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+[vars]
+# The published catalog this validates against — the same file the cart page reads.
+CATALOG_URL = "https://telaak.dev/shop/catalog.json"
+# Only these origins may call the Worker. Production only — do NOT leave
+# http://localhost:4321 here, or any machine running a dev server on that port
+# can drive the live endpoint. Add it temporarily for `wrangler dev` and take it
+# back out. An empty value fails closed: the Worker refuses every request.
+ALLOWED_ORIGINS = "https://telaak.dev"
+SUCCESS_URL = "https://telaak.dev/shop/thanks"
+CANCEL_URL = "https://telaak.dev/shop/cart"
+SHIPPING_COUNTRIES = "US"
+# Comma-separated `shr_...` ids from the Stripe dashboard. Empty means Stripe
+# collects an address but charges nothing for postage.
+SHIPPING_RATE_IDS = ""
+
+# STRIPE_SECRET_KEY is deliberately absent. It is a secret, not a var, and it is
+# pushed to Cloudflare by .github/workflows/deploy-worker.yml from the GitHub
+# repository secret of the same name. For `wrangler dev`, put a *test* key in
+# worker/.dev.vars, which is git-ignored.

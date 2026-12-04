@@ -1,0 +1,152 @@
+---
+import Base from "@layouts/Base.astro";
+import ProductCard from "@components/ProductCard.astro";
+import shop from "@data/shop.json";
+import { getProducts, money, displayName } from "@lib/shop";
+import { jsonLd } from "@lib/jsonld";
+
+const products = await getProducts();
+const featured = products.filter((product) => product.data.featured);
+const boards = products.filter((product) => product.data.category === "boards");
+const services = products.filter((product) => product.data.category === "service");
+const shelf = products.filter((product) => product.data.category === "shelf");
+
+/* The comparison table only earns its place once there is something to compare,
+   and it prints the columns named in Site details rather than guessing them
+   from whichever board happens to be first. */
+const cell = (board: (typeof boards)[number], column: string) =>
+  board.data.compare.find((entry) => entry.k === column)?.v;
+
+const columns = shop.comparison.columns.filter((column) =>
+  boards.some((board) => cell(board, column))
+);
+const showComparison = boards.length > 1 && columns.length > 0;
+
+/* One JSON-LD list for the whole shop. Individual products carry their own
+   Product schema on their own pages; this is the collection Google reads. */
+const itemList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Shop",
+  itemListElement: products.map((product, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    url: new URL(`/shop/${product.id}`, Astro.site).href,
+    name: product.data.title,
+  })),
+};
+---
+
+<Base title="Shop" description={shop.lede} current="shop">
+  <section class="article-head">
+    <div class="eyebrow" style="margin-bottom: 20px">Hardware</div>
+    <h1>{shop.heading}</h1>
+    <p class="article-head__lede">{shop.lede}</p>
+  </section>
+
+  {
+    featured.length > 0 && (
+      <section class="shop-featured">
+        {featured.map((product) => (
+          <ProductCard product={product} featured />
+        ))}
+      </section>
+    )
+  }
+
+  {
+    boards.length > 0 && (
+      <section class="section">
+        <div class="section-head">
+          <h2>BOARDS</h2>
+        </div>
+        <div class="shop-grid">
+          {boards.map((product) => (
+            <ProductCard product={product} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    showComparison && (
+      <section class="section">
+        <div class="subhead">{shop.comparison.heading}</div>
+        <div class="table-scroll">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Board</th>
+                {columns.map((column) => (
+                  <th>{column}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {boards.map((board) => (
+                <tr>
+                  <td class="shop-compare__name">
+                    <a href={`/shop/${board.id}`}>{displayName(board)}</a>
+                  </td>
+                  {columns.map((column) => (
+                    <td>{cell(board, column) ?? "—"}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    services.map((service) => (
+      <section class="shop-service">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 14px">{service.data.kicker}</div>
+          <h3>{service.data.title}</h3>
+          <p>{service.data.blurb}</p>
+        </div>
+        <div class="shop-service__buy">
+          <div class="shop-service__price">{money(service.data.variants[0].price)}</div>
+          <div class="eyebrow">{service.data.stockLabel}</div>
+          <a class="btn btn-primary" href={`/shop/${service.id}`}>
+            What happens →
+          </a>
+        </div>
+      </section>
+    ))
+  }
+
+  {
+    shelf.length > 0 && (
+      <section class="section">
+        <div class="section-head">
+          <h2>ON THE SHELF</h2>
+        </div>
+        <div class="shop-grid">
+          {shelf.map((product) => (
+            <ProductCard product={product} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    products.length === 0 && (
+      <section class="section">
+        <p class="text-muted">Nothing for sale yet.</p>
+      </section>
+    )
+  }
+
+  <section class="shop-terms">
+    <div class="subhead">{shop.shipping.heading}</div>
+    <p>{shop.shipping.blurb}</p>
+  </section>
+
+  <script type="application/ld+json" set:html={jsonLd(itemList)} is:inline />
+</Base>

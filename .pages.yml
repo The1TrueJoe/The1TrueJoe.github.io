@@ -136,6 +136,164 @@ content:
         label: Note
         type: rich-text
 
+  - name: products
+    label: Shop products
+    type: collection
+    path: src/content/products
+    filename: "{fields.title}.md"
+    icon: shopping-bag
+    view:
+      fields: [order, title, category, stockLabel]
+      primary: title
+      sort: [order, title, category]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Name
+        type: string
+        required: true
+      - name: shortName
+        label: Short name
+        type: string
+        description: Used on the grid cards, where the full name would wrap. Optional.
+      - name: category
+        label: Category
+        type: select
+        default: boards
+        options:
+          values: [boards, service, shelf]
+        description: Boards get the comparison table; a service gets its own wide band.
+      - name: order
+        label: Order
+        type: number
+        required: true
+        options:
+          min: 1
+          step: 1
+        description: Position within its category.
+      - name: kicker
+        label: Kicker
+        type: string
+        required: true
+        description: The small red line above the name — openHC, Mail-in, Kit.
+      - name: blurb
+        label: Blurb
+        type: text
+        required: true
+        description: One or two sentences. Used on the card and as the page description.
+      - name: featured
+        label: Featured
+        type: boolean
+        default: false
+        description: Pulls it into the large run at the top of the shop.
+      - name: stockLabel
+        label: Stock label
+        type: string
+        default: In stock
+        description: Printed beside the price — In stock, Built to order, Sold out.
+      - name: image
+        label: Photograph
+        type: image
+      - name: imageAlt
+        label: Image alt text
+        type: string
+      - name: gallery
+        label: More shots
+        type: object
+        list:
+          max: 2
+        description: Up to two supporting photographs under the main one.
+        fields:
+          - name: image
+            label: Photograph
+            type: image
+            required: true
+          - name: alt
+            label: Alt text
+            type: string
+      - name: variants
+        label: Configurations
+        type: object
+        list:
+          min: 1
+        description: One row per buyable configuration. A product with one row shows no picker.
+        fields:
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: price
+            label: Price (USD)
+            type: number
+            required: true
+            options:
+              min: 1
+              step: 1
+            description: What the customer is charged. This is the only place it is set — there is nothing to change in Stripe.
+          - name: soldOut
+            label: Sold out
+            type: boolean
+            default: false
+      - name: addon
+        label: Add-on
+        type: object
+        description: An optional extra sold alongside — leave the label empty for none.
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: note
+            label: Note
+            type: text
+          - name: price
+            label: Price (USD)
+            type: number
+            options:
+              min: 0
+              step: 1
+      - name: specs
+        label: Specs
+        type: object
+        list: true
+        description: The spec table on the product page.
+        fields:
+          - name: k
+            label: Spec
+            type: string
+            required: true
+          - name: v
+            label: Value
+            type: string
+            required: true
+      - name: compare
+        label: Comparison row
+        type: object
+        list: true
+        description: Boards only. Each Column here must match one of the columns named in Shop settings, or the cell is ignored.
+        fields:
+          - name: k
+            label: Column
+            type: string
+            required: true
+          - name: v
+            label: Value
+            type: string
+            required: true
+      - name: disclaimer
+        label: Disclaimer
+        type: text
+        description: Overrides the shop-wide disclaimer for this product. Optional.
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Description
+        type: rich-text
+        description: The long description under the buy column.
+
 settings:
   content:
     - name: site
@@ -155,12 +313,52 @@ settings:
           label: Role
           type: string
           required: true
-          description: The small red line above the name in the hero.
+          description: The small label above the company marks in the hero — Chief Executive Officer.
         - name: lede
           label: Lede
           type: text
           required: true
           description: The opening paragraph, and the site's meta description.
+        - name: companies
+          label: Companies
+          type: object
+          list: true
+          description: Shown in the hero as their own marks. Heights are in pixels and set per brand so the wordmarks sit on a common optical line.
+          fields:
+            - name: name
+              label: Name
+              type: string
+              required: true
+              description: Used as the logo's alt text and in the page description.
+            - name: url
+              label: Website
+              type: string
+              required: true
+              pattern:
+                regex: "^https?://.+"
+                message: Must be a full URL starting with https://.
+            - name: logo
+              label: Wordmark
+              type: image
+              required: true
+            - name: height
+              label: Wordmark height (px)
+              type: number
+              required: true
+              options:
+                min: 8
+                step: 1
+            - name: mark
+              label: Logo mark
+              type: image
+              description: Optional. Drawn to the left of the wordmark, for brands whose lockup is two files.
+            - name: markHeight
+              label: Logo mark height (px)
+              type: number
+              description: Defaults to the wordmark height.
+              options:
+                min: 8
+                step: 1
         - name: now
           label: Now
           type: object
@@ -242,3 +440,69 @@ settings:
 # Edit the résumé, and this site follows within a minute. The résumé's own
 # "Selected Projects" list is deliberately not rendered — Selected Work and
 # Other projects cover that ground here.
+
+    - name: shop
+      label: Shop settings
+      type: file
+      path: src/data/shop.json
+      icon: shopping-cart
+      fields:
+        - name: heading
+          label: Heading
+          type: string
+        - name: lede
+          label: Lede
+          type: text
+        - name: currency
+          label: Currency
+          type: string
+          description: An ISO code — USD. Must be one your Stripe account can accept.
+        - name: checkoutEndpoint
+          label: Checkout endpoint
+          type: string
+          pattern:
+            regex: "^$|^https://.+"
+            message: The deployed Worker URL, starting with https://, or empty.
+          description: The checkout Worker's URL. Empty means the cart tells people to email instead. See worker/README.md.
+        - name: shipping
+          label: Shipping & returns
+          type: object
+          fields:
+            - name: heading
+              label: Heading
+              type: string
+            - name: blurb
+              label: Blurb
+              type: text
+            - name: note
+              label: Note under the checkout button
+              type: string
+        - name: disclaimer
+          label: Product disclaimer
+          type: text
+          description: Printed under the buy column on every product that does not override it.
+        - name: emptyCart
+          label: Empty cart line
+          type: string
+        - name: comparison
+          label: Board comparison table
+          type: object
+          fields:
+            - name: heading
+              label: Heading
+              type: string
+            - name: columns
+              label: Columns
+              type: string
+              list: true
+              description: Must match the Comparison row field names on the products.
+        - name: thanks
+          label: After checkout
+          type: object
+          fields:
+            - name: heading
+              label: Heading
+              type: string
+            - name: blurb
+              label: Blurb
+              type: text

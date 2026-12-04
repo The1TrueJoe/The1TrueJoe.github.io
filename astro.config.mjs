@@ -12,6 +12,9 @@ export default defineConfig({
       changefreq: "weekly",
       priority: 0.7,
       entryLimit: 10000,
+      // The cart and the post-checkout page are per-visitor and carry `noindex`
+      // anyway; listing them in the sitemap would only contradict that.
+      filter: (page) => !/\/shop\/(cart|thanks)\/?$/.test(page),
     }),
     robotsTxt(),
   ],

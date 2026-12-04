@@ -1,0 +1,25 @@
+---
+import Base from "@layouts/Base.astro";
+import shop from "@data/shop.json";
+---
+
+<Base title="Order placed" description={shop.thanks.blurb} current="shop" noindex>
+  <section class="article-head">
+    <div class="eyebrow" style="margin-bottom: 20px">Thank you</div>
+    <h1>{shop.thanks.heading}</h1>
+    <p class="article-head__lede">{shop.thanks.blurb}</p>
+  </section>
+
+  <nav class="article-nav">
+    <a class="btn btn-secondary" href="/shop">← Back to the shop</a>
+  </nav>
+</Base>
+
+<script>
+  import { clear } from "@scripts/cart";
+
+  /* Stripe only sends anyone here after a completed session, so the cart that
+     produced the order is spent. Clearing on arrival stops a refresh from
+     looking like the order never happened. */
+  clear();
+</script>

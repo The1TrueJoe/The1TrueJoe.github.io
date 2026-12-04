@@ -1,0 +1,49 @@
+---
+interface Props {
+  current: number;
+  total: number;
+  /** `/notes` — page one lives there, and the rest under `/page/n`. */
+  base: string;
+}
+
+const { current, total, base } = Astro.props;
+
+const href = (page: number) => (page === 1 ? base : `${base}/page/${page}`);
+const pages = Array.from({ length: total }, (_, index) => index + 1);
+---
+
+{
+  total > 1 && (
+    <nav class="pager" aria-label="Pagination">
+      {current > 1 ? (
+        <a class="btn btn-secondary" href={href(current - 1)} rel="prev">
+          ← Newer
+        </a>
+      ) : (
+        <span />
+      )}
+
+      <div class="pager__pages">
+        {pages.map((page) =>
+          page === current ? (
+            <span class="pager__page pager__page--current" aria-current="page">
+              {page}
+            </span>
+          ) : (
+            <a class="pager__page" href={href(page)}>
+              {page}
+            </a>
+          )
+        )}
+      </div>
+
+      {current < total ? (
+        <a class="btn btn-secondary" href={href(current + 1)} rel="next">
+          Older →
+        </a>
+      ) : (
+        <span />
+      )}
+    </nav>
+  )
+}
