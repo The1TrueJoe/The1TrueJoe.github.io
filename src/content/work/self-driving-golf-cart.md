@@ -1,6 +1,6 @@
 ---
 title: Self-Driving Golf Cart
-order: 2
+order: 3
 category: Robotics
 status: shipped
 summary: Transformed a standard golf cart into a full autonomous vehicle platform. Custom Nvidia Jetson carrier board, ADAS control module, and a CV pipeline for lane tracking, obstacle detection, and sign recognition.

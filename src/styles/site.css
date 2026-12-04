@@ -144,6 +144,51 @@ a:hover {
   gap: 10px;
 }
 
+/* — the companies, as their own marks — */
+
+/* Each mark keeps its own colours and its own proportions; the heights are set
+   per brand in site.json so the wordmarks sit on a common optical line rather
+   than a common box. */
+.hero__roles {
+  margin: 0 0 var(--space-6);
+}
+
+.brands {
+  --brand-scale: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  margin-top: 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: none;
+  opacity: 0.72;
+}
+
+/* The per-brand height arrives as `--brand-h` on the element, so one scale
+   here shrinks the whole row on a phone without disturbing the ratios. */
+.brand img {
+  height: calc(var(--brand-h) * var(--brand-scale));
+  width: auto;
+  display: block;
+}
+
+@media (max-width: 560px) {
+  .brands {
+    --brand-scale: 0.78;
+    gap: var(--space-4) var(--space-6);
+  }
+}
+
 /* — section heads — */
 
 .section-head {
@@ -467,8 +512,10 @@ a:hover {
 
 .prose img {
   border: 2px solid var(--color-text);
-  filter: grayscale(1) contrast(1.08);
   max-width: 100%;
+  height: auto;
+  display: block;
+  margin: var(--space-6) 0;
 }
 
 .prose blockquote {
@@ -648,5 +695,108 @@ a:hover {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* — notes index, pager and post navigation — */
+
+.tag-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-top: var(--space-6);
+}
+
+.tag-index a.tag {
+  text-decoration: none;
+}
+
+.tag-index a.tag:hover {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.tag-index__count {
+  opacity: 0.6;
+  margin-left: var(--space-1);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 40px 0 0;
+}
+
+.pager__pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pager__page {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 14px;
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.pager__page:hover {
+  color: var(--color-accent);
+}
+
+.pager__page--current {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.note-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  padding: 48px 0 0;
+  border-top: 2px solid var(--color-divider);
+  margin-top: 48px;
+}
+
+.note-nav__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.note-nav__link--older {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.note-nav__title {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.note-nav__link:hover .note-nav__title {
+  color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .note-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .note-nav__link--older {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .pager {
+    flex-wrap: wrap;
   }
 }

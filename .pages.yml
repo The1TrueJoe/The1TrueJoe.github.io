@@ -155,12 +155,52 @@ settings:
           label: Role
           type: string
           required: true
-          description: The small red line above the name in the hero.
+          description: The small label above the company marks in the hero — Chief Executive Officer.
         - name: lede
           label: Lede
           type: text
           required: true
           description: The opening paragraph, and the site's meta description.
+        - name: companies
+          label: Companies
+          type: object
+          list: true
+          description: Shown in the hero as their own marks. Heights are in pixels and set per brand so the wordmarks sit on a common optical line.
+          fields:
+            - name: name
+              label: Name
+              type: string
+              required: true
+              description: Used as the logo's alt text and in the page description.
+            - name: url
+              label: Website
+              type: string
+              required: true
+              pattern:
+                regex: "^https?://.+"
+                message: Must be a full URL starting with https://.
+            - name: logo
+              label: Wordmark
+              type: image
+              required: true
+            - name: height
+              label: Wordmark height (px)
+              type: number
+              required: true
+              options:
+                min: 8
+                step: 1
+            - name: mark
+              label: Logo mark
+              type: image
+              description: Optional. Drawn to the left of the wordmark, for brands whose lockup is two files.
+            - name: markHeight
+              label: Logo mark height (px)
+              type: number
+              description: Defaults to the wordmark height.
+              options:
+                min: 8
+                step: 1
         - name: now
           label: Now
           type: object
