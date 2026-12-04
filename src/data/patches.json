@@ -1,11 +1,9 @@
 {
-  "generatedAt": "2026-12-04T21:58:31.096Z",
+  "generatedAt": "2026-12-04T22:06:23.266Z",
   "authors": [
     "joseph@telaak.dev"
   ],
   "since": "3 years ago",
-  "treeSince": "9 months ago",
-  "carriedForward": 0,
   "trees": [
     {
       "name": "mainline",
