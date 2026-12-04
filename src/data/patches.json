@@ -1,15 +1,19 @@
 {
-  "generatedAt": "2026-12-04T22:06:23.266Z",
+  "generatedAt": "2026-12-04T22:36:08.897Z",
   "authors": [
     "joseph@telaak.dev"
   ],
   "since": "3 years ago",
+  "treeSince": "9 months ago",
+  "carriedForward": 0,
   "trees": [
     {
       "name": "mainline",
       "url": "https://github.com/torvalds/linux.git",
       "ok": true,
-      "ref": "refs/heads/master",
+      "refs": [
+        "master"
+      ],
       "head": "c3500c5ef648855b0063e763d3847688fe68711d",
       "describe": "v7.4-rc5",
       "commits": 0
@@ -18,21 +22,207 @@
       "name": "linux-next",
       "url": "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git",
       "ok": true,
-      "ref": "master",
+      "refs": [
+        "master"
+      ],
       "head": "29beb21c21ada7207692b2d69fc58dcd15dab6e9",
       "describe": null,
       "commits": 16
+    },
+    {
+      "name": "iio",
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git",
+      "ok": true,
+      "refs": [
+        "testing",
+        "togreg",
+        "fixes-togreg"
+      ],
+      "head": "fba506008a5b548ad2708bc2765a039cb00a47ab",
+      "describe": null,
+      "commits": 6
+    },
+    {
+      "name": "usb",
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git",
+      "ok": true,
+      "refs": [
+        "usb-testing",
+        "usb-next"
+      ],
+      "head": "d6ed2c3c5bb60dc173b2edf38044695b6aefedd2",
+      "describe": null,
+      "commits": 3
+    },
+    {
+      "name": "net-next",
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git",
+      "ok": true,
+      "refs": [
+        "main"
+      ],
+      "head": "d5cf954cebe4f175dfd834e1dc471a3aa203ec7d",
+      "describe": null,
+      "commits": 2
+    },
+    {
+      "name": "iwl-next",
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/tnguy/next-queue.git",
+      "ok": true,
+      "refs": [
+        "main"
+      ],
+      "head": "d5cf954cebe4f175dfd834e1dc471a3aa203ec7d",
+      "describe": null,
+      "commits": 2
+    },
+    {
+      "name": "asoc",
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git",
+      "ok": true,
+      "refs": [
+        "for-next"
+      ],
+      "head": "92c8b08bb15f44e23aa616700a380293a3eb0c35",
+      "describe": null,
+      "commits": 0
     }
   ],
   "summary": {
-    "total": 53,
+    "total": 55,
     "released": 0,
     "mainline": 0,
-    "queued": 16,
-    "posted": 37
+    "queued": 25,
+    "posted": 30
   },
   "warnings": [],
   "patches": [
+    {
+      "subject": "iio: potentiometer: mcp4018: Add Analog Devices AD5246",
+      "subsystem": "iio: potentiometer: mcp4018",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-25T15:22:33-05:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "iio",
+          "sha": "8bbc156a5b456d7869d43120642c463c5fcd1e78",
+          "commitDate": "2026-11-26T01:28:40Z"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-6-8feeb630f0b6@telaak.dev/"
+    },
+    {
+      "subject": "iio: potentiometer: mcp4018: Move the scale divisor into the per-part config",
+      "subsystem": "iio: potentiometer: mcp4018",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-25T15:22:32-05:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "iio",
+          "sha": "591e18aa089688fcdced6dfd542f14a3fde52639",
+          "commitDate": "2026-11-26T01:28:40Z"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-5-8feeb630f0b6@telaak.dev/"
+    },
+    {
+      "subject": "iio: potentiometer: mcp4018: Turn on the vdd supply",
+      "subsystem": "iio: potentiometer: mcp4018",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-25T15:22:31-05:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "iio",
+          "sha": "dc0d269763931713ced05bc945ee793049c5fa3b",
+          "commitDate": "2026-11-26T01:28:40Z"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-4-8feeb630f0b6@telaak.dev/"
+    },
+    {
+      "subject": "dt-bindings: iio: potentiometer: Add Analog Devices AD5246",
+      "subsystem": "dt-bindings: iio: potentiometer",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-25T15:22:30-05:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "iio",
+          "sha": "62bbc9c2abf2a0a0c3709786b0916581934acf44",
+          "commitDate": "2026-11-26T01:28:40Z"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-3-8feeb630f0b6@telaak.dev/"
+    },
+    {
+      "subject": "iio: potentiometer: mcp4018: Report the available wiper positions",
+      "subsystem": "iio: potentiometer: mcp4018",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-25T15:22:29-05:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "iio",
+          "sha": "991bddd8e37a2ac7822aa91d9df13056617b3c99",
+          "commitDate": "2026-11-26T01:28:40Z"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-2-8feeb630f0b6@telaak.dev/"
+    },
+    {
+      "subject": "iio: ABI: Move out_resistance_raw_available to sysfs-bus-iio",
+      "subsystem": "iio: ABI",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-25T15:22:28-05:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "iio",
+          "sha": "23125c6ee58dc405f835bef15844aca93a25357d",
+          "commitDate": "2026-11-26T01:28:40Z"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-1-8feeb630f0b6@telaak.dev/"
+    },
     {
       "subject": "pinctrl: Add Siflower SF19A2890 pin controller driver",
       "subsystem": "pinctrl",
@@ -74,6 +264,27 @@
         }
       ],
       "lore": "https://lore.kernel.org/all/20261123-sf19a2890-pinctrl-v2-1-a10af32bc844@telaak.dev/"
+    },
+    {
+      "subject": "dt-bindings: usb: dwc2: Add Siflower SF19A2890",
+      "subsystem": "dt-bindings: usb: dwc2",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-20T15:31:06-05:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "usb",
+          "sha": "70da92d0adcb2bbc6202e3f9365c5415e2f80653",
+          "commitDate": "2026-12-03T22:02:55+01:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261120-sf19a2890-dwc2-v3-1-de377bd408a0@telaak.dev/"
     },
     {
       "subject": "leds: rgb: ktd202x: Don't let a blinking LED retime another one",
@@ -323,6 +534,16 @@
           "name": "linux-next",
           "sha": "839a787e9ba9ceaf9ebb28ec417bf3529553056e",
           "commitDate": "2026-11-19T11:25:43+01:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "839a787e9ba9ceaf9ebb28ec417bf3529553056e",
+          "commitDate": "2026-11-19T11:25:43+01:00"
+        },
+        {
+          "name": "iwl-next",
+          "sha": "839a787e9ba9ceaf9ebb28ec417bf3529553056e",
+          "commitDate": "2026-11-19T11:25:43+01:00"
         }
       ],
       "lore": "https://lore.kernel.org/all/20261115-mxl-gsw1xx-reset-v4-2-4ecd18c922e2@telaak.dev/"
@@ -342,6 +563,16 @@
       "trees": [
         {
           "name": "linux-next",
+          "sha": "98b59921757010129fa908937e3aaf549f908868",
+          "commitDate": "2026-11-19T11:25:43+01:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "98b59921757010129fa908937e3aaf549f908868",
+          "commitDate": "2026-11-19T11:25:43+01:00"
+        },
+        {
+          "name": "iwl-next",
           "sha": "98b59921757010129fa908937e3aaf549f908868",
           "commitDate": "2026-11-19T11:25:43+01:00"
         }
@@ -365,6 +596,48 @@
           "name": "linux-next",
           "sha": "dddc85c161758963d7d9aced4882e3cd6f2e8c61",
           "commitDate": "2026-11-05T08:55:10+01:00"
+        }
+      ],
+      "lore": null
+    },
+    {
+      "subject": "usb: ehci-pci: Set has_hostpc for TDI EHCI on Intel CE5300",
+      "subsystem": "usb: ehci-pci",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-10-27T19:38:35-04:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "usb",
+          "sha": "6fa258721873ad476e3eaf2e829ce57519a28f80",
+          "commitDate": "2026-12-03T22:30:36+01:00"
+        }
+      ],
+      "lore": null
+    },
+    {
+      "subject": "usb: ehci-pci: Skip SBRN and port-wake reads on Intel CE5300",
+      "subsystem": "usb: ehci-pci",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-10-27T19:38:34-04:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "usb",
+          "sha": "73946512200a7a1c92e7efcea9a67e22fd0d4760",
+          "commitDate": "2026-12-03T22:30:33+01:00"
         }
       ],
       "lore": null
@@ -685,96 +958,6 @@
       "lore": "https://lore.kernel.org/all/20261125-sf19a2890-sysm-v6-4-181875c10682@telaak.dev/"
     },
     {
-      "subject": "iio: potentiometer: mcp4018: Add Analog Devices AD5246",
-      "subsystem": "iio: potentiometer: mcp4018",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-25T20:22:41Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-6-8feeb630f0b6@telaak.dev/"
-    },
-    {
-      "subject": "iio: potentiometer: mcp4018: Move the scale divisor into the per-part config",
-      "subsystem": "iio: potentiometer: mcp4018",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-25T20:22:40Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-5-8feeb630f0b6@telaak.dev/"
-    },
-    {
-      "subject": "iio: potentiometer: mcp4018: Turn on the vdd supply",
-      "subsystem": "iio: potentiometer: mcp4018",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-25T20:22:39Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-4-8feeb630f0b6@telaak.dev/"
-    },
-    {
-      "subject": "dt-bindings: iio: potentiometer: Add Analog Devices AD5246",
-      "subsystem": "dt-bindings: iio: potentiometer",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-25T20:22:37Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-3-8feeb630f0b6@telaak.dev/"
-    },
-    {
-      "subject": "iio: potentiometer: mcp4018: Report the available wiper positions",
-      "subsystem": "iio: potentiometer: mcp4018",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-25T20:22:36Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-2-8feeb630f0b6@telaak.dev/"
-    },
-    {
-      "subject": "iio: ABI: Move out_resistance_raw_available to sysfs-bus-iio",
-      "subsystem": "iio: ABI",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-25T20:22:35Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-1-8feeb630f0b6@telaak.dev/"
-    },
-    {
       "subject": "clk: siflower: Add SF19A2890 peripheral clock and reset manager driver",
       "subsystem": "clk: siflower",
       "author": {
@@ -848,21 +1031,6 @@
       "predictedRelease": null,
       "trees": [],
       "lore": "https://lore.kernel.org/all/20261120-sf19a2890-dwc2-v3-3-de377bd408a0@telaak.dev/"
-    },
-    {
-      "subject": "dt-bindings: usb: dwc2: Add Siflower SF19A2890",
-      "subsystem": "dt-bindings: usb: dwc2",
-      "author": {
-        "name": "Joseph Telaak via B4 Relay",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-20T20:31:21Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261120-sf19a2890-dwc2-v3-1-de377bd408a0@telaak.dev/"
     },
     {
       "subject": "leds: ktd202x: Add Etek ET6326, hardware breathing and fixes",
