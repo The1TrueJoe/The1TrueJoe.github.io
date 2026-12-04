@@ -21,16 +21,13 @@ export async function getStaticPaths() {
   }));
 }
 
-const { entry, index, next } = Astro.props;
+const { entry, next } = Astro.props;
 const { title, category, status, summary, lede, tags, image, imageAlt, imageCaption, repo, live } =
   entry.data;
 
 const { Content } = await render(entry);
 
-const pad = (n: number) => String(n).padStart(2, "0");
-const kicker = [`Writeup ${pad(index + 1)}`, category, status === "wip" && "In progress"]
-  .filter(Boolean)
-  .join(" — ");
+const standfirst = [category, status === "wip" && "In progress"].filter(Boolean).join(" · ");
 ---
 
 <Base
@@ -41,9 +38,9 @@ const kicker = [`Writeup ${pad(index + 1)}`, category, status === "wip" && "In p
   current="work"
 >
   <article class="article-head">
-    <div class="eyebrow" style="margin-bottom: 20px">{kicker}</div>
     <h1>{title}</h1>
     <p class="article-head__lede">{lede ?? summary}</p>
+    <p class="article-head__standfirst overline text-muted">{standfirst}</p>
     <Tags items={tags} />
 
     {

@@ -4,13 +4,13 @@
   "projects": [
     {
       "name": "PiSwitch",
-      "description": "A 7-port managed network switch built around a Raspberry Pi CM4 — custom controller board, a web UI for VLAN management, and out-of-band management over a dedicated serial console.",
+      "description": "A 7-port managed network switch built around a Raspberry Pi CM4. Custom controller board, a web UI for VLAN management, and out-of-band management over a dedicated serial console.",
       "tags": ["Python", "React", "KiCad", "Linux", "iptables"],
       "repo": ""
     },
     {
       "name": "Pick-n-Place Machine",
-      "description": "A desktop PCB component placer built from aluminum extrusion — Marlin for motion control, OpenPNP for feeders, fiducials and vision-corrected placement.",
+      "description": "A desktop PCB component placer built from aluminum extrusion. Marlin runs motion control, OpenPNP handles feeders, fiducials and vision-corrected placement.",
       "tags": ["Marlin", "OpenPNP", "KiCad", "C++"],
       "repo": ""
     },
@@ -22,7 +22,7 @@
     },
     {
       "name": "Agentic Audio Streamer",
-      "description": "A multi-room audio system using a SigmaDSP for crossover and room correction, PCM DACs, and a Raspberry Pi CM5 for control — Spotify Connect plus a REST API so an agent can drive the house instead of an app.",
+      "description": "A multi-room audio system using a SigmaDSP for crossover and room correction, PCM DACs, and a Raspberry Pi CM5 for control. Spotify Connect plus a REST API, so an agent can drive the house instead of an app.",
       "tags": ["Python", "SigmaDSP", "Raspberry Pi", "Spotify SDK", "KiCad"],
       "repo": ""
     },

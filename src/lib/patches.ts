@@ -42,7 +42,7 @@ export const STATUS_LABEL: Record<PatchStatus, string> = {
 };
 
 export const STATUS_NOTE: Record<PatchStatus, string> = {
-  released: "Shipped. In a tagged kernel release.",
+  released: "Shipped, in a tagged kernel release.",
   mainline: "Applied to Linus's tree, waiting for the release to be tagged.",
   queued: "Applied by a maintainer, waiting for the merge window.",
   posted: "Sent to the list. Not applied anywhere yet.",

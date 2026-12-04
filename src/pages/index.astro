@@ -135,6 +135,7 @@ const description = `${site.role} at ${companies.map((c) => c.name).join(" and "
   <section class="section" id="work">
     <div class="section-head">
       <h2>SELECTED WORK</h2>
+      <a class="btn btn-secondary" href="/kernel">Upstream kernel patches →</a>
     </div>
 
     {
@@ -208,7 +209,7 @@ const description = `${site.role} at ${companies.map((c) => c.name).join(" and "
           <div class="entry__when">{job.dates}</div>
           <div>
             <h4>
-              {job.org} — {job.role}
+              {job.org}, {job.role}
             </h4>
             <p class="entry__where text-muted">{job.location}</p>
             {list(job.bullets).length > 0 && (

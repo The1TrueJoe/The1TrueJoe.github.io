@@ -13,7 +13,7 @@ interface Props {
 
 const { title, description, ogImage, type = "website", noindex = false } = Astro.props;
 
-const pageTitle = title === site.name ? site.name : `${title} — ${site.name}`;
+const pageTitle = title === site.name ? site.name : `${title} · ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 /* There is no share image until one is set — in Site details, or per writeup.

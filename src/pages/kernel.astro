@@ -1,195 +1,149 @@
 ---
 import Base from "@layouts/Base.astro";
-import Tags from "@components/Tags.astro";
 import site from "@data/site.json";
 import patchFile from "@data/patches.json";
-import {
-  formatDate,
-  groupPatches,
-  treeOf,
-  versionOf,
-  type PatchFile,
-} from "@lib/patches";
+import { groupPatches, treeOf, versionOf, formatDate, type PatchFile } from "@lib/patches";
 
-/**
- * Written by .github/workflows/sync-patches.yml, which runs
- * The1TrueJoe/kernel-patch-tracker every morning and commits the result. The
- * page is a renderer and nothing else — every status here comes from a tree or
- * from lore, so nothing on it needs maintaining by hand.
- */
 const file = patchFile as PatchFile;
 const groups = groupPatches(file);
 const summary = file.summary ?? {};
-const total = summary.total ?? 0;
 
-/** The counts worth putting at the top, in the order the page reads. */
+/** Only the states that actually have patches in them get a figure. */
 const counts = [
-  { label: "Released", value: summary.released ?? 0 },
-  { label: "In mainline", value: summary.mainline ?? 0 },
-  { label: "Queued", value: summary.queued ?? 0 },
-  { label: "Posted", value: summary.posted ?? 0,
-  },
-].filter((count) => count.value > 0);
+  ["released", "released"],
+  ["mainline", "in mainline"],
+  ["queued", "queued"],
+  ["posted", "posted"],
+]
+  .map(([key, label]) => ({ label, value: summary[key as keyof typeof summary] ?? 0 }))
+  .filter((count) => count.value > 0);
 
-const generated = formatDate(file.generatedAt);
-const trees = (file.trees ?? []).filter((tree) => tree.ok !== false).map((tree) => tree.name);
-
-const description =
-  `Linux kernel patches by ${site.name} — where each one stands, from posted on a ` +
-  `mailing list to shipped in a tagged release.`;
+const description = `Linux kernel patches by ${site.name}, and where each one stands.`;
 ---
 
-<Base title="Kernel patches" description={description} current="kernel">
-  <section class="hero hero--compact">
-    <div class="eyebrow hero__eyebrow">Upstream</div>
-    <h1 class="hero__name hero__name--compact">KERNEL<br />PATCHES</h1>
-    <p class="hero__lede">
-      Every patch I have sent to the Linux kernel, and where it currently sits — posted to a
-      list, applied to a maintainer's tree, merged into mainline, or shipped in a release.
+<Base title="Kernel patches" description={description} type="article" current="work">
+  <article class="article-head">
+    <h1>Kernel patches</h1>
+    <p class="article-head__lede">
+      Everything I have sent to the Linux kernel, and where each one stands today.
     </p>
-    <p class="text-muted patches__colophon">
-      Tracked automatically from {trees.length > 0 ? trees.join(", ") : "the kernel trees"} and
-      lore.kernel.org by
-      <a href="https://github.com/The1TrueJoe/kernel-patch-tracker" target="_blank" rel="noopener">
-        kernel-patch-tracker</a>{generated ? `, last checked ${generated}` : ""}. Nothing on this
-      page is written by hand.
-    </p>
-  </section>
 
-  {
-    total > 0 && (
-      <section class="section">
-        <div class="counts">
-          {counts.map((count) => (
-            <div class="counts__cell">
-              <div class="counts__value">{count.value}</div>
-              <div class="overline text-muted">{count.label}</div>
-            </div>
+    {
+      counts.length > 0 && (
+        <p class="patch-counts">
+          {counts.map((count, i) => (
+            <>
+              {i > 0 && <span class="patch-counts__sep"> / </span>}
+              <strong>{count.value}</strong> {count.label}
+            </>
           ))}
-        </div>
-      </section>
-    )
-  }
-
-  {
-    groups.length === 0 ? (
-      <section class="section">
-        <div class="section-head">
-          <h2>NOTHING YET</h2>
-        </div>
-        <p class="patches__empty text-muted">
-          No patches have been picked up yet. This page fills itself in as soon as one is posted.
         </p>
-      </section>
-    ) : (
+      )
+    }
+
+    {
       groups.map((group) => (
-        <section class="section">
-          <div class="section-head">
-            <h2>{group.label.toUpperCase()}</h2>
-            <div class="overline text-muted">{group.patches.length}</div>
-          </div>
-          <p class="patches__note text-muted">{group.note}</p>
-
-          {group.patches.map((patch, i) => {
-            /* The label column already carries the most specific fact about a
-               row — its release, or failing that the tree holding it — so the
-               meta line underneath says everything except that. */
-            const version = versionOf(patch);
-            const tree = treeOf(patch);
-            const when = version ?? tree ?? formatDate(patch.authorDate) ?? "—";
-            const meta = [
-              version ? tree : null,
-              patch.rc && !patch.release ? `first in ${patch.rc}` : null,
-              formatDate(patch.authorDate),
-            ].filter(Boolean);
-
-            return (
-            <div class:list={["entry", "entry--service", i === group.patches.length - 1 && "entry--last"]}>
-              <div class="entry__when">{when}</div>
-              <div>
-                <h4 class="patches__subject">{patch.subject}</h4>
-                <p class="patches__meta text-muted">
-                  {meta.join(" · ")}
-                  {patch.lore && (
-                    <>
-                      {meta.length > 0 ? " · " : ""}
-                      <a href={patch.lore} target="_blank" rel="noopener">
-                        on lore ↗
-                      </a>
-                    </>
-                  )}
-                </p>
-                <Tags items={patch.subsystem ? [patch.subsystem] : []} class="entry-tags" />
-              </div>
-            </div>
-            );
-          })}
+        <section class="patch-group">
+          <h2 class="patch-group__head">{group.label}</h2>
+          <ul class="patch-list">
+            {group.patches.map((patch) => (
+              <li class="patch">
+                {patch.lore ? (
+                  <a class="patch__subject" href={patch.lore} target="_blank" rel="noopener">
+                    {patch.subject}
+                  </a>
+                ) : (
+                  <span class="patch__subject">{patch.subject}</span>
+                )}
+                <span class="patch__where text-muted">
+                  {versionOf(patch) ?? treeOf(patch) ?? formatDate(patch.authorDate)}
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
       ))
-    )
-  }
+    }
+
+    {
+      groups.length === 0 && (
+        <p class="text-muted" style="margin-top: 32px">Nothing posted yet.</p>
+      )
+    }
+  </article>
 </Base>
 
 <style>
-  .hero--compact {
-    padding-bottom: var(--space-8);
-  }
-
-  .hero__name--compact {
-    font-size: clamp(38px, 6.5vw, 76px);
-  }
-
-  .patches__colophon {
-    font-size: 14px;
-    max-width: 62ch;
+  .patch-counts {
+    font-size: 17px;
     margin: var(--space-6) 0 0;
   }
 
-  /* The counts are the page's one statistic; they sit as a band of figures
-     rather than a sentence, so the shape of the upstream work reads at a
-     glance before any individual patch does. */
-  .counts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: var(--space-6);
-    border-bottom: 2px solid var(--color-divider);
-    padding-bottom: var(--space-6);
-  }
-
-  .counts__value {
+  .patch-counts strong {
     font-family: var(--font-heading);
     font-weight: var(--font-heading-weight);
-    font-size: clamp(36px, 5vw, 56px);
-    line-height: 1;
-    letter-spacing: -0.03em;
     color: var(--color-accent);
   }
 
-  .patches__note {
-    margin: var(--space-4) 0 var(--space-6);
-    font-size: 15px;
+  .patch-counts__sep {
+    color: var(--color-neutral-500);
   }
 
-  .patches__subject {
-    margin: 0 0 6px;
-    /* A kernel subject is a line of code as much as a sentence. */
-    font-family: var(--font-mono, ui-monospace, monospace);
-    font-size: 15px;
-    line-height: 1.4;
-    font-weight: 600;
+  .patch-group {
+    margin-top: var(--space-8);
+    border-top: 2px solid var(--color-divider);
   }
 
-  .patches__meta {
-    margin: 0;
+  .patch-group__head {
     font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-700);
+    margin: var(--space-4) 0 var(--space-3);
   }
 
-  .patches__empty {
-    margin-top: var(--space-6);
+  .patch-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
-  .entry :global(.entry-tags) {
-    gap: 6px;
-    margin-top: var(--space-3);
+  /* One line per patch: the subject carries the subsystem prefix already, so a
+     separate tag would repeat it, and the state is the column on the right. */
+  .patch {
+    display: flex;
+    gap: var(--space-4);
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--color-neutral-300);
+  }
+
+  .patch:last-child {
+    border-bottom: 0;
+  }
+
+  .patch__subject {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--color-text);
+  }
+
+  a.patch__subject:hover {
+    color: var(--color-accent);
+  }
+
+  .patch__where {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 600px) {
+    .patch {
+      flex-direction: column;
+      gap: 2px;
+    }
   }
 </style>

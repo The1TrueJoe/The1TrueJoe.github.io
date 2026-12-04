@@ -10,7 +10,7 @@ const tags = await getTags(notes);
 const total = Math.max(1, Math.ceil(notes.length / PAGE_SIZE));
 
 const description =
-  "Notes on hardware, firmware, and the systems behind them — written as they happen.";
+  "Notes on hardware, firmware, and the systems behind them, written as they happen.";
 
 /* A Blog with its posts named is what makes the section legible to a crawler as
    a body of writing rather than a page that happens to list links. */
@@ -32,7 +32,6 @@ const blogSchema = {
 
 <Base title="Notes" description={description} current="notes">
   <section class="article-head">
-    <div class="eyebrow" style="margin-bottom: 20px">Writing</div>
     <h1>NOTES</h1>
     <p class="article-head__lede">{description}</p>
   </section>

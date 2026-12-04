@@ -444,6 +444,10 @@ a:hover {
   border-bottom: 2px solid var(--color-divider);
 }
 
+.article-head__standfirst {
+  margin: var(--space-4) 0 0;
+}
+
 .article-head .frame {
   margin: var(--space-8) 0 0;
 }
@@ -477,6 +481,13 @@ a:hover {
 .prose-section__body {
   grid-column: 2;
   max-width: 62ch;
+}
+
+/* A writeup with no `##` at all is an article, not a labelled reference, so
+   there is no label column to stay clear of: it starts at the measure like
+   the title above it. */
+.prose-section:not(:has(> h2)) .prose-section__body {
+  grid-column: 1 / -1;
 }
 
 .prose-section > h2 {

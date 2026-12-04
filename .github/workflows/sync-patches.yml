@@ -32,19 +32,23 @@ jobs:
           key: kernel-patches-${{ github.run_id }}
           restore-keys: kernel-patches-
 
-      - uses: The1TrueJoe/kernel-patch-tracker@14bb6b1559a86d37aa9636a7a99c7d13c2ec96dc # v0.1.2
+      - uses: The1TrueJoe/kernel-patch-tracker@3b500c6a55398390c7215f6a7e712a4b43e960fe # v0.2.0
         id: patches
         with:
           authors: joseph@telaak.dev
           # linux-next is rebuilt daily out of ~200 subsystem trees, so it
-          # already sees everything the individual maintainer trees hold —
-          # measured: it found all 16 queued patches, while net-next, iwl-next,
-          # net, asoc, iio and drm-misc between them added none. Naming them
-          # only changes a label from "linux-next" to "iwl-next", and costs
-          # ~500 MB of clone each.
+          # catches most things on its own. The maintainer trees below are named
+          # because work sits in them before it reaches next: a patch applied to
+          # jic23/iio `testing` or gregkh/usb `usb-testing` is not in linux-next
+          # yet, and without these it would be reported as still awaiting review.
           trees: |
             mainline
             linux-next
+            iio
+            usb
+            net-next
+            iwl-next
+            asoc
           output: src/data/patches.json
 
       # `changed` ignores the timestamp, so a day where nothing moved makes no

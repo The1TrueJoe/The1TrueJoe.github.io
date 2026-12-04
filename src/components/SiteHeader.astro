@@ -6,7 +6,7 @@ import site from "@data/site.json";
  * landing page; `current` marks the section this page belongs to.
  */
 interface Props {
-  current?: "work" | "resume" | "kernel" | "notes";
+  current?: "work" | "resume" | "notes";
 }
 
 const { current } = Astro.props;
@@ -14,7 +14,6 @@ const { current } = Astro.props;
 const links = [
   { href: "/#work", label: "Work", key: "work" },
   { href: "/#resume", label: "Résumé", key: "resume" },
-  { href: "/kernel", label: "Kernel", key: "kernel" },
   { href: "/notes", label: "Notes", key: "notes" },
   { href: "/#contact", label: "Contact", key: "contact" },
 ];

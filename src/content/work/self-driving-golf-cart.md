@@ -4,7 +4,7 @@ order: 3
 category: Robotics
 status: shipped
 summary: Transformed a standard golf cart into a full autonomous vehicle platform. Custom Nvidia Jetson carrier board, ADAS control module, and a CV pipeline for lane tracking, obstacle detection, and sign recognition.
-lede: Transformed a standard golf cart into a full autonomous vehicle platform — custom Jetson carrier board, ADAS control module, and a computer-vision pipeline for lane tracking, obstacle detection and sign recognition.
+lede: Transformed a standard golf cart into a full autonomous vehicle platform. Custom Jetson carrier board, ADAS control module, and a computer-vision pipeline for lane tracking, obstacle detection and sign recognition.
 tags:
   - C++
   - Python
