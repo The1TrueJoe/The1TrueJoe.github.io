@@ -23,3 +23,7 @@ pnpm-debug.log*
 
 # Astro-specific files
 .astro/
+
+# Wrangler local state and local-only secrets, for the checkout Worker
+.wrangler/
+.dev.vars

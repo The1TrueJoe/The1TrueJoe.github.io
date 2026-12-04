@@ -7,9 +7,11 @@ interface Props {
   ogImage?: string;
   /** Set on writeups and notes so link previews read as articles. */
   type?: "website" | "article";
+  /** Keeps a page out of the index and out of the sitemap's intent. */
+  noindex?: boolean;
 }
 
-const { title, description, ogImage, type = "website" } = Astro.props;
+const { title, description, ogImage, type = "website", noindex = false } = Astro.props;
 
 const pageTitle = title === site.name ? site.name : `${title} — ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -29,6 +31,7 @@ const image = share ? new URL(share, Astro.site) : null;
 <meta name="description" content={description} />
 <meta name="author" content={site.name} />
 <link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, follow" />}
 <link rel="sitemap" href="/sitemap-index.xml" />
 
 <meta property="og:type" content={type} />

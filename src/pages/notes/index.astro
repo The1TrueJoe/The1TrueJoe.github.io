@@ -1,25 +1,33 @@
 ---
-import { getCollection } from "astro:content";
-
 import Base from "@layouts/Base.astro";
-import Tags from "@components/Tags.astro";
+import NoteList from "@components/NoteList.astro";
+import Pager from "@components/Pager.astro";
+import { getNotes, getTags, PAGE_SIZE } from "@lib/notes";
+import { jsonLd } from "@lib/jsonld";
 
-const notes = (await getCollection("notes", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
-
-/* Dates are authored as plain `YYYY-MM-DD` and parsed as UTC midnight, so format
-   them in UTC too — otherwise anywhere west of Greenwich renders the day before. */
-const formatted = (date: Date) =>
-  date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+const notes = await getNotes();
+const tags = await getTags(notes);
+const total = Math.max(1, Math.ceil(notes.length / PAGE_SIZE));
 
 const description =
   "Notes on hardware, firmware, and the systems behind them — written as they happen.";
+
+/* A Blog with its posts named is what makes the section legible to a crawler as
+   a body of writing rather than a page that happens to list links. */
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "Notes",
+  description,
+  url: new URL("/notes", Astro.site).href,
+  blogPost: notes.slice(0, PAGE_SIZE).map((note) => ({
+    "@type": "BlogPosting",
+    headline: note.data.title,
+    description: note.data.summary,
+    datePublished: note.data.date.toISOString(),
+    url: new URL(`/notes/${note.id}`, Astro.site).href,
+  })),
+};
 ---
 
 <Base title="Notes" description={description} current="notes">
@@ -29,33 +37,22 @@ const description =
     <p class="article-head__lede">{description}</p>
   </section>
 
-  <section style="padding-top: 40px">
-    {
-      notes.length === 0 ? (
-        <p class="text-muted">Nothing published yet.</p>
-      ) : (
-        notes.map((note) => (
-          <article class="note-row">
-            <div class="entry__when">
-              <time datetime={note.data.date.toISOString()}>{formatted(note.data.date)}</time>
-            </div>
-            <div>
-              <h3>
-                <a href={`/notes/${note.id}`}>{note.data.title}</a>
-              </h3>
-              <p>{note.data.summary}</p>
-              <Tags items={note.data.tags} class="entry-tags" />
-            </div>
-          </article>
-        ))
-      )
-    }
-  </section>
-</Base>
-
-<style>
-  .note-row :global(.entry-tags) {
-    gap: 6px;
-    margin-top: var(--space-3);
+  {
+    tags.length > 0 && (
+      <nav class="tag-index" aria-label="Tags">
+        {tags.map((tag) => (
+          <a class="tag tag-outline" href={`/notes/tags/${tag.slug}`}>
+            {tag.label} <span class="tag-index__count">{tag.notes.length}</span>
+          </a>
+        ))}
+      </nav>
+    )
   }
-</style>
+
+  <section style="padding-top: 40px">
+    <NoteList notes={notes.slice(0, PAGE_SIZE)} />
+    <Pager current={1} total={total} base="/notes" />
+  </section>
+
+  <script type="application/ld+json" set:html={jsonLd(blogSchema)} is:inline />
+</Base>

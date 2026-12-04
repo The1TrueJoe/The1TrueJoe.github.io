@@ -50,4 +50,5 @@ const notes = defineCollection({
   }),
 });
 
+
 export const collections = { work, notes };

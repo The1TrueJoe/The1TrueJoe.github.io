@@ -1,42 +1,88 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 
 import Base from "@layouts/Base.astro";
 import Tags from "@components/Tags.astro";
+import site from "@data/site.json";
+import { formatDate, getNotes } from "@lib/notes";
+import { jsonLd } from "@lib/jsonld";
 
+/* Built from the sorted list rather than the raw collection, so each note knows
+   which note came before and after it in reading order. */
 export async function getStaticPaths() {
-  const notes = await getCollection("notes", ({ data }) => !data.draft);
-  return notes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const notes = await getNotes();
+
+  return notes.map((entry, index) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      /* Newest first, so the *next* entry in the array is the older note. */
+      newer: notes[index - 1],
+      older: notes[index + 1],
+    },
+  }));
 }
 
-const { entry } = Astro.props;
+const { entry, newer, older } = Astro.props;
 const { title, date, summary, tags } = entry.data;
 const { Content } = await render(entry);
 
-/* Formatted in UTC to match how the plain `YYYY-MM-DD` frontmatter was parsed. */
-const formatted = date.toLocaleDateString("en-US", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-  timeZone: "UTC",
-});
+const url = new URL(`/notes/${entry.id}`, Astro.site).href;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description: summary,
+  datePublished: date.toISOString(),
+  keywords: tags.join(", "),
+  author: { "@type": "Person", name: site.name, url: Astro.site?.href },
+  publisher: { "@type": "Person", name: site.name },
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+  url,
+};
 ---
 
 <Base title={title} description={summary} type="article" current="notes">
   <article class="article-head">
     <div class="eyebrow" style="margin-bottom: 20px">
-      Note — <time datetime={date.toISOString()}>{formatted}</time>
+      Note — <time datetime={date.toISOString()}>{formatDate(date, "long")}</time>
     </div>
     <h1>{title}</h1>
     <p class="article-head__lede">{summary}</p>
-    <Tags items={tags} />
+    <Tags items={tags} hrefBase="/notes/tags" />
 
     <div class="prose">
       <Content />
     </div>
 
+    <nav class="note-nav" aria-label="More notes">
+      {
+        newer ? (
+          <a class="note-nav__link" href={`/notes/${newer.id}`} rel="prev">
+            <span class="eyebrow">Newer</span>
+            <span class="note-nav__title">{newer.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        older ? (
+          <a class="note-nav__link note-nav__link--older" href={`/notes/${older.id}`} rel="next">
+            <span class="eyebrow">Older</span>
+            <span class="note-nav__title">{older.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+    </nav>
+
     <nav class="article-nav">
       <a class="btn btn-secondary" href="/notes">← All notes</a>
     </nav>
   </article>
+
+  <script type="application/ld+json" set:html={jsonLd(articleSchema)} is:inline />
 </Base>
