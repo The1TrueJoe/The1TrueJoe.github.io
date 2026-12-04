@@ -11,18 +11,26 @@ interface Props {
   description: string;
   ogImage?: string;
   type?: "website" | "article";
-  current?: "work" | "resume" | "notes";
+  current?: "work" | "resume" | "kernel" | "notes";
+  /** Cart and checkout pages — nothing there for a crawler to keep. */
+  noindex?: boolean;
   /** The landing page carries its own contact block as the footer. */
   footer?: boolean;
 }
 
-const { title, description, ogImage, type, current, footer = true } = Astro.props;
+const { title, description, ogImage, type, current, noindex, footer = true } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <Meta title={title} description={description} ogImage={ogImage} type={type} />
+    <Meta
+      title={title}
+      description={description}
+      ogImage={ogImage}
+      type={type}
+      noindex={noindex}
+    />
   </head>
   <body>
     <div class="shell">
