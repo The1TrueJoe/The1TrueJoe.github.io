@@ -19,11 +19,6 @@ const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
       <a href={contact.github} target="_blank" rel="noopener">{bare(contact.github)}</a>
       <a href={contact.linkedin} target="_blank" rel="noopener">{bare(contact.linkedin)}</a>
     </div>
-    <div>
-      <a class="btn btn-primary" href={contact.resume} target="_blank" rel="noopener">
-        Résumé PDF ↓
-      </a>
-    </div>
   </div>
   <div class="site-footer__colophon text-muted">
     <span>{site.name}</span>

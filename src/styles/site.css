@@ -457,18 +457,20 @@ a:hover {
   max-height: 620px;
 }
 
-/* Markdown body. rehype-prose-sections wraps each `##` and the prose under it
-   in a .prose-section, so the label column and its body are always siblings in
-   one row — no grid auto-placement to get out of step. */
+/* Markdown body. rehype-prose-sections groups each `##` with the prose under
+   it, so a section and its heading always travel together.
+
+   The layout is an article, not a reference: the heading sits above its text
+   rather than beside it. Only the running text is held to a measure. Figures
+   and tables are left to the full width of the column, which is what gives the
+   page its rhythm and stops a 68ch paragraph sitting in a 1000px void. */
 .prose {
-  margin-top: 40px;
+  --measure: 68ch;
+  margin-top: var(--space-8);
 }
 
 .prose-section {
-  display: grid;
-  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
-  gap: var(--space-8);
-  padding: 40px 0 28px;
+  padding: var(--space-8) 0 var(--space-6);
   border-top: 2px solid var(--color-divider);
 }
 
@@ -476,28 +478,12 @@ a:hover {
   border-bottom: 2px solid var(--color-divider);
 }
 
-/* A section with no heading (content above the first `##`) still keeps its
-   prose in the right-hand column. */
-.prose-section__body {
-  grid-column: 2;
-  max-width: 62ch;
-}
-
-/* A writeup with no `##` at all is an article, not a labelled reference, so
-   there is no label column to stay clear of: it starts at the measure like
-   the title above it. */
-.prose-section:not(:has(> h2)) .prose-section__body {
-  grid-column: 1 / -1;
-}
-
 .prose-section > h2 {
-  grid-column: 1;
-  grid-row: 1;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent-700);
-  margin: 0;
+  font-size: clamp(22px, 2.6vw, 28px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 var(--space-4);
+  max-width: var(--measure);
 }
 
 .prose-section__body > * {
@@ -509,16 +495,32 @@ a:hover {
   margin-bottom: 0;
 }
 
+/* Text is held to a measure; everything else is not. */
+.prose-section__body > p,
+.prose-section__body > ul,
+.prose-section__body > ol,
+.prose-section__body > h3,
+.prose-section__body > h4,
+.prose-section__body > blockquote {
+  max-width: var(--measure);
+}
+
 .prose h3 {
-  font-size: 20px;
+  font-size: 19px;
+  letter-spacing: -0.01em;
   margin: var(--space-6) 0 var(--space-2);
+}
+
+/* A paragraph that opens in bold is a skim line: it should read as one. */
+.prose-section__body > p > strong:first-child {
+  color: var(--color-text);
 }
 
 .prose ul,
 .prose ol {
   padding-left: 20px;
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 
 .prose img {
@@ -526,12 +528,81 @@ a:hover {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+/* An image is its own block, wider than the measure, with its alt doubling as
+   a caption so a skimming reader gets the point without opening anything. */
+.prose-section__body > p:has(> img) {
+  max-width: none;
   margin: var(--space-6) 0;
 }
 
+/* Data, not prose: the quickest thing on the page to skim. */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-6) 0;
+  font-size: 15px;
+}
+
+.prose thead th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent-700);
+  padding: 0 var(--space-4) var(--space-2) 0;
+  border-bottom: 2px solid var(--color-divider);
+  white-space: nowrap;
+}
+
+.prose tbody td {
+  padding: 10px var(--space-4) 10px 0;
+  border-bottom: 1px solid var(--color-neutral-300);
+  vertical-align: baseline;
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* The first column names the thing, so it carries the weight. */
+.prose tbody td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.prose table code {
+  font-size: 13px;
+}
+
+/* A table of boards and what they do cannot shrink to a phone. The first
+   column stops refusing to wrap, and whatever is still too wide scrolls on its
+   own rather than pushing the page sideways. */
+@media (max-width: 760px) {
+  .prose-section__body > table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+
+  .prose tbody td:first-child,
+  .prose thead th {
+    white-space: normal;
+  }
+}
+
+/* An aside: the thing worth knowing that is not part of the argument. */
 .prose blockquote {
-  padding-left: var(--space-4);
-  border-left: 2px solid var(--color-accent);
+  padding: var(--space-3) 0 var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-accent);
+  font-size: 16px;
+  color: var(--color-neutral-800);
+}
+
+.prose blockquote > *:last-child {
+  margin-bottom: 0;
 }
 
 .prose pre {
@@ -600,9 +671,11 @@ a:hover {
   padding: 64px 0 72px;
 }
 
+/* Two columns now the résumé button has gone: the heading holds the left, the
+   links sit against the right edge where the button used to be. */
 .site-footer__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-8);
   align-items: end;
 }
@@ -622,6 +695,19 @@ a:hover {
   display: grid;
   gap: var(--space-2);
   font-size: 15px;
+  justify-items: end;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .site-footer__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-footer__links {
+    justify-items: start;
+    text-align: left;
+  }
 }
 
 .site-footer__colophon {
