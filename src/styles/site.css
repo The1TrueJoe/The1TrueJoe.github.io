@@ -264,6 +264,12 @@ a:hover {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
+/* A pair row holding a single entry has no partner to sit beside, so it takes
+   the whole measure rather than leaving half the row empty. */
+.work-entry__body--pair:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .work-entry h3 {
   font-size: clamp(26px, 3.2vw, 36px);
   letter-spacing: -0.025em;
