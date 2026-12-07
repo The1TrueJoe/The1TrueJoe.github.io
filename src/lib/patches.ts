@@ -139,8 +139,6 @@ export interface SeriesGroup {
   date: string | null;
 }
 
-const rank: Record<PatchStatus, number> = { posted: 0, queued: 1, mainline: 2, released: 3 };
-
 /**
  * Patches gathered into the series they were sent as, newest series first.
  *
@@ -182,10 +180,7 @@ export function groupSeries(file: PatchFile): SeriesGroup[] {
     };
   });
 
-  return groups.sort((a, b) => {
-    const byStatus =
-      (b.status ? rank[b.status] : 1.5) - (a.status ? rank[a.status] : 1.5);
-    if (byStatus) return byStatus;
-    return String(b.date ?? "").localeCompare(String(a.date ?? ""));
-  });
+  /* Newest series first. A series is dated by its most recent patch, so a
+     reroll moves the whole series back to the top where it belongs. */
+  return groups.sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
 }
