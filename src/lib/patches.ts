@@ -141,6 +141,8 @@ export function fillCounts(text: string, file: PatchFile): string {
 
 export interface SeriesGroup {
   id: string;
+  /** The furthest any patch in it has reached: the section it belongs under. */
+  reached: PatchStatus;
   /** The slug read as words, or the subsystem when there was no b4 id. */
   label: string;
   patches: Patch[];
@@ -181,8 +183,13 @@ export function groupSeries(file: PatchFile): SeriesGroup[] {
     const trees = ordered.flatMap((patch) => patch.trees?.map((tree) => tree.name) ?? []);
     const named = trees.find((tree) => tree !== "mainline" && tree !== "linux-next") ?? trees[0] ?? null;
 
+    const reached = ordered
+      .map((patch) => patch.status)
+      .reduce((best, status) => (STATUS_RANK[status] > STATUS_RANK[best] ? status : best), "posted" as PatchStatus);
+
     return {
       id,
+      reached,
       label: /^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) ? id.replace(/-/g, " ") : id,
       patches: ordered,
       version: versions.length ? Math.max(...versions) : null,
@@ -195,4 +202,42 @@ export function groupSeries(file: PatchFile): SeriesGroup[] {
   /* Newest series first. A series is dated by its most recent patch, so a
      reroll moves the whole series back to the top where it belongs. */
   return groups.sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
+}
+
+
+/** Highest wins, so a series is filed under the furthest it has got. */
+const STATUS_RANK: Record<PatchStatus, number> = {
+  posted: 0,
+  queued: 1,
+  mainline: 2,
+  released: 3,
+};
+
+export interface StatusSection {
+  status: PatchStatus;
+  label: string;
+  series: SeriesGroup[];
+  patchCount: number;
+}
+
+/**
+ * Series filed under the state they have reached, in order of progress.
+ *
+ * A series is filed by its furthest-along patch rather than split across
+ * sections, because a series is one piece of work and halving it to satisfy a
+ * heading would lose the thing the grouping is for. A series whose patches
+ * disagree still says so on its own row.
+ */
+export function groupByStatus(file: PatchFile): StatusSection[] {
+  const series = groupSeries(file);
+
+  return STATUS_ORDER.map((status) => {
+    const members = series.filter((group) => group.reached === status);
+    return {
+      status,
+      label: STATUS_LABEL[status],
+      series: members,
+      patchCount: members.reduce((total, group) => total + group.patches.length, 0),
+    };
+  }).filter((section) => section.series.length > 0);
 }

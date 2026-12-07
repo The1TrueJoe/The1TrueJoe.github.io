@@ -6,10 +6,10 @@
 import Base from "@layouts/Base.astro";
 import site from "@data/site.json";
 import patchFile from "@data/patches.json";
-import { groupSeries, formatDate, STATUS_LABEL, type PatchFile, type PatchStatus } from "@lib/patches";
+import { groupByStatus, formatDate, STATUS_LABEL, type PatchFile, type PatchStatus } from "@lib/patches";
 
 const file = patchFile as PatchFile;
-const groups = groupSeries(file);
+const sections = groupByStatus(file);
 const summary = file.summary ?? {};
 
 const counts = (["released", "mainline", "queued", "posted"] as PatchStatus[])
@@ -29,9 +29,6 @@ const description = `Linux kernel patches by ${site.name}, and where each one st
 <Base title="Kernel patches" description={description} type="article" current="work">
   <article class="article-head">
     <h1>Kernel patches</h1>
-    <p class="article-head__lede">
-      Everything I have sent to the Linux kernel, and where each one stands today.
-    </p>
 
     {
       counts.length > 0 && (
@@ -47,54 +44,70 @@ const description = `Linux kernel patches by ${site.name}, and where each one st
     }
 
     {
-      groups.map((group) => (
-        <section class="series">
-          <header class="series__head">
-            <h2 class="series__name">{group.label}</h2>
-            <div class="series__meta text-muted">
-              {[
-                group.patches.length === 1 ? "1 patch" : `${group.patches.length} patches`,
-                group.version && group.version > 1 ? `v${group.version}` : null,
-                group.status ? short[group.status] : "part applied",
-                group.tree,
-                formatDate(group.date),
-              ]
-                .filter(Boolean)
-                .join(" · ")}
+      sections.map((section) => (
+        <section class="status">
+          <div class="status__head">
+            <h2 class="status__name">{section.label}</h2>
+            {/* Series, not patches. A part-applied series is filed whole under
+                the furthest state it reached, so its patch count would not add
+                up to the per-patch totals above it. */}
+            <div class="status__count text-muted">
+              {section.series.length === 1 ? "1 series" : `${section.series.length} series`}
             </div>
-          </header>
+          </div>
 
-          <ol class="series__list">
-            {group.patches.map((patch) => (
-              <li class="patch">
-                <div class="patch__row">
-                  <span class="patch__subject">
-                    {patch.subject}
-                    {patch.carried && (
-                      <span class="patch__by text-muted">by {patch.carried.name ?? patch.carried.email}</span>
-                    )}
-                  </span>
-                  <span class="patch__actions">
-                    {!group.status && <span class="patch__state text-muted">{short[patch.status]}</span>}
-                    {patch.patch && (
-                      <button class="patch__toggle" type="button" data-patch={patch.patch} aria-expanded="false">
-                        diff
-                      </button>
-                    )}
-                    {patch.lore && (
-                      <a class="patch__lore" href={patch.lore} target="_blank" rel="noopener">lore ↗</a>
-                    )}
-                  </span>
+          {section.series.map((group) => (
+            <section class="series">
+              <header class="series__head">
+                <h3 class="series__name">{group.label}</h3>
+                <div class="series__meta text-muted">
+                  {[
+                    group.patches.length === 1 ? "1 patch" : `${group.patches.length} patches`,
+                    group.version && group.version > 1 ? `v${group.version}` : null,
+                    /* The section already names the state, so a series only
+                       speaks up when its own patches disagree with it. */
+                    group.status ? null : "part applied",
+                    group.tree,
+                    formatDate(group.date),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </div>
-                {patch.patch && <div class="patch__diff" hidden />}
-              </li>
-            ))}
-          </ol>
+              </header>
+
+              <ol class="series__list">
+                {group.patches.map((patch) => (
+                  <li class="patch">
+                    <div class="patch__row">
+                      <span class="patch__subject">
+                        {patch.subject}
+                        {patch.carried && (
+                          <span class="patch__by text-muted">by {patch.carried.name ?? patch.carried.email}</span>
+                        )}
+                      </span>
+                      <span class="patch__actions">
+                        {!group.status && <span class="patch__state text-muted">{short[patch.status]}</span>}
+                        {patch.patch && (
+                          <button class="patch__toggle" type="button" data-patch={patch.patch} aria-expanded="false">
+                            diff
+                          </button>
+                        )}
+                        {patch.lore && (
+                          <a class="patch__lore" href={patch.lore} target="_blank" rel="noopener">lore ↗</a>
+                        )}
+                      </span>
+                    </div>
+                    {patch.patch && <div class="patch__diff" hidden />}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
         </section>
       ))
     }
 
-    {groups.length === 0 && <p class="text-muted" style="margin-top: 32px">Nothing posted yet.</p>}
+    {sections.length === 0 && <p class="text-muted" style="margin-top: 32px">Nothing posted yet.</p>}
   </article>
 </Base>
 
@@ -240,7 +253,6 @@ const description = `Linux kernel patches by ${site.name}, and where each one st
   }
 
   const LINE_HEIGHT = 19;
-  const MAX_HEIGHT = 560;
 
   async function showMonaco(panel: HTMLElement, source: string) {
     const monaco = await loadMonaco();
@@ -248,11 +260,9 @@ const description = `Linux kernel patches by ${site.name}, and where each one st
     panel.innerHTML = "";
     const host = document.createElement("div");
     host.className = "d-monaco";
-    const lines = source.split("\n").length;
-    host.style.height = `${Math.min(lines * LINE_HEIGHT + 16, MAX_HEIGHT)}px`;
     panel.append(host);
 
-    monaco.editor.create(host, {
+    const editor = monaco.editor.create(host, {
       value: source,
       language: "patch",
       theme: "telaak",
@@ -262,17 +272,40 @@ const description = `Linux kernel patches by ${site.name}, and where each one st
       lineNumbers: "on",
       lineHeight: LINE_HEIGHT,
       fontSize: 12.5,
-      fontFamily: getComputedStyle(document.documentElement).getPropertyValue("--font-mono") ||
+      fontFamily:
+        getComputedStyle(document.documentElement).getPropertyValue("--font-mono") ||
         "ui-monospace, monospace",
-      minimap: { enabled: lines > 60 },
+      // Nothing to navigate when the whole patch is on the page at once.
+      minimap: { enabled: false },
       scrollBeyondLastLine: false,
       renderLineHighlight: "none",
       overviewRulerLanes: 0,
+      overviewRulerBorder: false,
       folding: false,
       contextmenu: false,
-      scrollbar: { alwaysConsumeMouseWheel: false },
+      /* The editor grows to its content instead of scrolling inside itself, so
+         the page is the only thing that scrolls. Its own vertical scrollbar is
+         hidden and the wheel is left to the page. */
+      scrollbar: {
+        vertical: "hidden",
+        verticalScrollbarSize: 0,
+        alwaysConsumeMouseWheel: false,
+      },
       padding: { top: 8, bottom: 8 },
     });
+
+    /* Measured rather than counted: wrapped lines, the diffstat and the padding
+       all change the real height, and a line count would be wrong by exactly
+       the amount that leaves a scrollbar behind. */
+    const fit = () => {
+      const height = Math.ceil(editor.getContentHeight());
+      if (host.style.height === `${height}px`) return;
+      host.style.height = `${height}px`;
+      editor.layout();
+    };
+
+    editor.onDidContentSizeChange(fit);
+    fit();
   }
 
   const cache = new Map<string, string>();
