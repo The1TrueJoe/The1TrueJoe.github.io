@@ -79,10 +79,8 @@ The SGX545 is no longer the only target. The kernel driver, the microkernel and 
 | SGX545 | Intel Clover Trail | Working, tested on an HP ElitePad 900 |
 | SGX530, SGX531 | TI OMAP3, AM335x | Bring-up |
 
-## Installing
+## Getting it
 
-Signed Debian 13 packages from an apt repository. Three commands on Cedarview, amd64 with i386 beside it.
-
-> Debian's own kernel and Mesa stay installed, so the boot menu always has a way back to a machine that works. A graphics driver you cannot back out of is one nobody should install.
+It ships as signed Debian 13 packages from an apt repository, three commands on a Cedarview machine. Debian's own kernel and Mesa stay installed alongside, so the boot menu always has a way back.
 
 MIT licensed, with the kernel driver under GPL-2.0. PowerVR is a trademark of Imagination Technologies, and this project is not affiliated with Imagination or Intel.
