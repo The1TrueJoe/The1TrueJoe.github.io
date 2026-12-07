@@ -98,12 +98,24 @@ export function groupPatches(file: PatchFile): PatchGroup[] {
   })).filter((group) => group.patches.length > 0);
 }
 
-/** Short, absolute, and unambiguous — a kernel patch has no "last Tuesday". */
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/**
+ * Short, absolute, and unambiguous. A kernel patch has no "last Tuesday".
+ *
+ * The date is taken straight off the front of the ISO string rather than put
+ * through a Date, because `2026-12-03T19:30:00-05:00` is the 4th in UTC: the
+ * same data rendered a day later when the site was built on a runner than when
+ * it was built here. The leading YYYY-MM-DD is the author's own date, which is
+ * what the commit records and what the page should show wherever it is built.
+ */
 export function formatDate(value: string | null | undefined): string | null {
-  if (!value) return null;
-  const date = new Date(value);
-  if (Number.isNaN(date.valueOf())) return null;
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+  const match = String(value ?? "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return null;
+  const [, year, month, day] = match;
+  const name = MONTHS[Number(month) - 1];
+  if (!name) return null;
+  return `${name} ${Number(day)}, ${year}`;
 }
 
 
