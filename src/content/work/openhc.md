@@ -43,8 +43,6 @@ The result is 64-bit, runs on a current kernel, and goes well past the cap the D
 
 **A blown secure-boot fuse did not stop it.** The EA-3 ships with its fuse burned, which is supposed to end the conversation. It boots an unsigned, self-built kernel from eMMC and survives a power cycle.
 
-**A deleted SoC came back.** The IO Extender's DM355 was dropped from mainline in 6.2. Four files restored from git history put it on a current kernel, and its FPGA now loads itself at boot to drive four RS-232 ports and eight IR outputs, every one verified against real hardware.
-
 **A deleted SoC, rebuilt from the commit that deleted it.** Mainline dropped TI DaVinci DM355 support in 6.2, in a commit titled "ARM: remove unused davinci board & drivers". Bringing it back took four patches, reconstructed from the files that commit removed and from the da850 drivers that survived it:
 
 - the PSC and PLL clock drivers, given device-tree init they never had
@@ -52,7 +50,9 @@ The result is 64-bit, runs on a current kernel, and goes well past the cap the D
 - a minimal SoC machine so `ARCH_DAVINCI_DM355` can coexist with da850
 - a `dm355.dtsi` and a board DTS, with the timer on a fixed 24 MHz reference and an `ns16550a` console whose clock was confirmed against the live 2.6.28 unit rather than guessed
 
-All four apply in sequence and link a 7.2 MB zImage on `multi_v5` with zero undefined references. The rest of the port runs into the same wall from the other side: the kernel links no libgcc, so an ARMv5 driver cannot use an ordinary 64-bit division and every one goes through `div_u64`.
+All four apply in sequence and link a 7.2 MB zImage on `multi_v5` with zero undefined references. The board boots on it, and its FPGA loads itself from the unit's own NAND at startup to drive four RS-232 ports and eight IR outputs.
+
+The rest of the port hits the same era gap from the other side: the kernel links no libgcc, so an ARMv5 driver cannot use an ordinary 64-bit division and every one goes through `div_u64`.
 
 ## What a rescued box does
 
@@ -69,15 +69,19 @@ Every board runs the same openHC image and the same services. What differs is th
 
 Every one of them carries a Zigbee radio. The EA family reaches it over USB, everything else over an on-chip UART.
 
-## The microcontroller nobody documented
+## Reprogramming the microcontroller in circuit
 
-On every board except the CA-1, the interesting IO does not belong to the SoC at all. The IR blasters, the relays, the contact inputs and most of the serial ports hang off a companion TI microcontroller, speaking a protocol Control4 never published. None of those ports appear as a `/dev/ttyS*`. Without the protocol you have a Linux box with no infrared, no relays and no contacts.
+On every board except the CA-1, the interesting IO does not belong to the SoC. The IR blasters, the relays, the contact inputs and most of the serial ports hang off a companion TI microcontroller. None of them appear as a `/dev/ttyS*`, so without that part you have a Linux box with no infrared, no relays and no contacts.
 
-Working it out meant going at it from both ends. The framing is DLE/STX, and the part can be brought up straight out of its own bootloader. Transmit was confirmed by putting a learner on a live jack and watching it emit at 38 kHz, receive by decoding a real NEC remote, and the contacts were measured in both directions rather than assumed from a register description.
+**It took a week to discover the link runs at 460800 baud.** The vendor firmware image contains the constant `115200` nineteen times, sitting right after the UART base addresses, which reads like proof. It is not: those are the bauds of the microcontroller's own user serial ports. At 115200 the part is completely silent. It answers neither the application protocol nor the bootloader, and silence is exactly what dead or unpopulated hardware looks like. The reason it is silence rather than garbage is that the bootloader autobauds, so a host at the wrong speed never syncs at all and gets nothing back.
 
-Restarting it is its own puzzle. The TI bootloader will not acknowledge anything until it receives an autobaud knock, two `0x55` bytes, before any framed message. The reset line has to be pulsed with the driver unbound, or the contact poll's next frame arrives at the bootloader first and the part goes silent until another reset.
+**It can be reflashed in place, with no programmer and no opening the case.** Pulsing a reset GPIO drops the part into TI's serial bootloader. An autobaud knock of two `0x55` bytes gets `0xCC` back, and from there it takes PING, GET_STATUS, flash writes and a RUN command that jumps to the application at `0x1000`. The part is a TM4C1231D5PM with 64 KB of flash: the first 4 KB is the bootloader and is never written, so a bad application image is always recoverable by pulling reset again. That is what makes it safe to put openHC's own IO firmware on these boards rather than only driving Control4's.
 
-What binds it is the part I am most pleased with. The microcontroller is a serdev device claimed by the kernel at boot rather than something userspace attaches to afterwards. On the EA boards that is a `control4,io-mcu` child of uart1 in the board device tree. On the HC-800 the same UART belongs to the BIOS, so it is described to ACPI instead, as a `PRP0001` device in an SSDT prepended to the initrd. A device-tree description would have worked there too, and it was rejected: the resulting port is polled too slowly to carry infrared.
+The reset has to be pulsed with the driver unbound, or the contact poll's next frame reaches the bootloader before the knock does and the part goes quiet until another reset.
+
+**Nothing was taken on faith.** Infrared transmit was confirmed by putting a learner on a live jack and watching it emit at 38 kHz, receive by decoding a real NEC remote, and the contacts were measured in both directions rather than read off a register description.
+
+What binds it is the part I am most pleased with. The microcontroller is a serdev device the kernel claims at boot, not something userspace opens afterwards. On the EA boards that is a `control4,io-mcu` child of uart1 in the board device tree. On the HC-800 the same UART belongs to the BIOS, so it is described to ACPI instead, as a `PRP0001` device in an SSDT prepended to the initrd. A device-tree description would have bound there too, and it was rejected: the port it produces is polled too slowly to carry infrared.
 
 ## Thirty-one patches and three bootloaders
 
