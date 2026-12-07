@@ -20,11 +20,12 @@ Three things about it are worth knowing before you change anything:
 | `npm install` | Install dependencies |
 | `npm run dev` | Dev server on http://localhost:4321 |
 | `npm run sync:resume` | Re-pull the résumé into `src/data/resume.json` |
+| `npm run copy:monaco` | Copy Monaco into `public/vs` for the patch viewer |
 | `npm run build` | Sync the résumé, then build to `./dist` |
 | `npm run preview` | Serve the built site locally |
 | `npm run check` | Type-check the Astro and TypeScript sources |
 
-`npm run build` runs `sync:resume` first via `prebuild`. If GitHub is unreachable it
+`npm run build` runs `sync:resume` and `copy:monaco` first via `prebuild`. If GitHub is unreachable it
 keeps the committed `src/data/resume.json`, so a build never fails on the network.
 
 ## Kernel patches
@@ -45,10 +46,31 @@ linux-next ──────┼─→ kernel-patch-tracker ─→ src/data/patc
 net-next, iio, …─┘
 ```
 
-A patch moves through four states on its own — `posted`, `queued` in a maintainer's
+A patch moves through four states on its own: `posted`, `queued` in a maintainer's
 tree, `mainline`, and `released` once a non-rc tag contains it. The page re-reads the
 file on every build, so a patch tagged in `v7.5` starts saying so the morning after the
 tag, with nothing to edit here.
+
+The page groups patches into the series they were sent as, taken from the b4 message-id,
+so a reroll keeps its history rather than appearing as new work. The action also fetches
+each patch itself into `public/patches`, because lore sends no `Access-Control-Allow-Origin`
+and the page could not otherwise show one.
+
+Opening a patch loads **Monaco**, self-hosted and lazily: `scripts/copy-monaco.mjs` runs in
+`prebuild` and copies the parts that matter out of `node_modules` into `public/vs`, which is
+gitignored because it is a build artifact. Only the editor, loader, base runtime and basic
+languages are copied, around 5 MB of the package's 13; the TypeScript, HTML, CSS and JSON
+language services are left behind. Nobody downloads any of it unless they open a diff.
+
+Monaco ships 91 languages and `diff` is not one of them, so the page registers a small
+Monarch grammar for it and themes the tokens from the site's own colour variables. It is the
+plain editor rather than Monaco's diff editor: the diff editor compares two texts, and a
+patch is not two texts, it is the difference itself. If Monaco fails to load the page falls
+back to a small unified-diff formatter, so the patch is still readable.
+
+The Selected Work row for this comes from `src/content/work/kernel-patches.md`, whose
+summary carries `{{total}}`, `{{series}}` and `{{queued}}` tokens filled at build time
+from the same file, so the row's numbers never drift from the page's.
 
 The action only commits when something actually moved: the change check ignores the
 timestamp, so a quiet day produces no commit and no rebuild. The bare clones are cached

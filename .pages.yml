@@ -59,6 +59,10 @@ content:
         label: Lede
         type: text
         description: The larger opening line on the writeup page. Leave blank to reuse the summary.
+      - name: cta
+        label: Link text
+        type: string
+        description: The link on the landing row. Defaults to "Read the writeup →".
       - name: tags
         label: Tags
         type: string

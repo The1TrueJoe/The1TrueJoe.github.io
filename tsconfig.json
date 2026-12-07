@@ -5,7 +5,8 @@
     "**/*"
   ],
   "exclude": [
-    "dist"
+    "dist",
+    "public/vs"
   ],
   "compilerOptions": {
     "resolveJsonModule": true,

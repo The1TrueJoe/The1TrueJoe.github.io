@@ -7,17 +7,20 @@
     "dev": "astro dev",
     "start": "astro dev",
     "sync:resume": "node scripts/sync-resume.mjs",
-    "prebuild": "npm run sync:resume",
+    "prebuild": "npm run sync:resume && npm run copy:monaco",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "copy:monaco": "node scripts/copy-monaco.mjs",
+    "predev": "npm run copy:monaco"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
     "@astrojs/sitemap": "^3.7.0",
     "astro": "^6.2.1",
     "astro-robots-txt": "^1.0.0",
+    "monaco-editor": "^0.52.2",
     "typescript": "^5.9.3"
   }
 }

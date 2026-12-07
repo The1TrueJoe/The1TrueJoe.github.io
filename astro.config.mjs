@@ -7,6 +7,8 @@ import { rehypeProseSections } from "./scripts/rehype-prose-sections.mjs";
 // https://astro.build/config
 export default defineConfig({
   site: "https://telaak.dev",
+  // /kernel was the address before the page became a Selected Work entry.
+  redirects: { "/kernel": "/work/kernel-patches" },
   integrations: [
     sitemap({
       changefreq: "weekly",

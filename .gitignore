@@ -27,3 +27,6 @@ pnpm-debug.log*
 # Wrangler local state and local-only secrets, for the checkout Worker
 .wrangler/
 .dev.vars
+
+# Monaco is copied out of node_modules by prebuild, not committed.
+public/vs/

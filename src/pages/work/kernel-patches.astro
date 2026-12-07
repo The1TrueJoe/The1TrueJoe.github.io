@@ -1,0 +1,314 @@
+---
+/**
+ * The patch browser. A static route, so it wins over [...slug].astro and the
+ * Markdown entry of the same name supplies only the Selected Work row.
+ */
+import Base from "@layouts/Base.astro";
+import site from "@data/site.json";
+import patchFile from "@data/patches.json";
+import { groupSeries, formatDate, STATUS_LABEL, type PatchFile, type PatchStatus } from "@lib/patches";
+
+const file = patchFile as PatchFile;
+const groups = groupSeries(file);
+const summary = file.summary ?? {};
+
+const counts = (["released", "mainline", "queued", "posted"] as PatchStatus[])
+  .map((key) => ({ key, label: STATUS_LABEL[key].toLowerCase(), value: summary[key] ?? 0 }))
+  .filter((count) => count.value > 0);
+
+const short: Record<PatchStatus, string> = {
+  released: "released",
+  mainline: "in mainline",
+  queued: "queued",
+  posted: "posted",
+};
+
+const description = `Linux kernel patches by ${site.name}, and where each one stands.`;
+---
+
+<Base title="Kernel patches" description={description} type="article" current="work">
+  <article class="article-head">
+    <h1>Kernel patches</h1>
+    <p class="article-head__lede">
+      Everything I have sent to the Linux kernel, and where each one stands today.
+    </p>
+
+    {
+      counts.length > 0 && (
+        <p class="patch-counts">
+          {counts.map((count, i) => (
+            <>
+              {i > 0 && <span class="patch-counts__sep"> / </span>}
+              <strong>{count.value}</strong> {short[count.key]}
+            </>
+          ))}
+        </p>
+      )
+    }
+
+    {
+      groups.map((group) => (
+        <section class="series">
+          <header class="series__head">
+            <h2 class="series__name">{group.label}</h2>
+            <div class="series__meta text-muted">
+              {[
+                group.patches.length === 1 ? "1 patch" : `${group.patches.length} patches`,
+                group.version && group.version > 1 ? `v${group.version}` : null,
+                group.status ? short[group.status] : "part applied",
+                group.tree,
+                formatDate(group.date),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </div>
+          </header>
+
+          <ol class="series__list">
+            {group.patches.map((patch) => (
+              <li class="patch">
+                <div class="patch__row">
+                  <span class="patch__subject">
+                    {patch.subject}
+                    {patch.carried && (
+                      <span class="patch__by text-muted">by {patch.carried.name ?? patch.carried.email}</span>
+                    )}
+                  </span>
+                  <span class="patch__actions">
+                    {!group.status && <span class="patch__state text-muted">{short[patch.status]}</span>}
+                    {patch.patch && (
+                      <button class="patch__toggle" type="button" data-patch={patch.patch} aria-expanded="false">
+                        diff
+                      </button>
+                    )}
+                    {patch.lore && (
+                      <a class="patch__lore" href={patch.lore} target="_blank" rel="noopener">lore ↗</a>
+                    )}
+                  </span>
+                </div>
+                {patch.patch && <div class="patch__diff" hidden />}
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+
+    {groups.length === 0 && <p class="text-muted" style="margin-top: 32px">Nothing posted yet.</p>}
+  </article>
+</Base>
+
+<script>
+  /**
+   * The patch viewer.
+   *
+   * Monaco shows the patch, loaded from this origin and only once somebody
+   * opens a diff — it is 3.6 MB, so no visitor pays for it unless they ask.
+   * It is the plain editor with `diff` highlighting rather than the diff
+   * editor: the diff editor compares two texts, and a patch is not two texts,
+   * it is the difference itself.
+   *
+   * If it fails to load for any reason, the same patch is rendered by the
+   * small unified-diff formatter below instead, so the page keeps working.
+   */
+  const VS = "/vs";
+
+  const CLASSES: [RegExp, string][] = [
+    [/^diff --git /, "d-file"],
+    [/^(index |new file |deleted file |old mode |new mode |similarity |rename )/, "d-meta"],
+    [/^(\+\+\+|---) /, "d-meta"],
+    [/^---$/, "d-sep"],
+    [/^@@/, "d-hunk"],
+    [/^\+/, "d-add"],
+    [/^-/, "d-del"],
+  ];
+
+  const escape = (text: string) =>
+    text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  /** The fallback. One block per line, so a background covers the whole row. */
+  function renderPlain(source: string): string {
+    const lines = source.split("\n");
+    const split = lines.findIndex((line) => line === "---");
+
+    const body = lines
+      .map((line, i) => {
+        if (split !== -1 && i < split) {
+          const trailer = /^[A-Z][A-Za-z-]+-by:\s/.test(line) ? " d-trailer" : "";
+          return `<span class="d-line d-msg${trailer}">${escape(line)}</span>`;
+        }
+        const match = CLASSES.find(([pattern]) => pattern.test(line));
+        return `<span class="d-line${match ? ` ${match[1]}` : ""}">${escape(line)}</span>`;
+      })
+      .join("");
+
+    return `<pre class="d-body"><code>${body}</code></pre>`;
+  }
+
+  let monacoPromise: Promise<any> | null = null;
+
+  function loadMonaco(): Promise<any> {
+    if (monacoPromise) return monacoPromise;
+
+    monacoPromise = new Promise((resolve, reject) => {
+      const win = window as any;
+      const script = document.createElement("script");
+      script.src = `${VS}/loader.js`;
+      script.onerror = () => reject(new Error("loader"));
+      script.onload = () => {
+        win.require.config({ paths: { vs: VS } });
+        // Nothing here needs a language service, but Monaco still asks for a
+        // worker URL; pointing it at the base worker keeps it from reaching
+        // for a CDN.
+        win.MonacoEnvironment = { getWorkerUrl: () => `${VS}/base/worker/workerMain.js` };
+        win.require(["vs/editor/editor.main"], () => {
+          registerPatch(win.monaco);
+          defineTheme(win.monaco);
+          resolve(win.monaco);
+        }, reject);
+      };
+      document.head.append(script);
+    }).catch((error) => {
+      monacoPromise = null;
+      throw error;
+    });
+
+    return monacoPromise;
+  }
+
+  /**
+   * Monaco ships 91 languages and `diff` is not among them, so the grammar for
+   * one is supplied here. It is small: a patch line is classified entirely by
+   * the character it starts with.
+   */
+  function registerPatch(monaco: any) {
+    if (monaco.languages.getLanguages().some((language: any) => language.id === "patch")) return;
+
+    monaco.languages.register({ id: "patch" });
+    monaco.languages.setMonarchTokensProvider("patch", {
+      defaultToken: "",
+      tokenizer: {
+        root: [
+          [/^diff --git .*$/, "diff.file"],
+          [
+            /^(index |new file mode |deleted file mode |old mode |new mode |similarity index |rename from |rename to |Binary files ).*$/,
+            "diff.meta",
+          ],
+          [/^(---|\+\+\+) .*$/, "diff.meta"],
+          [/^---$/, "diff.meta"],
+          [/^@@.*$/, "diff.hunk"],
+          [/^\+.*$/, "diff.add"],
+          [/^-.*$/, "diff.del"],
+          [/^[A-Z][A-Za-z-]+-by: .*$/, "diff.trailer"],
+          [/^.*$/, ""],
+        ],
+      },
+    });
+  }
+
+  /** Monaco wants hex, so the site's tokens are read off the page once. */
+  function defineTheme(monaco: any) {
+    const style = getComputedStyle(document.documentElement);
+    const token = (name: string, fallback: string) =>
+      (style.getPropertyValue(name) || fallback).trim();
+    /* Theme rules take a bare hex, with no leading hash. */
+    const hex = (name: string, fallback: string) =>
+      token(name, `#${fallback}`).replace("#", "") || fallback;
+
+    monaco.editor.defineTheme("telaak", {
+      base: "vs",
+      inherit: true,
+      rules: [
+        { token: "", foreground: hex("--color-text", "201e1d") },
+        { token: "diff.file", foreground: hex("--color-text", "201e1d"), fontStyle: "bold" },
+        { token: "diff.meta", foreground: hex("--color-neutral-600", "7d7979") },
+        { token: "diff.hunk", foreground: hex("--color-accent-700", "ae1800") },
+        { token: "diff.trailer", foreground: hex("--color-neutral-600", "7d7979") },
+        { token: "diff.add", foreground: "1a7f37" },
+        { token: "diff.del", foreground: hex("--color-accent-600", "dd2b0f") },
+      ],
+      colors: {
+        "editor.background": token("--color-neutral-100", "#f8f4f4"),
+        "editor.foreground": token("--color-text", "#201e1d"),
+        "editorLineNumber.foreground": token("--color-neutral-500", "#9b9797"),
+        "editorLineNumber.activeForeground": token("--color-accent", "#ec3013"),
+        "editor.lineHighlightBorder": "#00000000",
+        "editorGutter.background": token("--color-neutral-100", "#f8f4f4"),
+        "scrollbarSlider.background": "#201e1d22",
+      },
+    });
+  }
+
+  const LINE_HEIGHT = 19;
+  const MAX_HEIGHT = 560;
+
+  async function showMonaco(panel: HTMLElement, source: string) {
+    const monaco = await loadMonaco();
+
+    panel.innerHTML = "";
+    const host = document.createElement("div");
+    host.className = "d-monaco";
+    const lines = source.split("\n").length;
+    host.style.height = `${Math.min(lines * LINE_HEIGHT + 16, MAX_HEIGHT)}px`;
+    panel.append(host);
+
+    monaco.editor.create(host, {
+      value: source,
+      language: "patch",
+      theme: "telaak",
+      readOnly: true,
+      domReadOnly: true,
+      automaticLayout: true,
+      lineNumbers: "on",
+      lineHeight: LINE_HEIGHT,
+      fontSize: 12.5,
+      fontFamily: getComputedStyle(document.documentElement).getPropertyValue("--font-mono") ||
+        "ui-monospace, monospace",
+      minimap: { enabled: lines > 60 },
+      scrollBeyondLastLine: false,
+      renderLineHighlight: "none",
+      overviewRulerLanes: 0,
+      folding: false,
+      contextmenu: false,
+      scrollbar: { alwaysConsumeMouseWheel: false },
+      padding: { top: 8, bottom: 8 },
+    });
+  }
+
+  const cache = new Map<string, string>();
+
+  document.querySelectorAll<HTMLButtonElement>(".patch__toggle").forEach((button) => {
+    const panel = button.closest(".patch")?.querySelector<HTMLElement>(".patch__diff");
+    const name = button.dataset.patch;
+    if (!panel || !name) return;
+
+    button.addEventListener("click", async () => {
+      const open = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!open));
+      panel.hidden = open;
+      if (open || panel.dataset.loaded) return;
+
+      panel.innerHTML = '<p class="d-loading">Loading…</p>';
+      let text = cache.get(name);
+
+      try {
+        if (text === undefined) {
+          const response = await fetch(`/patches/${name}`);
+          if (!response.ok) throw new Error(String(response.status));
+          text = await response.text();
+          cache.set(name, text);
+        }
+      } catch {
+        panel.innerHTML = '<p class="d-loading">Could not load this patch. It is on lore.</p>';
+        return;
+      }
+
+      panel.dataset.loaded = "true";
+      try {
+        await showMonaco(panel, text);
+      } catch {
+        panel.innerHTML = renderPlain(text);
+      }
+    });
+  });
+</script>

@@ -35,7 +35,7 @@ jobs:
           key: kernel-patches-${{ github.run_id }}
           restore-keys: kernel-patches-
 
-      - uses: The1TrueJoe/kernel-patch-tracker@3b500c6a55398390c7215f6a7e712a4b43e960fe # v0.2.0
+      - uses: The1TrueJoe/kernel-patch-tracker@3694937766bbc0af65a9d7aca084ffd9b41aaebd # v0.4.1
         id: patches
         with:
           authors: joseph@telaak.dev
@@ -53,6 +53,9 @@ jobs:
             iwl-next
             asoc
           output: src/data/patches.json
+          # lore sends no CORS header, so the page cannot fetch a patch itself.
+          # Each one is fetched here and served from this site's own origin.
+          patch-dir: public/patches
 
       # `changed` ignores the timestamp, so a day where nothing moved makes no
       # commit and rebuilds nothing.
@@ -61,7 +64,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/patches.json
+          git add src/data/patches.json public/patches
           git commit -m "Update kernel patch status"
           git push
 

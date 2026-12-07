@@ -9,9 +9,19 @@
 
 export type PatchStatus = "released" | "mainline" | "queued" | "posted";
 
+export interface Series {
+  id: string;
+  version: number | null;
+  index: number | null;
+}
+
 export interface Patch {
   subject: string;
   subsystem: string | null;
+  series?: Series;
+  patch?: string;
+  /** Set when the sender did not write it: the patch's own From: line. */
+  carried?: { name: string | null; email: string };
   author: { name: string | null; email: string };
   authorDate: string | null;
   status: PatchStatus;
@@ -94,4 +104,88 @@ export function formatDate(value: string | null | undefined): string | null {
   const date = new Date(value);
   if (Number.isNaN(date.valueOf())) return null;
   return date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+}
+
+
+/**
+ * Fill `{{queued}}` and friends in a string from the current counts.
+ *
+ * The Selected Work row for the kernel work has to say how much of it there is,
+ * and that number changes every time a maintainer picks something up. Writing
+ * it into the Markdown would mean the row is wrong within a week, so the
+ * Markdown holds the token and the number arrives from the same file the page
+ * is built from.
+ */
+export function fillCounts(text: string, file: PatchFile): string {
+  const summary = file?.summary ?? {};
+  const series = new Set((file?.patches ?? []).map((patch) => patch?.series?.id).filter(Boolean));
+
+  return String(text ?? "").replace(/\{\{(\w+)\}\}/g, (whole, key: string) => {
+    if (key === "series") return String(series.size);
+    const value = summary[key as keyof typeof summary];
+    return value === undefined ? whole : String(value);
+  });
+}
+
+export interface SeriesGroup {
+  id: string;
+  /** The slug read as words, or the subsystem when there was no b4 id. */
+  label: string;
+  patches: Patch[];
+  version: number | null;
+  /** The one status they all share, or null when the series is mid-flight. */
+  status: PatchStatus | null;
+  tree: string | null;
+  date: string | null;
+}
+
+const rank: Record<PatchStatus, number> = { posted: 0, queued: 1, mainline: 2, released: 3 };
+
+/**
+ * Patches gathered into the series they were sent as, newest series first.
+ *
+ * A series is the unit the work was actually done in: thirteen ktd202x patches
+ * are one piece of work, not thirteen. Within a series the original posting
+ * order is kept, because patch 3 of 11 means nothing out of sequence.
+ */
+export function groupSeries(file: PatchFile): SeriesGroup[] {
+  const patches = Array.isArray(file?.patches) ? file.patches : [];
+  const byId = new Map<string, Patch[]>();
+
+  for (const patch of patches) {
+    const id = patch?.series?.id || patch?.subsystem || patch?.subject || "other";
+    if (!byId.has(id)) byId.set(id, []);
+    byId.get(id)!.push(patch);
+  }
+
+  const groups: SeriesGroup[] = [...byId.entries()].map(([id, members]) => {
+    const ordered = [...members].sort((a, b) => {
+      const ai = a.series?.index ?? 0;
+      const bi = b.series?.index ?? 0;
+      if (ai !== bi) return ai - bi;
+      return String(a.authorDate ?? "").localeCompare(String(b.authorDate ?? ""));
+    });
+
+    const statuses = new Set(ordered.map((patch) => patch.status));
+    const versions = ordered.map((patch) => patch.series?.version).filter(Boolean) as number[];
+    const trees = ordered.flatMap((patch) => patch.trees?.map((tree) => tree.name) ?? []);
+    const named = trees.find((tree) => tree !== "mainline" && tree !== "linux-next") ?? trees[0] ?? null;
+
+    return {
+      id,
+      label: /^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) ? id.replace(/-/g, " ") : id,
+      patches: ordered,
+      version: versions.length ? Math.max(...versions) : null,
+      status: statuses.size === 1 ? [...statuses][0] : null,
+      tree: named,
+      date: ordered.map((patch) => patch.authorDate).filter(Boolean).sort().at(-1) ?? null,
+    };
+  });
+
+  return groups.sort((a, b) => {
+    const byStatus =
+      (b.status ? rank[b.status] : 1.5) - (a.status ? rank[a.status] : 1.5);
+    if (byStatus) return byStatus;
+    return String(b.date ?? "").localeCompare(String(a.date ?? ""));
+  });
 }

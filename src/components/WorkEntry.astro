@@ -4,10 +4,13 @@ import Tags from "@components/Tags.astro";
 
 interface Props {
   entry: CollectionEntry<"work">;
+  /** Overrides the Markdown summary, for a row whose copy carries live counts. */
+  summary?: string;
 }
 
-const { entry } = Astro.props;
-const { title, summary, tags, image, imageAlt } = entry.data;
+const { entry, summary: override } = Astro.props;
+const { title, summary: written, tags, image, imageAlt, cta } = entry.data;
+const summary = override ?? written;
 ---
 
 {/* Heading first in source order on every row; mirrored rows move the
@@ -17,7 +20,7 @@ const { title, summary, tags, image, imageAlt } = entry.data;
   <h3>{title}</h3>
   <p>{summary}</p>
   <Tags items={tags} />
-  <a class="btn btn-secondary" href={`/work/${entry.id}`}>Read the writeup →</a>
+  <a class="btn btn-secondary" href={`/work/${entry.id}`}>{cta ?? "Read the writeup →"}</a>
 </div>
 
 {

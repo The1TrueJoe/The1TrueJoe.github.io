@@ -811,3 +811,203 @@ a:hover {
     flex-wrap: wrap;
   }
 }
+
+/* — kernel patches, grouped into the series they were sent as — */
+
+.patch-counts {
+  font-size: 17px;
+  margin: var(--space-6) 0 0;
+}
+
+.patch-counts strong {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  color: var(--color-accent);
+}
+
+.patch-counts__sep {
+  color: var(--color-neutral-500);
+}
+
+.series {
+  margin-top: var(--space-8);
+  border-top: 2px solid var(--color-divider);
+  padding-top: var(--space-4);
+}
+
+.series__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px var(--space-4);
+}
+
+.series__name {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.series__meta {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.series__list {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  counter-reset: patch;
+}
+
+.patch {
+  border-bottom: 1px solid var(--color-neutral-300);
+}
+
+.patch:last-child {
+  border-bottom: 0;
+}
+
+.patch__row {
+  display: flex;
+  gap: var(--space-4);
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 7px 0;
+}
+
+.patch__subject {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* Carried in somebody else's name: these arrive through lore, which is searched
+   by sender, so the page has to say who actually wrote them. */
+.patch__by {
+  display: inline-block;
+  margin-left: var(--space-3);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.patch__actions {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.patch__toggle {
+  font: inherit;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-700);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  padding: 0;
+  cursor: pointer;
+}
+
+.patch__toggle:hover {
+  color: var(--color-accent);
+}
+
+.patch__toggle[aria-expanded="true"] {
+  color: var(--color-accent);
+}
+
+.patch__diff {
+  padding-bottom: var(--space-4);
+}
+
+/* The patch itself: commit message and diff in one surface, the way `git show`
+   prints them. A unified diff is all a patch carries, so there is no "before"
+   side to put beside it. */
+.d-body {
+  margin: 0;
+  overflow-x: auto;
+  background: var(--color-neutral-100);
+  border: 1px solid var(--color-neutral-300);
+  padding: var(--space-3);
+  font-size: 12.5px;
+  line-height: 1.5;
+  tab-size: 8;
+}
+
+.d-body code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+/* One block per line, so a background covers the whole row. An empty line has
+   no content to give it height, hence the min-height. */
+.d-line {
+  display: block;
+  min-height: 1.5em;
+}
+
+/* The message is prose, but prose wrapped to 72 columns, so it stays in the
+   fixed-width body and only loses the diff's colour. */
+.d-msg {
+  color: var(--color-neutral-900);
+}
+
+.d-trailer {
+  color: var(--color-neutral-600);
+}
+
+.d-file {
+  font-weight: 700;
+  margin-top: var(--space-2);
+}
+
+.d-meta {
+  color: var(--color-neutral-600);
+}
+
+.d-sep {
+  color: var(--color-neutral-500);
+}
+
+.d-hunk {
+  color: var(--color-accent-700);
+  background: var(--color-accent-100);
+}
+
+.d-add {
+  background: color-mix(in srgb, #1a7f37 14%, transparent);
+}
+
+.d-del {
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+/* Monaco draws its own surface; this only gives it a frame that matches the
+   rest of the page and a size to fill. */
+.d-monaco {
+  border: 1px solid var(--color-neutral-300);
+  margin-bottom: var(--space-4);
+}
+
+.d-loading {
+  font-size: 13px;
+  color: var(--color-neutral-600);
+  margin: var(--space-3) 0;
+}
+
+@media (max-width: 600px) {
+  .patch__row {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

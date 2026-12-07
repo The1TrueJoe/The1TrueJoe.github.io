@@ -29,6 +29,8 @@ const work = defineCollection({
     summary: z.string(),
     /** The larger opening line on the writeup itself; falls back to summary. */
     lede: optionalText,
+    /** The link text on the landing row. Not every entry leads to a writeup. */
+    cta: optionalText,
     tags: z.array(z.string()).default([]),
     image: optionalText,
     imageAlt: optionalText,

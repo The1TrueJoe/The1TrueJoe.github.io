@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:36:08.897Z",
+  "generatedAt": "2026-12-07T06:24:57.098Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -14,8 +14,8 @@
       "refs": [
         "master"
       ],
-      "head": "c3500c5ef648855b0063e763d3847688fe68711d",
-      "describe": "v7.4-rc5",
+      "head": "292ac9b693fa0ccb541abb54c60a8507507ce364",
+      "describe": "v7.4-rc6",
       "commits": 0
     },
     {
@@ -38,7 +38,7 @@
         "togreg",
         "fixes-togreg"
       ],
-      "head": "fba506008a5b548ad2708bc2765a039cb00a47ab",
+      "head": "27bae9cc834c13108eb5f362da8f3fa5904a4955",
       "describe": null,
       "commits": 6
     },
@@ -61,7 +61,7 @@
       "refs": [
         "main"
       ],
-      "head": "d5cf954cebe4f175dfd834e1dc471a3aa203ec7d",
+      "head": "a16891a6c2f7d76bc491eacfe35e9e6408d7e4b5",
       "describe": null,
       "commits": 2
     },
@@ -89,11 +89,11 @@
     }
   ],
   "summary": {
-    "total": 55,
+    "total": 54,
     "released": 0,
     "mainline": 0,
     "queued": 25,
-    "posted": 30
+    "posted": 29
   },
   "warnings": [],
   "patches": [
@@ -116,7 +116,13 @@
           "commitDate": "2026-11-26T01:28:40Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-6-8feeb630f0b6@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-6-8feeb630f0b6@telaak.dev/",
+      "series": {
+        "id": "iio-ad5246",
+        "version": 2,
+        "index": 6
+      },
+      "patch": "20261125-iio-ad5246-v2-6-8feeb630f0b6_telaak.dev.patch"
     },
     {
       "subject": "iio: potentiometer: mcp4018: Move the scale divisor into the per-part config",
@@ -137,7 +143,13 @@
           "commitDate": "2026-11-26T01:28:40Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-5-8feeb630f0b6@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-5-8feeb630f0b6@telaak.dev/",
+      "series": {
+        "id": "iio-ad5246",
+        "version": 2,
+        "index": 5
+      },
+      "patch": "20261125-iio-ad5246-v2-5-8feeb630f0b6_telaak.dev.patch"
     },
     {
       "subject": "iio: potentiometer: mcp4018: Turn on the vdd supply",
@@ -158,7 +170,13 @@
           "commitDate": "2026-11-26T01:28:40Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-4-8feeb630f0b6@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-4-8feeb630f0b6@telaak.dev/",
+      "series": {
+        "id": "iio-ad5246",
+        "version": 2,
+        "index": 4
+      },
+      "patch": "20261125-iio-ad5246-v2-4-8feeb630f0b6_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: iio: potentiometer: Add Analog Devices AD5246",
@@ -179,7 +197,13 @@
           "commitDate": "2026-11-26T01:28:40Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-3-8feeb630f0b6@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-3-8feeb630f0b6@telaak.dev/",
+      "series": {
+        "id": "iio-ad5246",
+        "version": 2,
+        "index": 3
+      },
+      "patch": "20261125-iio-ad5246-v2-3-8feeb630f0b6_telaak.dev.patch"
     },
     {
       "subject": "iio: potentiometer: mcp4018: Report the available wiper positions",
@@ -200,7 +224,13 @@
           "commitDate": "2026-11-26T01:28:40Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-2-8feeb630f0b6@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-2-8feeb630f0b6@telaak.dev/",
+      "series": {
+        "id": "iio-ad5246",
+        "version": 2,
+        "index": 2
+      },
+      "patch": "20261125-iio-ad5246-v2-2-8feeb630f0b6_telaak.dev.patch"
     },
     {
       "subject": "iio: ABI: Move out_resistance_raw_available to sysfs-bus-iio",
@@ -221,7 +251,13 @@
           "commitDate": "2026-11-26T01:28:40Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-1-8feeb630f0b6@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-1-8feeb630f0b6@telaak.dev/",
+      "series": {
+        "id": "iio-ad5246",
+        "version": 2,
+        "index": 1
+      },
+      "patch": "20261125-iio-ad5246-v2-1-8feeb630f0b6_telaak.dev.patch"
     },
     {
       "subject": "pinctrl: Add Siflower SF19A2890 pin controller driver",
@@ -242,7 +278,13 @@
           "commitDate": "2026-12-03T08:52:25+01:00"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261123-sf19a2890-pinctrl-v2-2-a10af32bc844@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261123-sf19a2890-pinctrl-v2-2-a10af32bc844@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-pinctrl",
+        "version": 2,
+        "index": 2
+      },
+      "patch": "20261123-sf19a2890-pinctrl-v2-2-a10af32bc844_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: pinctrl: Add Siflower SF19A2890 pin controller",
@@ -263,7 +305,13 @@
           "commitDate": "2026-12-03T08:52:25+01:00"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261123-sf19a2890-pinctrl-v2-1-a10af32bc844@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261123-sf19a2890-pinctrl-v2-1-a10af32bc844@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-pinctrl",
+        "version": 2,
+        "index": 1
+      },
+      "patch": "20261123-sf19a2890-pinctrl-v2-1-a10af32bc844_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: usb: dwc2: Add Siflower SF19A2890",
@@ -284,7 +332,13 @@
           "commitDate": "2026-12-03T22:02:55+01:00"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261120-sf19a2890-dwc2-v3-1-de377bd408a0@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261120-sf19a2890-dwc2-v3-1-de377bd408a0@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-dwc2",
+        "version": 3,
+        "index": 1
+      },
+      "patch": "20261120-sf19a2890-dwc2-v3-1-de377bd408a0_telaak.dev.patch"
     },
     {
       "subject": "leds: rgb: ktd202x: Don't let a blinking LED retime another one",
@@ -305,7 +359,13 @@
           "commitDate": "2026-11-26T19:10:03Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-11-98b836b1cddc@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-11-98b836b1cddc@telaak.dev/",
+      "series": {
+        "id": "ktd202x-et6326",
+        "version": 3,
+        "index": 11
+      },
+      "patch": "20261119-ktd202x-et6326-v3-11-98b836b1cddc_telaak.dev.patch"
     },
     {
       "subject": "leds: rgb: ktd202x: Fail the probe when the chip does not answer",
@@ -326,7 +386,13 @@
           "commitDate": "2026-11-26T19:10:03Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-10-98b836b1cddc@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-10-98b836b1cddc@telaak.dev/",
+      "series": {
+        "id": "ktd202x-et6326",
+        "version": 3,
+        "index": 10
+      },
+      "patch": "20261119-ktd202x-et6326-v3-10-98b836b1cddc_telaak.dev.patch"
     },
     {
       "subject": "leds: rgb: ktd202x: Limit the LED current to led-max-microamp",
@@ -347,7 +413,13 @@
           "commitDate": "2026-11-26T19:10:03Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-9-98b836b1cddc@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-9-98b836b1cddc@telaak.dev/",
+      "series": {
+        "id": "ktd202x-et6326",
+        "version": 3,
+        "index": 9
+      },
+      "patch": "20261119-ktd202x-et6326-v3-9-98b836b1cddc_telaak.dev.patch"
     },
     {
       "subject": "leds: rgb: ktd202x: Add hardware pattern support",
@@ -368,7 +440,13 @@
           "commitDate": "2026-11-26T19:10:03Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-8-98b836b1cddc@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-8-98b836b1cddc@telaak.dev/",
+      "series": {
+        "id": "ktd202x-et6326",
+        "version": 3,
+        "index": 8
+      },
+      "patch": "20261119-ktd202x-et6326-v3-8-98b836b1cddc_telaak.dev.patch"
     },
     {
       "subject": "leds: rgb: ktd202x: Add Etek ET6326 support",
@@ -389,7 +467,13 @@
           "commitDate": "2026-11-26T19:10:03Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-7-98b836b1cddc@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-7-98b836b1cddc@telaak.dev/",
+      "series": {
+        "id": "ktd202x-et6326",
+        "version": 3,
+        "index": 7
+      },
+      "patch": "20261119-ktd202x-et6326-v3-7-98b836b1cddc_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: leds: kinetic,ktd202x: Add Etek ET6326",
@@ -410,7 +494,13 @@
           "commitDate": "2026-11-26T19:10:03Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-6-98b836b1cddc@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-6-98b836b1cddc@telaak.dev/",
+      "series": {
+        "id": "ktd202x-et6326",
+        "version": 3,
+        "index": 6
+      },
+      "patch": "20261119-ktd202x-et6326-v3-6-98b836b1cddc_telaak.dev.patch"
     },
     {
       "subject": "leds: rgb: ktd202x: Keep the unlit colors of a blinking LED off",
@@ -431,7 +521,13 @@
           "commitDate": "2026-11-26T19:10:03Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-5-98b836b1cddc@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-5-98b836b1cddc@telaak.dev/",
+      "series": {
+        "id": "ktd202x-et6326",
+        "version": 3,
+        "index": 5
+      },
+      "patch": "20261119-ktd202x-et6326-v3-5-98b836b1cddc_telaak.dev.patch"
     },
     {
       "subject": "leds: rgb: ktd202x: Fix a division by zero with long blinks",
@@ -452,7 +548,13 @@
           "commitDate": "2026-11-26T19:10:03Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-4-98b836b1cddc@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-4-98b836b1cddc@telaak.dev/",
+      "series": {
+        "id": "ktd202x-et6326",
+        "version": 3,
+        "index": 4
+      },
+      "patch": "20261119-ktd202x-et6326-v3-4-98b836b1cddc_telaak.dev.patch"
     },
     {
       "subject": "leds: rgb: ktd202x: Never program an on time of zero",
@@ -473,7 +575,13 @@
           "commitDate": "2026-11-26T19:10:02Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-3-98b836b1cddc@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-3-98b836b1cddc@telaak.dev/",
+      "series": {
+        "id": "ktd202x-et6326",
+        "version": 3,
+        "index": 3
+      },
+      "patch": "20261119-ktd202x-et6326-v3-3-98b836b1cddc_telaak.dev.patch"
     },
     {
       "subject": "leds: rgb: ktd202x: Fix an out-of-bounds read with unused channels",
@@ -494,7 +602,13 @@
           "commitDate": "2026-11-26T19:10:02Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-2-98b836b1cddc@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-2-98b836b1cddc@telaak.dev/",
+      "series": {
+        "id": "ktd202x-et6326",
+        "version": 3,
+        "index": 2
+      },
+      "patch": "20261119-ktd202x-et6326-v3-2-98b836b1cddc_telaak.dev.patch"
     },
     {
       "subject": "leds: rgb: ktd202x: Fix the flash period of short blinks on 32 bit",
@@ -515,7 +629,13 @@
           "commitDate": "2026-11-26T19:10:02Z"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-1-98b836b1cddc@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-1-98b836b1cddc@telaak.dev/",
+      "series": {
+        "id": "ktd202x-et6326",
+        "version": 3,
+        "index": 1
+      },
+      "patch": "20261119-ktd202x-et6326-v3-1-98b836b1cddc_telaak.dev.patch"
     },
     {
       "subject": "net: dsa: mxl-gsw1xx: reset the switch through reset-gpios",
@@ -546,7 +666,13 @@
           "commitDate": "2026-11-19T11:25:43+01:00"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261115-mxl-gsw1xx-reset-v4-2-4ecd18c922e2@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261115-mxl-gsw1xx-reset-v4-2-4ecd18c922e2@telaak.dev/",
+      "series": {
+        "id": "mxl-gsw1xx-reset",
+        "version": 4,
+        "index": 2
+      },
+      "patch": "20261115-mxl-gsw1xx-reset-v4-2-4ecd18c922e2_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: net: dsa: lantiq,gswip: add reset-gpios",
@@ -577,7 +703,13 @@
           "commitDate": "2026-11-19T11:25:43+01:00"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261115-mxl-gsw1xx-reset-v4-1-4ecd18c922e2@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261115-mxl-gsw1xx-reset-v4-1-4ecd18c922e2@telaak.dev/",
+      "series": {
+        "id": "mxl-gsw1xx-reset",
+        "version": 4,
+        "index": 1
+      },
+      "patch": "20261115-mxl-gsw1xx-reset-v4-1-4ecd18c922e2_telaak.dev.patch"
     },
     {
       "subject": "ALSA: hda/generic: Add indep_dig_outs hint",
@@ -598,7 +730,12 @@
           "commitDate": "2026-11-05T08:55:10+01:00"
         }
       ],
-      "lore": null
+      "lore": null,
+      "series": {
+        "id": "ALSA: hda/generic",
+        "version": null,
+        "index": null
+      }
     },
     {
       "subject": "usb: ehci-pci: Set has_hostpc for TDI EHCI on Intel CE5300",
@@ -619,7 +756,12 @@
           "commitDate": "2026-12-03T22:30:36+01:00"
         }
       ],
-      "lore": null
+      "lore": null,
+      "series": {
+        "id": "usb: ehci-pci",
+        "version": null,
+        "index": null
+      }
     },
     {
       "subject": "usb: ehci-pci: Skip SBRN and port-wake reads on Intel CE5300",
@@ -640,7 +782,12 @@
           "commitDate": "2026-12-03T22:30:33+01:00"
         }
       ],
-      "lore": null
+      "lore": null,
+      "series": {
+        "id": "usb: ehci-pci",
+        "version": null,
+        "index": null
+      }
     },
     {
       "subject": "ASoC: ti: omap-mcbsp: Implement set_tdm_slot",
@@ -655,7 +802,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9@telaak.dev/",
+      "series": {
+        "id": "omap-mcbsp-tdm-slot",
+        "version": 4,
+        "index": 2
+      },
+      "patch": "20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9_telaak.dev.patch"
     },
     {
       "subject": "ASoC: ti: omap-mcbsp: Use all 8 bits of CLKGDV",
@@ -670,7 +823,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261203-omap-mcbsp-tdm-slot-v4-1-08985f4284f9@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261203-omap-mcbsp-tdm-slot-v4-1-08985f4284f9@telaak.dev/",
+      "series": {
+        "id": "omap-mcbsp-tdm-slot",
+        "version": 4,
+        "index": 1
+      },
+      "patch": "20261203-omap-mcbsp-tdm-slot-v4-1-08985f4284f9_telaak.dev.patch"
     },
     {
       "subject": "e1000: always cancel the reset task in e1000_remove()",
@@ -685,7 +844,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261203-e1000-remove-reset-task-v1-1-71d6e9464dc5@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261203-e1000-remove-reset-task-v1-1-71d6e9464dc5@telaak.dev/",
+      "series": {
+        "id": "e1000-remove-reset-task",
+        "version": 1,
+        "index": 1
+      },
+      "patch": "20261203-e1000-remove-reset-task-v1-1-71d6e9464dc5_telaak.dev.patch"
     },
     {
       "subject": "e1000: disable EEE on a CE4100 PHY under phylink",
@@ -700,7 +865,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261203-e1000-phylink-v2-4-0a8f80515363@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261203-e1000-phylink-v2-4-0a8f80515363@telaak.dev/",
+      "series": {
+        "id": "e1000-phylink",
+        "version": 2,
+        "index": 4
+      },
+      "patch": "20261203-e1000-phylink-v2-4-0a8f80515363_telaak.dev.patch"
     },
     {
       "subject": "e1000: attach a CE4100 PHY through phylink",
@@ -715,7 +886,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261203-e1000-phylink-v2-3-0a8f80515363@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261203-e1000-phylink-v2-3-0a8f80515363@telaak.dev/",
+      "series": {
+        "id": "e1000-phylink",
+        "version": 2,
+        "index": 3
+      },
+      "patch": "20261203-e1000-phylink-v2-3-0a8f80515363_telaak.dev.patch"
     },
     {
       "subject": "e1000: use phylink for a CE4100 fixed link",
@@ -730,7 +907,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261203-e1000-phylink-v2-2-0a8f80515363@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261203-e1000-phylink-v2-2-0a8f80515363@telaak.dev/",
+      "series": {
+        "id": "e1000-phylink",
+        "version": 2,
+        "index": 2
+      },
+      "patch": "20261203-e1000-phylink-v2-2-0a8f80515363_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: net: add the Intel CE4100 GbE",
@@ -745,7 +928,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261203-e1000-phylink-v2-1-0a8f80515363@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261203-e1000-phylink-v2-1-0a8f80515363@telaak.dev/",
+      "series": {
+        "id": "e1000-phylink",
+        "version": 2,
+        "index": 1
+      },
+      "patch": "20261203-e1000-phylink-v2-1-0a8f80515363_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: net: Add Siflower SF19A2890 GMAC",
@@ -760,7 +949,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261201-sf19a2890-gmac-v2-2-8d2c513db496@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261201-sf19a2890-gmac-v2-2-8d2c513db496@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-gmac",
+        "version": 2,
+        "index": 2
+      },
+      "patch": "20261201-sf19a2890-gmac-v2-2-8d2c513db496_telaak.dev.patch"
     },
     {
       "subject": "net: stmmac: Add Siflower SF19A2890 glue",
@@ -775,7 +970,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261201-sf19a2890-gmac-v2-3-8d2c513db496@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261201-sf19a2890-gmac-v2-3-8d2c513db496@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-gmac",
+        "version": 2,
+        "index": 3
+      },
+      "patch": "20261201-sf19a2890-gmac-v2-3-8d2c513db496_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: net: ethernet-controller: Allow a device-specific nvmem cell",
@@ -790,7 +991,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-gmac",
+        "version": 2,
+        "index": 1
+      },
+      "patch": "20261201-sf19a2890-gmac-v2-1-8d2c513db496_telaak.dev.patch"
     },
     {
       "subject": "net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused",
@@ -805,7 +1012,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev/",
+      "series": {
+        "id": "b53-bpdu-mirror",
+        "version": 3,
+        "index": 1
+      },
+      "patch": "20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f_telaak.dev.patch"
     },
     {
       "subject": "MIPS: configs: Add sf19a2890_defconfig",
@@ -820,7 +1033,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-5-1f808d38ab37@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-5-1f808d38ab37@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-mips",
+        "version": 3,
+        "index": 5
+      },
+      "patch": "20261126-sf19a2890-mips-v3-5-1f808d38ab37_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: mips: Add Siflower SF19A2890 based boards",
@@ -835,7 +1054,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-2-1f808d38ab37@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-2-1f808d38ab37@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-mips",
+        "version": 3,
+        "index": 2
+      },
+      "patch": "20261126-sf19a2890-mips-v3-2-1f808d38ab37_telaak.dev.patch"
     },
     {
       "subject": "MIPS: dts: Add Siflower SF19A2890 and GL.iNet GL-SFT1200",
@@ -850,7 +1075,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-4-1f808d38ab37@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-4-1f808d38ab37@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-mips",
+        "version": 3,
+        "index": 4
+      },
+      "patch": "20261126-sf19a2890-mips-v3-4-1f808d38ab37_telaak.dev.patch"
     },
     {
       "subject": "MIPS: Add support for Siflower MIPS SoCs",
@@ -865,7 +1096,17 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-1-1f808d38ab37@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-1-1f808d38ab37@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-mips",
+        "version": 3,
+        "index": 1
+      },
+      "patch": "20261126-sf19a2890-mips-v3-1-1f808d38ab37_telaak.dev.patch",
+      "carried": {
+        "name": "Chuanhong Guo",
+        "email": "gch981213@gmail.com"
+      }
     },
     {
       "subject": "MIPS: siflower: Override the kmalloc alignment",
@@ -880,7 +1121,17 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-3-1f808d38ab37@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-3-1f808d38ab37@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-mips",
+        "version": 3,
+        "index": 3
+      },
+      "patch": "20261126-sf19a2890-mips-v3-3-1f808d38ab37_telaak.dev.patch",
+      "carried": {
+        "name": "Chuanhong Guo",
+        "email": "gch981213@gmail.com"
+      }
     },
     {
       "subject": "reset: Add Siflower SF19A2890 peripheral reset driver",
@@ -895,7 +1146,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261125-sf19a2890-sysm-v6-6-181875c10682@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261125-sf19a2890-sysm-v6-6-181875c10682@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-sysm",
+        "version": 6,
+        "index": 6
+      },
+      "patch": "20261125-sf19a2890-sysm-v6-6-181875c10682_telaak.dev.patch"
     },
     {
       "subject": "clk: siflower: Add SF19A2890 peripheral clock driver",
@@ -910,7 +1167,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261125-sf19a2890-sysm-v6-5-181875c10682@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261125-sf19a2890-sysm-v6-5-181875c10682@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-sysm",
+        "version": 6,
+        "index": 5
+      },
+      "patch": "20261125-sf19a2890-sysm-v6-5-181875c10682_telaak.dev.patch"
     },
     {
       "subject": "clk: siflower: Add SF19A2890 clock manager driver",
@@ -925,7 +1188,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261125-sf19a2890-sysm-v6-3-181875c10682@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261125-sf19a2890-sysm-v6-3-181875c10682@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-sysm",
+        "version": 6,
+        "index": 3
+      },
+      "patch": "20261125-sf19a2890-sysm-v6-3-181875c10682_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: clock: Add Siflower SF19A2890 clock manager",
@@ -940,7 +1209,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261125-sf19a2890-sysm-v6-2-181875c10682@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261125-sf19a2890-sysm-v6-2-181875c10682@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-sysm",
+        "version": 6,
+        "index": 2
+      },
+      "patch": "20261125-sf19a2890-sysm-v6-2-181875c10682_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: clock: Add Siflower SF19A2890 peripheral clock/reset managers",
@@ -955,7 +1230,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261125-sf19a2890-sysm-v6-4-181875c10682@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261125-sf19a2890-sysm-v6-4-181875c10682@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-sysm",
+        "version": 6,
+        "index": 4
+      },
+      "patch": "20261125-sf19a2890-sysm-v6-4-181875c10682_telaak.dev.patch"
     },
     {
       "subject": "clk: siflower: Add SF19A2890 peripheral clock and reset manager driver",
@@ -970,7 +1251,17 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261122-sf19a2890-sysm-v4-4-bbfe1c495e2e@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261122-sf19a2890-sysm-v4-4-bbfe1c495e2e@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-sysm",
+        "version": 4,
+        "index": 4
+      },
+      "patch": "20261122-sf19a2890-sysm-v4-4-bbfe1c495e2e_telaak.dev.patch",
+      "carried": {
+        "name": "Chuanhong Guo",
+        "email": "gch981213@gmail.com"
+      }
     },
     {
       "subject": "dt-bindings: gpio: Add Siflower SF19A2890 GPIO controller",
@@ -985,7 +1276,17 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261122-sf19a2890-gpio-v3-1-3a4857ebc84a@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261122-sf19a2890-gpio-v3-1-3a4857ebc84a@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-gpio",
+        "version": 3,
+        "index": 1
+      },
+      "patch": "20261122-sf19a2890-gpio-v3-1-3a4857ebc84a_telaak.dev.patch",
+      "carried": {
+        "name": "Chuanhong Guo",
+        "email": "gch981213@gmail.com"
+      }
     },
     {
       "subject": "gpio: Add Siflower GPIO controller driver",
@@ -1000,7 +1301,17 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261122-sf19a2890-gpio-v3-2-3a4857ebc84a@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261122-sf19a2890-gpio-v3-2-3a4857ebc84a@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-gpio",
+        "version": 3,
+        "index": 2
+      },
+      "patch": "20261122-sf19a2890-gpio-v3-2-3a4857ebc84a_telaak.dev.patch",
+      "carried": {
+        "name": "Qingfang Deng",
+        "email": "qingfang.deng@siflower.com.cn"
+      }
     },
     {
       "subject": "usb: dwc2: Add Siflower SF19A2890 support",
@@ -1015,7 +1326,17 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261120-sf19a2890-dwc2-v3-2-de377bd408a0@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261120-sf19a2890-dwc2-v3-2-de377bd408a0@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-dwc2",
+        "version": 3,
+        "index": 2
+      },
+      "patch": "20261120-sf19a2890-dwc2-v3-2-de377bd408a0_telaak.dev.patch",
+      "carried": {
+        "name": "Chuanhong Guo",
+        "email": "gch981213@gmail.com"
+      }
     },
     {
       "subject": "usb: dwc2: Handle OTG interrupts that GINTSTS does not flag",
@@ -1030,22 +1351,17 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261120-sf19a2890-dwc2-v3-3-de377bd408a0@telaak.dev/"
-    },
-    {
-      "subject": "leds: ktd202x: Add Etek ET6326, hardware breathing and fixes",
-      "subsystem": "leds: ktd202x",
-      "author": {
-        "name": "Joseph Telaak via B4 Relay",
-        "email": "joseph@telaak.dev"
+      "lore": "https://lore.kernel.org/all/20261120-sf19a2890-dwc2-v3-3-de377bd408a0@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-dwc2",
+        "version": 3,
+        "index": 3
       },
-      "authorDate": "2026-11-20T00:07:37Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261119-ktd202x-et6326-v3-0-98b836b1cddc@telaak.dev/"
+      "patch": "20261120-sf19a2890-dwc2-v3-3-de377bd408a0_telaak.dev.patch",
+      "carried": {
+        "name": "Chuanhong Guo",
+        "email": "gch981213@gmail.com"
+      }
     },
     {
       "subject": "dt-bindings: phy: Add Siflower SF19A2890 USB 2.0 PHY",
@@ -1060,7 +1376,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261116-sf19a2890-usb-phy-v2-1-df3ce9d23f5a@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261116-sf19a2890-usb-phy-v2-1-df3ce9d23f5a@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-usb-phy",
+        "version": 2,
+        "index": 1
+      },
+      "patch": "20261116-sf19a2890-usb-phy-v2-1-df3ce9d23f5a_telaak.dev.patch"
     },
     {
       "subject": "phy: siflower: Add SF19A2890 USB 2.0 PHY driver",
@@ -1075,7 +1397,17 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261116-sf19a2890-usb-phy-v2-2-df3ce9d23f5a@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261116-sf19a2890-usb-phy-v2-2-df3ce9d23f5a@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-usb-phy",
+        "version": 2,
+        "index": 2
+      },
+      "patch": "20261116-sf19a2890-usb-phy-v2-2-df3ce9d23f5a_telaak.dev.patch",
+      "carried": {
+        "name": "Chuanhong Guo",
+        "email": "gch981213@gmail.com"
+      }
     },
     {
       "subject": "drm/bridge: adv7511: Accept S32_LE I2S samples",
@@ -1090,7 +1422,13 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261116-adv7511-s32-v1-1-40ae8228db42@telaak.dev/"
+      "lore": "https://lore.kernel.org/all/20261116-adv7511-s32-v1-1-40ae8228db42@telaak.dev/",
+      "series": {
+        "id": "adv7511-s32",
+        "version": 1,
+        "index": 1
+      },
+      "patch": "20261116-adv7511-s32-v1-1-40ae8228db42_telaak.dev.patch"
     }
   ]
 }
