@@ -41,7 +41,7 @@ The controller line looks like a product family. It is not. Behind the matching 
 
 **A deleted SoC came back.** The IO Extender's DM355 was dropped from mainline in 6.2. Four files restored from git history put it on a current kernel, and its FPGA now loads itself at boot to drive four RS-232 ports and eight IR outputs, every one verified against real hardware.
 
-**One board used to build, now eleven do.** Until September 2026 only the HC-800 produced an image. The others each failed differently: a board-name mismatch, a missing linker entry, a 64-bit atomic ARMv5 does not have, three absent `board.env` files, a `set -e` misfire, a driver mirrored onto boards with no such hardware, and a 64-bit divide needing a libgcc helper the kernel never links. All invisible while CI built a single board.
+**A 2026 kernel assumes things ARMv5 never had.** The DM355 predates the primitives modern kernel code takes for granted: 64-bit atomics the instruction set cannot express, and a 64-bit divide that resolves to a libgcc helper the kernel deliberately never links against. Putting a current kernel on a 2008 SoC means supplying the things upstream assumes are already there.
 
 ## What a rescued box does
 
