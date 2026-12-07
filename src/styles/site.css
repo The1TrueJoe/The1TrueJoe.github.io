@@ -429,13 +429,11 @@ a:hover {
   line-height: 0.94;
   letter-spacing: -0.035em;
   margin: 0 0 var(--space-6);
-  max-width: 20ch;
 }
 
 .article-head__lede {
   font-size: clamp(17px, 2vw, 22px);
   line-height: 1.45;
-  max-width: 52ch;
   margin: 0 0 var(--space-6);
 }
 
@@ -461,11 +459,10 @@ a:hover {
    it, so a section and its heading always travel together.
 
    The layout is an article, not a reference: the heading sits above its text
-   rather than beside it. Only the running text is held to a measure. Figures
-   and tables are left to the full width of the column, which is what gives the
-   page its rhythm and stops a 68ch paragraph sitting in a 1000px void. */
+   rather than beside it, and everything runs between the same two margins as
+   the title above it. Nothing is held to a narrower measure, so no block sits
+   in a void with the rest of the column empty beside it. */
 .prose {
-  --measure: 68ch;
   margin-top: var(--space-8);
 }
 
@@ -483,7 +480,6 @@ a:hover {
   letter-spacing: -0.02em;
   line-height: 1.15;
   margin: 0 0 var(--space-4);
-  max-width: var(--measure);
 }
 
 .prose-section__body > * {
@@ -493,16 +489,6 @@ a:hover {
 
 .prose-section__body > *:last-child {
   margin-bottom: 0;
-}
-
-/* Text is held to a measure; everything else is not. */
-.prose-section__body > p,
-.prose-section__body > ul,
-.prose-section__body > ol,
-.prose-section__body > h3,
-.prose-section__body > h4,
-.prose-section__body > blockquote {
-  max-width: var(--measure);
 }
 
 .prose h3 {
@@ -530,8 +516,8 @@ a:hover {
   display: block;
 }
 
-/* An image is its own block, wider than the measure, with its alt doubling as
-   a caption so a skimming reader gets the point without opening anything. */
+/* An image is its own block, with its alt doubling as a caption so a skimming
+   reader gets the point without opening anything. */
 .prose-section__body > p:has(> img) {
   max-width: none;
   margin: var(--space-6) 0;

@@ -27,9 +27,9 @@ I am building the whole stack in the open instead, and holding it to upstream st
 
 ![Minecraft 1.7.10 on an Atom CE5300, read back from the GPU. Open stack end to end.](/assets/images/powervr-sgx-minecraft.webp)
 
-## Four layers, nothing proprietary
+## The stack
 
-The stack goes all the way down. There is no blob at any level, including the firmware that runs on the GPU itself.
+Four layers, and no blob at any of them, including the firmware that runs on the GPU itself.
 
 | Layer | What it is |
 | --- | --- |
@@ -38,9 +38,9 @@ The stack goes all the way down. There is no blob at any level, including the fi
 | Microkernel | Firmware for the GPU's own USSE processor, written in USSE assembly with an assembler built for the purpose |
 | Silicon | PowerVR SGX545, with the SGX530 and SGX531 in bring-up |
 
-## Past the ceiling the vendor set
+## What it supports
 
-Intel's blob for the CE5300 never offered more than OpenGL ES 2.0. That was the ceiling the hardware shipped with, and for a decade it was the only ceiling anyone had. The open stack clears it.
+Intel's blob for the CE5300 never offered more than OpenGL ES 2.0. For a decade that was the most anyone could get out of this hardware. The open stack goes further.
 
 | Capability | State |
 | --- | --- |
@@ -51,13 +51,13 @@ Intel's blob for the CE5300 never offered more than OpenGL ES 2.0. That was the 
 | Xorg desktop | Xfce on glamor, with a hung program recovered rather than taking the machine down |
 | H.264 decode | Next: Cedarview's MSVDX through VA-API |
 
-Getting past the vendor on its own hardware was not the easy half. Writing a driver that matches a blob is a porting job. Writing one that does more than the blob ever did means the hardware has to be understood rather than imitated, which is why every register fact goes in the documentation with its evidence before any code depends on it.
+Matching a blob is a porting job. Going past one means the hardware has to be understood rather than imitated, which is why every register fact goes in the documentation with its evidence before any code depends on it.
 
 ![glxgears: three gears, red, green and blue, in an X11 window](/assets/images/powervr-sgx-glxgears.webp)
 
-## Measured against the driver it replaces
+## Benchmarks
 
-The point was never that it exists. It has to beat the thing it replaces, so everything is benchmarked against Intel's own Linux driver on the same board.
+Everything is measured against Intel's own Linux driver on the same board.
 
 | Measure | This driver | Intel's |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ The SGX545 is no longer the only target. The kernel driver, the microkernel and 
 | SGX545 | Intel Clover Trail | Working, tested on an HP ElitePad 900 |
 | SGX530, SGX531 | TI OMAP3, AM335x | Bring-up |
 
-## Installing it
+## Installing
 
 Signed Debian 13 packages from an apt repository. Three commands on Cedarview, amd64 with i386 beside it.
 

@@ -21,9 +21,9 @@ Control4 controllers are well-built Linux machines that stop being useful the mo
 
 openHC replaces the stack from the kernel up: a current Linux kernel and a root filesystem built from source with Buildroot, on the controller you already own.
 
-## Five machines in matching cases
+## The five machines
 
-The controller line looks like a product family. It is not. Under the identical black cases are five unrelated computers with five unrelated boot chains, and each one had to be opened on its own terms.
+The controller line looks like a product family, but under the identical black cases are five unrelated computers with five unrelated boot chains. Each one had to be opened on its own terms.
 
 | Machine | SoC | The way in |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ The controller line looks like a product family. It is not. Under the identical 
 
 A companion microcontroller owns the IR and serial jacks on most of them. It is bound by firmware as a serdev device rather than attached from userspace, which on the HC-800 meant describing it to ACPI from an SSDT prepended to the initrd, because its UART belongs to the BIOS and a tree-described one would be polled too slowly for IR.
 
-## What actually runs
+## Board status
 
 Eleven board profiles build. Six have been proven on real silicon, and the difference between "builds" and "booted" is the only distinction that matters when you are about to write to a device.
 
@@ -51,9 +51,9 @@ Eleven board profiles build. Six have been proven on real silicon, and the diffe
 
 Until September 2026 only the HC-800 produced an image at all. The other boards each failed for a different reason: a board-name mismatch, a missing linker entry, a 64-bit atomic ARMv5 does not have, three absent `board.env` files, a `set -e` misfire, a driver mirrored onto boards with no such hardware, and a 64-bit divide needing a libgcc helper the kernel never links. Every one was invisible while CI built a single board.
 
-## Nothing irreversible
+## Getting back to stock
 
-Flashing the wrong image at real hardware is the failure that ends the project for whoever tries it. So `ohc-flash` identifies the board before it will install anything, and `ohc-flash plan` prints what an install would do without doing it.
+Flashing the wrong image at a real controller is how someone ends up with a brick, so `ohc-flash` identifies the board before it will install anything, and `ohc-flash plan` prints what an install would do without doing it.
 
 > Every supported board has a documented path back to stock: the factory-restore button on the EA family, deleting `boot.scr` on the CA-1, one line of GRUB config on the HC-800. Three failed openHC boots fall back to stock on their own, and the netboot loops used during bring-up write no flash at all. A firmware project that cannot be undone is one nobody should install.
 
