@@ -67,7 +67,7 @@ Every board runs the same openHC image and the same services. What differs is th
 | HC-250 | OMAP36xx A8 | 4 | 1 | 1 | TPS65950, HDMI | LAN9220, Wi-Fi station only |
 | CA-1 | i.MX6SL A9 | none | none | none | none, headless | FEC, Wi-Fi |
 
-Every one of them carries a Zigbee radio. The EA family reaches it over USB, everything else over an on-chip UART.
+Every one of them carries a Zigbee radio. The EA family reaches it over USB, everything else over an on-chip UART. None of them ship with Z-Wave: the CA-1 takes a module for it, and the rest take a USB dongle.
 
 ## Reprogramming the microcontroller in circuit
 
