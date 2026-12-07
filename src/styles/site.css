@@ -84,6 +84,42 @@ a:hover {
   color: var(--color-text);
 }
 
+/* Hidden at desktop width, and hidden entirely until the script says the menu
+   works: without JavaScript the nav stays a visible list and a button that
+   cannot open anything would be a trap. */
+.nav-toggle {
+  display: none;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  padding: var(--space-2) 0;
+  cursor: pointer;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-toggle__bars {
+  display: inline-grid;
+  gap: 5px;
+  width: 22px;
+}
+
+.nav-toggle__bars span {
+  display: block;
+  height: 2px;
+  background: var(--color-text);
+}
+
+/* The bars become a single rule when it is open, which reads as "this closes". */
+[data-nav-open="true"] .nav-toggle__bars span:last-child {
+  opacity: 0;
+}
+
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -529,6 +565,20 @@ a:hover {
   margin: var(--space-6) 0;
 }
 
+/* A chart scaled to a phone's width would render its own labels at four pixels,
+   so it keeps a legible size and the block scrolls instead, the same bargain the
+   wide tables make. */
+.prose-chart {
+  margin: var(--space-6) 0;
+  overflow-x: auto;
+}
+
+.prose-chart svg {
+  display: block;
+  min-width: 680px;
+  height: auto;
+}
+
 /* Data, not prose: the quickest thing on the page to skim. */
 .prose table {
   width: 100%;
@@ -760,10 +810,60 @@ a:hover {
     --shell-pad: var(--space-4);
   }
 
-  /* The nav wraps to two rows here; sticking that to the top would hold about a
-     third of the viewport hostage, so let it scroll away. */
-  .site-header {
-    position: static;
+  [data-nav-ready] .nav-toggle {
+    display: inline-flex;
+  }
+
+  /* The nav becomes the menu: a full-screen panel under the header's own row,
+     not a dropdown and not a second row of links. */
+  [data-nav-ready] .site-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+    background: var(--color-bg);
+    padding: 96px var(--space-4) var(--space-8);
+    overflow-y: auto;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    text-transform: none;
+  }
+
+  [data-nav-ready][data-nav-open="false"] .site-nav {
+    display: none;
+  }
+
+  /* The page behind must not scroll under an open panel. */
+  [data-nav-open="true"] body {
+    overflow: hidden;
+  }
+
+  [data-nav-ready] .site-nav a {
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    padding: var(--space-2) 0;
+    border-bottom: 2px solid var(--color-divider);
+  }
+
+  [data-nav-ready] .site-nav .btn-primary {
+    justify-self: start;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    border-bottom: 0;
+    margin-top: var(--space-4);
+  }
+
+  /* The toggle has to stay above the panel it opens, and the brand beside it. */
+  [data-nav-open="true"] .site-header__inner {
+    position: relative;
+    z-index: 40;
+  }
+
+  /* With the nav out of the row the header no longer wraps, so it can stick. */
+  [data-nav-ready] .site-header {
+    position: sticky;
   }
 
   .work-entry {

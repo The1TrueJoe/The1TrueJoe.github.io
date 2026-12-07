@@ -67,4 +67,4 @@ The vision pipeline runs on ROS and does three jobs: lane tracking, obstacle det
 
 ## Handing it over
 
-I founded the project at the South Carolina Governor's School and led it across two cycles, through three revisions of the hardware between 2022 and 2024. Alongside the boards I mentored more than twenty students and set up a curriculum for autonomous systems development, so the platform kept moving after its original team left.
+I founded the project at the South Carolina Governor's School and led it across two cycles, 2022 and 2023, through three revisions of the hardware. Alongside the boards I mentored more than twenty students and set up a curriculum for autonomous systems development, so the platform kept moving after its original team left.

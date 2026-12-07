@@ -71,6 +71,19 @@ Everything is measured against Intel's own Linux driver on the same board.
 | Doom 3 on an Atom N2600 | ~30 FPS | slower, under Windows |
 | Binary blobs | 0 | kernel, firmware and userspace |
 
+The first run of the suite was not close. Over the following week the gap closed, and the thing that closed it was not the GPU: it was the kernel flushing imported buffers it did not need to, and a ring too shallow to keep a frame in flight.
+
+<div class="prose-chart"><svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" role="img" width="100%" aria-label="Minecraft frame rate on the open stack rising from 6.1 to 13.6 frames per second, passing Intel's closed driver at 13.5">
+<text x="16" y="20" font-size="14" font-weight="700" fill="#201e1d">Minecraft 1.7.10, EA-1, 720x480, standing</text>
+<text x="16" y="36" font-size="12.5" fill="#605d5d">Frames per second on the open stack, as the gap closed</text>
+<line x1="16" y1="272.0" x2="850" y2="272.0" stroke="#d7d3d3" stroke-width="1"/><text x="858" y="276.0" font-size="12" fill="#9b9797">0</text><line x1="16" y1="215.0" x2="850" y2="215.0" stroke="#d7d3d3" stroke-width="1"/><text x="858" y="219.0" font-size="12" fill="#9b9797">4</text><line x1="16" y1="158.0" x2="850" y2="158.0" stroke="#d7d3d3" stroke-width="1"/><text x="858" y="162.0" font-size="12" fill="#9b9797">8</text><line x1="16" y1="101.0" x2="850" y2="101.0" stroke="#d7d3d3" stroke-width="1"/><text x="858" y="105.0" font-size="12" fill="#9b9797">12</text><line x1="16" y1="44.0" x2="850" y2="44.0" stroke="#d7d3d3" stroke-width="1"/><text x="858" y="48.0" font-size="12" fill="#9b9797">16</text>
+<line x1="16" y1="79.6" x2="850" y2="79.6" stroke="#201e1d" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="858" y="71.6" font-size="12.5" font-weight="700" fill="#201e1d">Intel's DDK</text>
+<text x="858" y="88.6" font-size="12.5" fill="#605d5d">13.5</text>
+<rect x="68.2" y="185.1" width="104.0" height="86.9" fill="#ec3013"/><text x="120.2" y="175.1" text-anchor="middle" font-size="19" font-weight="700" fill="#201e1d">6.1</text><text x="120.2" y="294.0" text-anchor="middle" font-size="12.5" fill="#605d5d">4 Nov</text><rect x="276.8" y="121.0" width="104.0" height="151.0" fill="#ec3013"/><text x="328.8" y="111.0" text-anchor="middle" font-size="19" font-weight="700" fill="#201e1d">10.6</text><text x="328.8" y="294.0" text-anchor="middle" font-size="12.5" fill="#605d5d">9 Nov</text><rect x="485.2" y="112.4" width="104.0" height="159.6" fill="#ec3013"/><text x="537.2" y="102.4" text-anchor="middle" font-size="19" font-weight="700" fill="#201e1d">11.2</text><text x="537.2" y="294.0" text-anchor="middle" font-size="12.5" fill="#605d5d">import flushes cut</text><rect x="693.8" y="78.2" width="104.0" height="193.8" fill="#ec3013"/><text x="745.8" y="68.2" text-anchor="middle" font-size="19" font-weight="700" fill="#201e1d">13.6</text><text x="745.8" y="294.0" text-anchor="middle" font-size="12.5" fill="#605d5d">four ring slots</text>
+<line x1="16" y1="272" x2="850" y2="272" stroke="#201e1d" stroke-width="2"/>
+</svg></div>
+
 ![dEQP-GLES2 failures by test group, comparing the first pass, the current driver and the stock DDK](/assets/images/powervr-sgx-deqp.webp)
 
 ## Where it runs

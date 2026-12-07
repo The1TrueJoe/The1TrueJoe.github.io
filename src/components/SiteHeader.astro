@@ -23,10 +23,17 @@ const links = [
     edge, so full-bleed content — the Now panel — passes cleanly underneath it.
     The inner element holds the rule, which stays on the measure with every
     other divider on the page. */}
-<header class="site-header">
+<header class="site-header" data-header>
   <div class="site-header__inner">
     <a class="site-header__brand" href="/">{site.name.toUpperCase()}</a>
-    <nav class="site-nav" aria-label="Primary">
+
+    {/* Only ever shown on narrow screens; the nav itself is the menu there. */}
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__label" data-nav-label>Menu</span>
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
       {
         links.map((link) => (
           <a href={link.href} aria-current={link.key === current ? "page" : undefined}>
@@ -41,3 +48,53 @@ const links = [
   </div>
 </header>
 
+<script>
+  /**
+   * The narrow-screen menu.
+   *
+   * The nav is the menu: on a phone it becomes a full-screen panel rather than
+   * a second row of links, and the same markup serves both widths. Everything
+   * is driven off one attribute on <html>, so the panel, the button and the
+   * scroll lock cannot disagree with each other.
+   *
+   * Without JavaScript the nav stays a plain visible list, which is why the
+   * open state is set here rather than assumed in the stylesheet.
+   */
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+  const label = document.querySelector<HTMLElement>("[data-nav-label]");
+  const nav = document.getElementById("site-nav");
+
+  if (toggle && nav) {
+    root.dataset.navReady = "true";
+
+    const setOpen = (open: boolean) => {
+      root.dataset.navOpen = String(open);
+      toggle.setAttribute("aria-expanded", String(open));
+      if (label) label.textContent = open ? "Close" : "Menu";
+    };
+
+    setOpen(false);
+    toggle.addEventListener("click", () => setOpen(root.dataset.navOpen !== "true"));
+
+    // Following a link closes it, including the same-page anchors, which do not
+    // navigate and so would otherwise leave the panel covering what they jumped to.
+    nav.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) setOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && root.dataset.navOpen === "true") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Reaching a width where the menu no longer applies must not leave the
+    // document stuck behind a closed panel's scroll lock.
+    const wide = window.matchMedia("(min-width: 641px)");
+    wide.addEventListener("change", (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>
