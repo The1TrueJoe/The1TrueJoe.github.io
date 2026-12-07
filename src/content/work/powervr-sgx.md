@@ -51,9 +51,11 @@ Intel's blob for the CE5300 never offered more than OpenGL ES 2.0. For a decade 
 | Xorg desktop | Xfce on glamor, with a hung program recovered rather than taking the machine down |
 | H.264 decode | Next: Cedarview's MSVDX through VA-API |
 
-Matching a blob is a porting job. Going past one means the hardware has to be understood rather than imitated, which is why every register fact goes in the documentation with its evidence before any code depends on it.
+Every frame is checked against Intel's driver on the same board, side by side, before it counts as working. Matching a blob is a porting job. Going past one means the hardware has to be understood rather than imitated, which is why every register fact goes in the documentation with its evidence before any code depends on it.
 
-![glxgears: three gears, red, green and blue, in an X11 window](/assets/images/powervr-sgx-glxgears.webp)
+![Minecraft's world-select screen rendered twice, the open driver on the left and Intel's closed driver on the right, pixel for pixel identical](/assets/images/powervr-sgx-vs-intel.webp)
+
+![Six blend modes drawn twice: Intel's driver on the top row, the open driver on the bottom, matching in every case](/assets/images/powervr-sgx-blend-ab.webp)
 
 ## Benchmarks
 

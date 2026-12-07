@@ -3,8 +3,8 @@ title: openHC
 order: 2
 category: Firmware
 status: wip
-summary: Open, kernel-up firmware for Control4 home controllers. A modern Linux kernel and root filesystem built from source, running on eleven board profiles across five unrelated machines the vendor shipped locked, six of them proven on real silicon.
-lede: Open, kernel-up firmware for Control4 controllers. A modern Linux kernel and root filesystem, built from source, running on hardware the vendor shipped locked. This is the firmware, and the full account of how each box was opened.
+summary: Thousand-dollar home automation controllers, abandoned on kernels as old as 2.6.28, brought up to a 2026 Linux kernel with proper patches. Five unrelated machines, six of them running it today, and a GPU now doing things it was never meant to do.
+lede: Thousand-dollar proprietary controllers, stuck on ancient kernels, turned back into useful Linux machines.
 tags:
   - Rust
   - Buildroot
@@ -17,13 +17,13 @@ live: https://telaak.dev/openHC/
 draft: false
 ---
 
-Control4 controllers are well-built Linux machines that stop being useful the moment the vendor decides they are old. The silicon is fine. Intel CE5310, Atom D525, i.MX6 SoloLite, TI DaVinci DM355, TI OMAP3630, and none of it is the reason a working box becomes e-waste.
+A Control4 controller costs north of a thousand dollars and is a perfectly good Linux computer. Then the vendor decides it is old, the updates stop, and it is stuck on whatever kernel it shipped with. Across the line that means anything from **2.6.28 to 3.16**, some of it approaching two decades old.
 
-openHC replaces the stack from the kernel up: a current Linux kernel and a root filesystem built from source, on the controller you already own. Six of them boot it and keep booting it after a power cut.
+None of that is the hardware's fault. openHC puts **Linux 7.1.8** on these boxes, built from source with real kernel patches rather than a vendor fork, and leaves them as general-purpose machines that happen to have relays, IR blasters and Zigbee radios attached.
 
 ## Five computers in identical cases
 
-The controller line looks like a product family. It is not. Behind the matching black plastic are five unrelated machines, and getting into each one was a different problem.
+The controller line looks like a product family. It is not. Behind the matching black plastic are five unrelated machines, and getting into each one was its own problem.
 
 | Machine | SoC | How it opens |
 | --- | --- | --- |
@@ -33,19 +33,19 @@ The controller line looks like a product family. It is not. Behind the matching 
 | IO Extender V1 | TI DaVinci DM355 | An ARMv5 SoC that mainline deleted in 6.2. Four files were resurrected out of git history to bring the platform back |
 | HC-250 | TI OMAP3630 | Installs to the SD card inside the case and boots through the stock bootloader |
 
-## The parts that were supposed to be impossible
+## Doing things the hardware was never sold to do
 
-**A blown secure-boot fuse did not stop it.** The EA-3 ships with its fuse burned, which is meant to be the end of the conversation. It runs an unsigned, self-built kernel from eMMC and survives a power cycle.
+**The GPU is the best example.** The EA family's PowerVR SGX545 existed to draw a set-top menu, and had no open driver. It now runs OpenGL and plays Minecraft on a fully open stack that outperforms Intel's own closed driver. That work grew into its own project, [powervr_sgx](/work/powervr-sgx).
 
-**A dead SoC came back.** The IO Extender's DM355 was removed from mainline in 6.2. Restoring four files from history put it on a current kernel, and its FPGA now loads itself at boot to drive four RS-232 ports and eight IR outputs, each verified against real hardware rather than assumed.
+**A blown secure-boot fuse did not stop it.** The EA-3 ships with its fuse burned, which is supposed to end the conversation. It boots an unsigned, self-built kernel from eMMC and survives a power cycle.
 
-**The GPU everyone said was unusable now runs OpenGL.** The EA family's PowerVR SGX545 had no open driver and prevailing wisdom said it would never have one. That turned into [powervr_sgx](/work/powervr-sgx), a complete open graphics stack that now outperforms Intel's own.
+**A deleted SoC came back.** The IO Extender's DM355 was dropped from mainline in 6.2. Four files restored from git history put it on a current kernel, and its FPGA now loads itself at boot to drive four RS-232 ports and eight IR outputs, every one verified against real hardware.
 
-**Eight boards used to be one.** Until September 2026 only the HC-800 produced an image at all. Each of the others failed differently: a board-name mismatch, a missing linker entry, a 64-bit atomic ARMv5 does not have, three absent `board.env` files, a `set -e` misfire, a driver mirrored onto boards with no such hardware, and a 64-bit divide needing a libgcc helper the kernel never links. All of it was invisible while CI built a single board.
+**One board used to build, now eleven do.** Until September 2026 only the HC-800 produced an image. The others each failed differently: a board-name mismatch, a missing linker entry, a 64-bit atomic ARMv5 does not have, three absent `board.env` files, a `set -e` misfire, a driver mirrored onto boards with no such hardware, and a 64-bit divide needing a libgcc helper the kernel never links. All invisible while CI built a single board.
 
-## What the boxes do now
+## What a rescued box does
 
-Eleven board profiles build and six are proven on real silicon, running openHC's own services rather than Control4's.
+Six are proven on real silicon, running openHC's own services instead of Control4's.
 
 | Controller | What it drives |
 | --- | --- |
@@ -56,8 +56,6 @@ Eleven board profiles build and six are proven on real silicon, running openHC's
 | CA-1 | Rust dashboard with captive-portal Wi-Fi setup |
 | EA-1 | Netboots to a shell with Wi-Fi and SSH up |
 
-A Rust workspace supplies the on-device services. `ohc-webd` serves the dashboard and `ohc-portal` handles first-boot setup. The whole image builds in Docker with one command, and nothing is installed on the host but Docker and Python.
-
-Every board keeps a documented path back to Control4's own firmware, and three failed boots fall back to stock on their own. Nothing here is a one-way door.
+A Rust workspace supplies the on-device services: `ohc-webd` for the dashboard, `ohc-portal` for first-boot setup. The whole image builds in Docker with one command, with nothing on the host but Docker and Python.
 
 No vendor code is redistributed. Interfaces were learned by reading lawfully-owned units and Control4's published GPL sources, and the implementations are mine. MIT licensed, and not affiliated with or endorsed by Control4 or Snap One.
