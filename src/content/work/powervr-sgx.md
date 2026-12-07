@@ -21,7 +21,9 @@ live: https://telaak.dev/powervr_sgx/
 draft: false
 ---
 
-The PowerVR SGX545 sits in a lot of 2012-era machines. Intel's Cedarview Atoms, sold as GMA 3600 and 3650, cover the N2600, N2800, D2500, D2550 and D2700. The Atom CE5300 turns up in set-top boxes and home controllers. Intel shipped a closed driver for all of it once, then stopped. On a modern kernel every one of those machines draws its entire desktop on the CPU.
+The PowerVR SGX545 sits in a lot of 2012-era machines. Intel's Cedarview Atoms, sold as GMA 3600 and 3650, cover the N2600, N2800, D2500, D2550 and D2700. The Atom CE5300 turns up in set-top boxes and home controllers.
+
+There has never been a public driver for any of it. What shipped was Imagination's DDK: a closed 32-bit userspace against a private kernel module that never moved past **Linux 3.16**, and it topped out at **OpenGL ES 2.0**. None of that builds against a current kernel, so on anything modern these machines draw their entire desktop on the CPU.
 
 I am building the whole stack in the open instead, and holding it to upstream standards. Every hardware fact the code relies on gets written up in the documentation first, with how it was established, and confirmed on a real board before anything is built on top of it.
 
@@ -40,7 +42,7 @@ Four layers, and no blob at any of them, including the firmware that runs on the
 
 ## What it supports
 
-Intel's blob for the CE5300 never offered more than OpenGL ES 2.0. For a decade that was the most anyone could get out of this hardware. The open stack goes further.
+The DDK stopped at OpenGL ES 2.0, in a 32-bit userspace, on a kernel frozen at 3.16. For a decade that was the most anyone could get out of this hardware. The open stack is 64-bit, builds against a current kernel, and goes considerably further.
 
 | Capability | State |
 | --- | --- |

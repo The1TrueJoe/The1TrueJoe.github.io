@@ -35,9 +35,11 @@ The controller line looks like a product family. It is not. Behind the matching 
 
 ## Doing things the hardware was never sold to do
 
-**The GPU had no open driver, so I wrote the whole stack.** The EA family's PowerVR SGX545 existed to draw a set-top menu. Intel shipped a closed driver for it once and then stopped, which on a modern kernel leaves the machine drawing its desktop on the CPU. It now runs OpenGL with nothing proprietary at any layer: a DRM kernel driver with GEM, `drm_gpuvm` and a `drm_sched` job queue; firmware for the GPU's own USSE processor, written in USSE assembly using an assembler built for the purpose because none existed; and a Mesa gallium driver carrying its own NIR to USSE shader compiler.
+**The GPU had no driver anyone could use.** There has never been a public driver for the SGX545. What shipped on these boxes was Imagination's DDK as Control4 received it: a closed 32-bit userspace against a private kernel module that never moved past **Linux 3.16**, capped at **OpenGL ES 2.0**. None of it builds against a current kernel, so putting 7.1.8 on the box costs you the GPU entirely.
 
-It passes more dEQP-GLES2 tests than Intel's driver managed, with zero GPU hangs, and it clears the OpenGL ES 2.0 ceiling the blob set by running ES 3.0 and OpenGL 3.1 on silicon from 2012. That work outgrew openHC and became [powervr_sgx](/work/powervr-sgx).
+So it was rebuilt, open at every layer: a DRM kernel driver with GEM, `drm_gpuvm` and a `drm_sched` job queue; firmware for the GPU's own USSE processor, written in USSE assembly using an assembler built for the purpose because none existed; and a Mesa gallium driver carrying its own NIR to USSE shader compiler.
+
+The result is 64-bit, runs on a current kernel, and goes well past the cap the DDK set: **OpenGL ES 3.0 and OpenGL 3.1** on silicon from 2012, passing more dEQP-GLES2 tests than the vendor stack ever did and with zero GPU hangs. That work outgrew openHC and became [powervr_sgx](/work/powervr-sgx).
 
 **A blown secure-boot fuse did not stop it.** The EA-3 ships with its fuse burned, which is supposed to end the conversation. It boots an unsigned, self-built kernel from eMMC and survives a power cycle.
 
@@ -56,14 +58,16 @@ All four apply in sequence and link a 7.2 MB zImage on `multi_v5` with zero unde
 
 Every board runs the same openHC image and the same services. What differs is the hardware underneath, and no two of these are alike.
 
-| Controller | SoC and storage | What is bolted to it |
-| --- | --- | --- |
-| EA-1 | Atom CE5310, 1.5 GB, 7.6 GB eMMC | 4 IR jacks, 2 combo RS-232, no relays or contacts. Atheros Wi-Fi, Zigbee over USB, an ADAU1451 audio DSP, HDMI off the PowerVR |
-| EA-3 | Atom CE5310, 1.5 GB, 7.6 GB eMMC | A BCM53125 switch instead of Wi-Fi, 6 IR jacks, 3 combo RS-232, one relay and one contact, Z-Wave, line, coax and HDMI audio out |
-| EA-5 | Atom CE53xx | The audio box: two ADAU1451 DSPs behind a Spartan-6 FPGA, two AK4490 DACs and an AK5388, 8 IR jacks, 4 relays, 4 contacts, a 5-port switch |
-| HC-800 | Atom D525, 2 GB, 8 GB SATA SSD | Not embedded at all. Two cores, Intel graphics, 4 relays, 4 contacts, 6 IR jacks and two real host UARTs |
-| HC-250 | OMAP36xx A8, 512 MB, NAND plus an interior SD | 4 IR jacks, one relay, one contact, Zigbee on an on-chip UART, Wi-Fi as a station only, analog audio and HDMI |
-| CA-1 | i.MX6SL A9, 1 GB, eMMC plus SPI-NOR | The odd one out: headless, no IO microcontroller, no IR and no relays. One combo RS-232/485, Zigbee, Z-Wave and Wi-Fi |
+| Controller | SoC | IR jacks | Relays | Contacts | Audio | Network |
+| --- | --- | --- | --- | --- | --- | --- |
+| EA-1 | Atom CE5310 | 4 | none | none | ADAU1451 DSP | e1000, Atheros Wi-Fi |
+| EA-3 | Atom CE5310 | 6 | 1 | 1 | ADAU1451 DSP, AK4621EF codec | e1000 plus a 2-port BCM53125 switch, no Wi-Fi |
+| EA-5 | Atom CE53xx | 8 | 4 | 4 | Two ADAU1451 DSPs behind a Spartan-6 FPGA, two AK4490 DACs, an AK5388 | e1000 plus a 5-port switch |
+| HC-800 | Atom D525 | 6 | 4 | 4 | Intel HD audio | RTL8168, USB Wi-Fi |
+| HC-250 | OMAP36xx A8 | 4 | 1 | 1 | TPS65950, HDMI | LAN9220, Wi-Fi station only |
+| CA-1 | i.MX6SL A9 | none | none | none | none, headless | FEC, Wi-Fi |
+
+Every one of them carries a Zigbee radio. The EA family reaches it over USB, everything else over an on-chip UART.
 
 ## The microcontroller nobody documented
 
