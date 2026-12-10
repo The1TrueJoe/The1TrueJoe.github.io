@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T06:39:47.320Z",
+  "generatedAt": "2026-12-10T06:40:02.493Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -14,7 +14,7 @@
       "refs": [
         "master"
       ],
-      "head": "b83b037f934ea2bca81cc159e11e6814bb435ac7",
+      "head": "07aa4b02beee4a457f4d96b3a26d1a51faa2538f",
       "describe": "v7.4-rc6",
       "commits": 0
     },
@@ -25,9 +25,9 @@
       "refs": [
         "master"
       ],
-      "head": "9506959bd8b31926e29de94eb4edadf4ff2b1653",
+      "head": "15908e5a31434d8e401f705a065ad534c8a6b22a",
       "describe": null,
-      "commits": 25
+      "commits": 27
     },
     {
       "name": "iio",
@@ -38,7 +38,7 @@
         "togreg",
         "fixes-togreg"
       ],
-      "head": "b9e48c71faf371d5866a7ac3eeb7bcc2779ad95b",
+      "head": "c12787fa741af4c9b05e5aedfe3699cf24367636",
       "describe": null,
       "commits": 6
     },
@@ -61,7 +61,7 @@
       "refs": [
         "main"
       ],
-      "head": "3d7d0b7b047145ec2678a2144cfe25d399e1bf29",
+      "head": "9bdf19a2c2479b79c9d11a5390d793f57287cd12",
       "describe": null,
       "commits": 2
     },
@@ -83,7 +83,7 @@
       "refs": [
         "for-next"
       ],
-      "head": "3bed354c95bdb036446215560504c56761656486",
+      "head": "7cd3ebc8adb0183986725d8ac04dc2694eb2cc57",
       "describe": null,
       "commits": 2
     }
@@ -111,6 +111,11 @@
       "predictedRelease": null,
       "trees": [
         {
+          "name": "linux-next",
+          "sha": "81cc0254cecd76353037d4ec7ec394110119bfe1",
+          "commitDate": "2026-12-08T12:28:47Z"
+        },
+        {
           "name": "asoc",
           "sha": "81cc0254cecd76353037d4ec7ec394110119bfe1",
           "commitDate": "2026-12-08T12:28:47Z"
@@ -137,6 +142,11 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [
+        {
+          "name": "linux-next",
+          "sha": "313b4535416a45fcb1ec9e45d6addfe251cfe873",
+          "commitDate": "2026-12-08T12:28:47Z"
+        },
         {
           "name": "asoc",
           "sha": "313b4535416a45fcb1ec9e45d6addfe251cfe873",
