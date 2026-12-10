@@ -79,12 +79,7 @@ const description = `Linux kernel patches by ${site.name}, and where each one st
                 {group.patches.map((patch) => (
                   <li class="patch">
                     <div class="patch__row">
-                      <span class="patch__subject">
-                        {patch.subject}
-                        {patch.carried && (
-                          <span class="patch__by text-muted">by {patch.carried.name ?? patch.carried.email}</span>
-                        )}
-                      </span>
+                      <span class="patch__subject">{patch.subject}</span>
                       <span class="patch__actions">
                         {!group.status && <span class="patch__state text-muted">{short[patch.status]}</span>}
                         {patch.patch && (

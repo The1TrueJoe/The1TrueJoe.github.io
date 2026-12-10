@@ -1092,18 +1092,6 @@ a:hover {
   line-height: 1.35;
 }
 
-/* Carried in somebody else's name: these arrive through lore, which is searched
-   by sender, so the page has to say who actually wrote them. */
-.patch__by {
-  display: inline-block;
-  margin-left: var(--space-3);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
 .patch__actions {
   display: inline-flex;
   align-items: baseline;
