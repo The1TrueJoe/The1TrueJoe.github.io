@@ -35,7 +35,7 @@ jobs:
           key: kernel-patches-${{ github.run_id }}
           restore-keys: kernel-patches-
 
-      - uses: The1TrueJoe/kernel-patch-tracker@3694937766bbc0af65a9d7aca084ffd9b41aaebd # v0.4.1
+      - uses: The1TrueJoe/kernel-patch-tracker@c2e31f636abf58a3ab87ca810dac5d3b0e8c1d10 # v0.5.0
         id: patches
         with:
           authors: joseph@telaak.dev
@@ -60,6 +60,13 @@ jobs:
           # 456 messages is the whole archive today, and the walk stops on the
           # first short page, so this only costs requests once there is more.
           lore-limit: 2000
+          # Work I stopped pursuing. It stays on lore for ever and sits in no
+          # tree, which from the outside is identical to waiting for review, so
+          # without this the page claims I am still chasing thirteen DRM patches
+          # I am not.
+          exclude: |
+            powervr-sgx
+            sysfb-dirtyfb
           output: src/data/patches.json
           # lore sends no CORS header, so the page cannot fetch a patch itself.
           # Each one is fetched here and served from this site's own origin.
