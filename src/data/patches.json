@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T02:55:04.148Z",
+  "generatedAt": "2026-12-11T03:05:05.809Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -8,6 +8,7 @@
   "carriedForward": 0,
   "excluded": 14,
   "superseded": 3,
+  "pruned": 1,
   "trees": [
     {
       "name": "mainline",
@@ -904,6 +905,27 @@
       "patch": "20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74_telaak.dev.patch"
     },
     {
+      "subject": "net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused",
+      "subsystem": "net: dsa: b53",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-11T03:00:20Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261210-b53-bpdu-mirror-v4-1-5ee022627b10@telaak.dev/",
+      "series": {
+        "id": "b53-bpdu-mirror",
+        "version": 4,
+        "index": 1
+      },
+      "patch": "20261210-b53-bpdu-mirror-v4-1-5ee022627b10_telaak.dev.patch"
+    },
+    {
       "subject": "e1000: disable EEE on a CE4100 PHY under phylink",
       "subsystem": "e1000",
       "author": {
@@ -1091,27 +1113,6 @@
         "index": 1
       },
       "patch": "20261201-sf19a2890-gmac-v2-1-8d2c513db496_telaak.dev.patch"
-    },
-    {
-      "subject": "net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused",
-      "subsystem": "net: dsa: b53",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-01T00:13:06Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev/",
-      "series": {
-        "id": "b53-bpdu-mirror",
-        "version": 3,
-        "index": 1
-      },
-      "patch": "20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f_telaak.dev.patch"
     },
     {
       "subject": "MIPS: configs: Add sf19a2890_defconfig",

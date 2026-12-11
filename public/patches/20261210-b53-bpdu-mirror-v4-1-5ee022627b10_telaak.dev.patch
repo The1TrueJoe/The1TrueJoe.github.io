@@ -8,15 +8,24 @@ takes the host off the network.
 
 Mirror them to port 5: everything that leaves port 8, and frames to the
 bridge group address as they enter a user port, which the port 8 mirror
-does not deliver from a bridged port. Port 8 is enabled with its link
-forced up, in the disabled STP state and without flood receive, so that
-only frames for the CPU leave it; this relies on port 8 transmitting
-with nothing attached, as it does on the test board. The switch has one
-mirror, so tc mirror offload is refused. Frames to 01:80:c2:00:00:02, 03
-and 0d still do not reach the CPU from a bridged port. The mirror is set
-up only on the 531x5 switches: in a switch inside a SoC, port 8 is wired
-to a SoC MAC, and the external 539x, which has the same mode, is
-untested.
+does not deliver from a bridged port. Port 8 transmits with its link
+forced up at 1000 Mbps, in the disabled STP state and without flood
+receive, so that only frames for the CPU leave it, and its receiver
+stays disabled. The switch has one mirror, so tc mirror offload is
+refused. Frames to 01:80:c2:00:00:02, 03 and 0d still do not reach the
+CPU from a bridged port.
+
+This relies on port 8 transmitting with nothing attached. In MII mode
+its transmit clock comes from the other side, so an unconnected port 8
+can't send; in RGMII, and in GMII at 1000 Mbps, the switch drives it.
+The mirror is set up only on the 531x5 switches: in a switch inside a
+SoC, port 8 is wired to a SoC MAC, and the 539x, which has the same
+mode, is untested. Per their data sheets, the BCM53115 and BCM53125
+straps default to GMII, port 8 of the BCM53134 is RGMII only, and the
+BCM53128 has no second IMP port. Port 8 of the BCM53101 defaults to MII,
+so it is left out. A BCM53115 or BCM53125 board that straps port 8 to
+MII or RvMII and leaves it out of the device tree is not handled, as no
+documented register reports the straps.
 
 Observed on a BCM53125 board in real use, with both user ports cabled
 into the same LAN. Tested there with a host sending test frames into a
@@ -29,13 +38,33 @@ run.
 Fixes: 8fab459e69ab ("net: dsa: b53: Enable Broadcom tags for 531x5/539x families")
 Fixes: 4227ea91e265 ("net: dsa: b53: prevent standalone from trying to forward to other ports")
 Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
 Tested on a BCM53125 with this patch and Florian's mirror fixes on a
 7.3-based kernel, which only lacks b53_enable_mcast_snooping(). Still
 net-next despite Fixes:, as it enables port 8 and takes the switch's
 only mirror, so tc mirror offload stops working on these boards; I can
 resend to net if preferred.
+
+Florian, Jonas: the BCM53101 data sheet documents a Strap Pin Status
+register at page 01h, 0x70, and b53 used to read that offset on the
+BCM53115, though the BCM53115 and BCM53125 data sheets list it as
+reserved. If they report IMP_MODE there, a follow-up can skip the
+mirror when port 8 is strapped to MII.
 ---
+Changes in v4:
+- Exclude the BCM53101, whose port 8 defaults to MII; the message says
+  from the data sheets why port 8 transmits unattached on the other
+  531x5 switches unless strapped to MII or RvMII (Sashiko)
+- Keep port 8's receiver disabled, so a MAC wired to it but left out
+  of the DT can't send into the switch (Sashiko)
+- Retested on the BCM53125 board: bridged, frames to the bridge group
+  address, broadcast and flooded multicast reach the CPU once each and
+  02 and 03 don't; standalone, all test frames but EAPOL do; tc mirror
+  offload is refused. Frames to 0d did not get past the sender's LAN
+  this time
+- Link to v3: https://patch.msgid.link/20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev
+
 Changes in v3:
 - Only on 531x5: on 5301x and 58xx, port 8 is wired to a SoC MAC even
   when disabled in DT (Sashiko); 539x, untested, is left out
@@ -60,12 +89,12 @@ Changes in v2:
   follow-up
 - Link to v1: https://patch.msgid.link/20261111-b53-bpdu-mirror-v1-1-f9f32e9d25db@telaak.dev
 ---
- drivers/net/dsa/b53/b53_common.c | 73 ++++++++++++++++++++++++++++++++++++++++
+ drivers/net/dsa/b53/b53_common.c | 76 ++++++++++++++++++++++++++++++++++++++++
  drivers/net/dsa/b53/b53_priv.h   |  1 +
- 2 files changed, 74 insertions(+)
+ 2 files changed, 77 insertions(+)
 
 diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index ee2d27732c0c..2b51036d5675 100644
+index ee2d27732c0c..c341f86da97a 100644
 --- a/drivers/net/dsa/b53/b53_common.c
 +++ b/drivers/net/dsa/b53/b53_common.c
 @@ -745,6 +745,10 @@ void b53_disable_port(struct dsa_switch *ds, int port)
@@ -79,15 +108,15 @@ index ee2d27732c0c..2b51036d5675 100644
  	/* Disable Tx/Rx for the port */
  	b53_read8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(port), &reg);
  	reg |= PORT_CTRL_RX_DISABLE | PORT_CTRL_TX_DISABLE;
-@@ -1326,6 +1330,65 @@ int b53_setup_devlink_resources(struct dsa_switch *ds)
+@@ -1326,6 +1330,68 @@ int b53_setup_devlink_resources(struct dsa_switch *ds)
  }
  EXPORT_SYMBOL(b53_setup_devlink_resources);
  
 +/* With port 5 as the CPU port and port 8 unused, the switch runs in dual-IMP
 + * mode and still traps frames for the CPU from the user ports to port 8.
 + * Mirror them to port 5: frames to the bridge group address as they enter a
-+ * user port, everything else as it leaves port 8, which needs Rx/Tx enabled
-+ * and its link forced up for that, so b53_disable_port() leaves it alone.
++ * user port, everything else as it leaves port 8, which needs Tx enabled and
++ * its link forced up for that, so b53_disable_port() leaves it alone.
 + * This takes the switch's only mirror.
 + */
 +static int b53_setup_cpu_mirror(struct dsa_switch *ds)
@@ -96,16 +125,19 @@ index ee2d27732c0c..2b51036d5675 100644
 +	int ret;
 +
 +	dev->cpu_mirror = false;
-+	/* 531x5 only: SoC switches wire port 8 to a MAC, 539x is untested */
-+	if (!is531x5(dev) || dev->tag_protocol == DSA_TAG_PROTO_NONE ||
++	/* 531x5 only: SoC switches wire port 8 to a MAC, 539x is untested.
++	 * Port 8 of the BCM53101 defaults to MII, so it can't send unattached.
++	 */
++	if (!is531x5(dev) || dev->chip_id == BCM53101_DEVICE_ID ||
++	    dev->tag_protocol == DSA_TAG_PROTO_NONE ||
 +	    ds->num_ports <= B53_CPU_PORT ||
 +	    !dsa_is_cpu_port(ds, B53_CPU_PORT_25) ||
 +	    !dsa_is_unused_port(ds, B53_CPU_PORT))
 +		return 0;
 +
-+	/* Rx/Tx on, STP disabled, no flood Rx: only trapped frames leave it */
++	/* Tx only, STP disabled, nothing flooded to it: only trapped frames */
 +	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(B53_CPU_PORT),
-+			 PORT_CTRL_DIS_STATE);
++			 PORT_CTRL_RX_DISABLE | PORT_CTRL_DIS_STATE);
 +	if (ret)
 +		return ret;
 +
@@ -145,7 +177,7 @@ index ee2d27732c0c..2b51036d5675 100644
  static int b53_setup(struct dsa_switch *ds)
  {
  	struct b53_device *dev = ds->priv;
-@@ -1391,6 +1454,10 @@ static int b53_setup(struct dsa_switch *ds)
+@@ -1391,6 +1457,10 @@ static int b53_setup(struct dsa_switch *ds)
  			b53_disable_port(ds, port);
  	}
  
@@ -156,7 +188,7 @@ index ee2d27732c0c..2b51036d5675 100644
  	ret = b53_enable_mcast_snooping(dev);
  	if (ret)
  		return ret;
-@@ -2688,6 +2755,12 @@ int b53_mirror_add(struct dsa_switch *ds, int port,
+@@ -2688,6 +2758,12 @@ int b53_mirror_add(struct dsa_switch *ds, int port,
  	u16 cap_port = b53_mirror_capture_port(dev, mirror->to_local_port);
  	int ret;
  
@@ -183,7 +215,7 @@ index df00a5ae46c9..82128f52b063 100644
  	struct b53_vlan *vlans;
 
 ---
-base-commit: d35a725a7c96504f7deece4dfaa83bee6a98fe0e
+base-commit: 71a58f7ebc7cdd7a9aa4de60749280058e1044a7
 change-id: 20261109-b53-bpdu-mirror-d3f66c7a7fd2
 
 Best regards,
