@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T06:40:02.493Z",
+  "generatedAt": "2026-12-11T02:31:29.976Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -14,7 +14,7 @@
       "refs": [
         "master"
       ],
-      "head": "07aa4b02beee4a457f4d96b3a26d1a51faa2538f",
+      "head": "17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19",
       "describe": "v7.4-rc6",
       "commits": 0
     },
@@ -25,7 +25,7 @@
       "refs": [
         "master"
       ],
-      "head": "15908e5a31434d8e401f705a065ad534c8a6b22a",
+      "head": "0caf783ff13f7742f816097f9beab830026a5983",
       "describe": null,
       "commits": 27
     },
@@ -38,7 +38,7 @@
         "togreg",
         "fixes-togreg"
       ],
-      "head": "c12787fa741af4c9b05e5aedfe3699cf24367636",
+      "head": "d0ac0ed03397698072d7b3b146b75cef734b70f9",
       "describe": null,
       "commits": 6
     },
@@ -61,7 +61,7 @@
       "refs": [
         "main"
       ],
-      "head": "9bdf19a2c2479b79c9d11a5390d793f57287cd12",
+      "head": "71a58f7ebc7cdd7a9aa4de60749280058e1044a7",
       "describe": null,
       "commits": 2
     },
@@ -72,7 +72,7 @@
       "refs": [
         "main"
       ],
-      "head": "32f501970f1d0449b2f30e037de77afc8adc0689",
+      "head": "71a58f7ebc7cdd7a9aa4de60749280058e1044a7",
       "describe": null,
       "commits": 2
     },
@@ -83,17 +83,17 @@
       "refs": [
         "for-next"
       ],
-      "head": "7cd3ebc8adb0183986725d8ac04dc2694eb2cc57",
+      "head": "11f400b65ad429426362607ecffd8ffc7fce9fee",
       "describe": null,
       "commits": 2
     }
   ],
   "summary": {
-    "total": 54,
+    "total": 71,
     "released": 0,
     "mainline": 0,
     "queued": 27,
-    "posted": 27
+    "posted": 44
   },
   "warnings": [],
   "patches": [
@@ -765,12 +765,13 @@
           "commitDate": "2026-11-19T11:25:43+01:00"
         }
       ],
-      "lore": null,
+      "lore": "https://lore.kernel.org/all/20261115-mxl-gsw1xx-reset-v4-2-4ecd18c922e2@telaak.dev/",
       "series": {
-        "id": "net: dsa: mxl-gsw1xx",
-        "version": null,
-        "index": null
-      }
+        "id": "mxl-gsw1xx-reset",
+        "version": 4,
+        "index": 2
+      },
+      "patch": "20261115-mxl-gsw1xx-reset-v4-2-4ecd18c922e2_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: net: dsa: lantiq,gswip: add reset-gpios",
@@ -801,12 +802,13 @@
           "commitDate": "2026-11-19T11:25:43+01:00"
         }
       ],
-      "lore": null,
+      "lore": "https://lore.kernel.org/all/20261115-mxl-gsw1xx-reset-v4-1-4ecd18c922e2@telaak.dev/",
       "series": {
-        "id": "dt-bindings: net: dsa: lantiq,gswip",
-        "version": null,
-        "index": null
-      }
+        "id": "mxl-gsw1xx-reset",
+        "version": 4,
+        "index": 1
+      },
+      "patch": "20261115-mxl-gsw1xx-reset-v4-1-4ecd18c922e2_telaak.dev.patch"
     },
     {
       "subject": "ALSA: hda/generic: Add indep_dig_outs hint",
@@ -827,12 +829,13 @@
           "commitDate": "2026-11-05T08:55:10+01:00"
         }
       ],
-      "lore": null,
+      "lore": "https://lore.kernel.org/all/20261102-indep-dig-outs-v1-1-b468f76bdd2e@telaak.dev/",
       "series": {
-        "id": "ALSA: hda/generic",
-        "version": null,
-        "index": null
-      }
+        "id": "indep-dig-outs",
+        "version": 1,
+        "index": 1
+      },
+      "patch": "20261102-indep-dig-outs-v1-1-b468f76bdd2e_telaak.dev.patch"
     },
     {
       "subject": "usb: ehci-pci: Set has_hostpc for TDI EHCI on Intel CE5300",
@@ -858,12 +861,13 @@
           "commitDate": "2026-12-03T22:30:36+01:00"
         }
       ],
-      "lore": null,
+      "lore": "https://lore.kernel.org/all/20261027-ehci-ce5300-hostpc-v2-2-375e9d362d74@telaak.dev/",
       "series": {
-        "id": "usb: ehci-pci",
-        "version": null,
-        "index": null
-      }
+        "id": "ehci-ce5300-hostpc",
+        "version": 2,
+        "index": 2
+      },
+      "patch": "20261027-ehci-ce5300-hostpc-v2-2-375e9d362d74_telaak.dev.patch"
     },
     {
       "subject": "usb: ehci-pci: Skip SBRN and port-wake reads on Intel CE5300",
@@ -889,12 +893,97 @@
           "commitDate": "2026-12-03T22:30:33+01:00"
         }
       ],
-      "lore": null,
+      "lore": "https://lore.kernel.org/all/20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74@telaak.dev/",
       "series": {
-        "id": "usb: ehci-pci",
-        "version": null,
-        "index": null
-      }
+        "id": "ehci-ce5300-hostpc",
+        "version": 2,
+        "index": 1
+      },
+      "patch": "20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74_telaak.dev.patch"
+    },
+    {
+      "subject": "e1000: disable EEE on a CE4100 PHY under phylink",
+      "subsystem": "e1000",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-11T01:07:58Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261210-e1000-phylink-v4-4-849aa0a0bf52@telaak.dev/",
+      "series": {
+        "id": "e1000-phylink",
+        "version": 4,
+        "index": 4
+      },
+      "patch": "20261210-e1000-phylink-v4-4-849aa0a0bf52_telaak.dev.patch"
+    },
+    {
+      "subject": "e1000: attach a CE4100 PHY through phylink",
+      "subsystem": "e1000",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-11T01:07:56Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261210-e1000-phylink-v4-3-849aa0a0bf52@telaak.dev/",
+      "series": {
+        "id": "e1000-phylink",
+        "version": 4,
+        "index": 3
+      },
+      "patch": "20261210-e1000-phylink-v4-3-849aa0a0bf52_telaak.dev.patch"
+    },
+    {
+      "subject": "e1000: use phylink for a CE4100 fixed link",
+      "subsystem": "e1000",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-11T01:07:55Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261210-e1000-phylink-v4-2-849aa0a0bf52@telaak.dev/",
+      "series": {
+        "id": "e1000-phylink",
+        "version": 4,
+        "index": 2
+      },
+      "patch": "20261210-e1000-phylink-v4-2-849aa0a0bf52_telaak.dev.patch"
+    },
+    {
+      "subject": "dt-bindings: net: add the Intel CE4100 GbE",
+      "subsystem": "dt-bindings: net",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-11T01:07:53Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261210-e1000-phylink-v4-1-849aa0a0bf52@telaak.dev/",
+      "series": {
+        "id": "e1000-phylink",
+        "version": 4,
+        "index": 1
+      },
+      "patch": "20261210-e1000-phylink-v4-1-849aa0a0bf52_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: net: Move nvmem-cells into the bindings that use them",
@@ -916,90 +1005,6 @@
         "index": 1
       },
       "patch": "20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343_telaak.dev.patch"
-    },
-    {
-      "subject": "e1000: disable EEE on a CE4100 PHY under phylink",
-      "subsystem": "e1000",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-08T00:23:37Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261207-e1000-phylink-v3-4-c9976c2047b7@telaak.dev/",
-      "series": {
-        "id": "e1000-phylink",
-        "version": 3,
-        "index": 4
-      },
-      "patch": "20261207-e1000-phylink-v3-4-c9976c2047b7_telaak.dev.patch"
-    },
-    {
-      "subject": "e1000: attach a CE4100 PHY through phylink",
-      "subsystem": "e1000",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-08T00:23:35Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261207-e1000-phylink-v3-3-c9976c2047b7@telaak.dev/",
-      "series": {
-        "id": "e1000-phylink",
-        "version": 3,
-        "index": 3
-      },
-      "patch": "20261207-e1000-phylink-v3-3-c9976c2047b7_telaak.dev.patch"
-    },
-    {
-      "subject": "e1000: use phylink for a CE4100 fixed link",
-      "subsystem": "e1000",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-08T00:23:33Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261207-e1000-phylink-v3-2-c9976c2047b7@telaak.dev/",
-      "series": {
-        "id": "e1000-phylink",
-        "version": 3,
-        "index": 2
-      },
-      "patch": "20261207-e1000-phylink-v3-2-c9976c2047b7_telaak.dev.patch"
-    },
-    {
-      "subject": "dt-bindings: net: add the Intel CE4100 GbE",
-      "subsystem": "dt-bindings: net",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-08T00:23:31Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261207-e1000-phylink-v3-1-c9976c2047b7@telaak.dev/",
-      "series": {
-        "id": "e1000-phylink",
-        "version": 3,
-        "index": 1
-      },
-      "patch": "20261207-e1000-phylink-v3-1-c9976c2047b7_telaak.dev.patch"
     },
     {
       "subject": "e1000: always cancel the reset task in e1000_remove()",
@@ -1494,6 +1499,363 @@
         "name": "Chuanhong Guo",
         "email": "gch981213@gmail.com"
       }
+    },
+    {
+      "subject": "drm/bridge: adv7511: Accept S32_LE I2S samples",
+      "subsystem": "drm/bridge: adv7511",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-16T21:59:14Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261116-adv7511-s32-v1-1-40ae8228db42@telaak.dev/",
+      "series": {
+        "id": "adv7511-s32",
+        "version": 1,
+        "index": 1
+      },
+      "patch": "20261116-adv7511-s32-v1-1-40ae8228db42_telaak.dev.patch"
+    },
+    {
+      "subject": "drm/powervr_sgx: Add KUnit tests",
+      "subsystem": "drm/powervr_sgx",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-12T22:59:32Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261112-powervr-sgx-v1-13-c69b84bac011@telaak.dev/",
+      "series": {
+        "id": "powervr-sgx",
+        "version": 1,
+        "index": 13
+      },
+      "patch": "20261112-powervr-sgx-v1-13-c69b84bac011_telaak.dev.patch"
+    },
+    {
+      "subject": "drm/powervr_sgx: Add the DRM driver, power management and debugging",
+      "subsystem": "drm/powervr_sgx",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-12T22:59:29Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261112-powervr-sgx-v1-12-c69b84bac011@telaak.dev/",
+      "series": {
+        "id": "powervr-sgx",
+        "version": 1,
+        "index": 12
+      },
+      "patch": "20261112-powervr-sgx-v1-12-c69b84bac011_telaak.dev.patch"
+    },
+    {
+      "subject": "drm/powervr_sgx: Validate shader code in the kernel",
+      "subsystem": "drm/powervr_sgx",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-12T22:59:28Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261112-powervr-sgx-v1-11-c69b84bac011@telaak.dev/",
+      "series": {
+        "id": "powervr-sgx",
+        "version": 1,
+        "index": 11
+      },
+      "patch": "20261112-powervr-sgx-v1-11-c69b84bac011_telaak.dev.patch"
+    },
+    {
+      "subject": "drm/powervr_sgx: Add render jobs",
+      "subsystem": "drm/powervr_sgx",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-12T22:59:26Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261112-powervr-sgx-v1-10-c69b84bac011@telaak.dev/",
+      "series": {
+        "id": "powervr-sgx",
+        "version": 1,
+        "index": 10
+      },
+      "patch": "20261112-powervr-sgx-v1-10-c69b84bac011_telaak.dev.patch"
+    },
+    {
+      "subject": "drm/powervr_sgx: Add the client command checks",
+      "subsystem": "drm/powervr_sgx",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-12T22:59:24Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261112-powervr-sgx-v1-9-c69b84bac011@telaak.dev/",
+      "series": {
+        "id": "powervr-sgx",
+        "version": 1,
+        "index": 9
+      },
+      "patch": "20261112-powervr-sgx-v1-9-c69b84bac011_telaak.dev.patch"
+    },
+    {
+      "subject": "drm/powervr_sgx: Add contexts, the scheduler and SUBMIT_JOBS",
+      "subsystem": "drm/powervr_sgx",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-12T22:59:23Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261112-powervr-sgx-v1-8-c69b84bac011@telaak.dev/",
+      "series": {
+        "id": "powervr-sgx",
+        "version": 1,
+        "index": 8
+      },
+      "patch": "20261112-powervr-sgx-v1-8-c69b84bac011_telaak.dev.patch"
+    },
+    {
+      "subject": "drm/powervr_sgx: Add GEM objects, VMs and dma-buf sharing",
+      "subsystem": "drm/powervr_sgx",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-12T22:59:21Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261112-powervr-sgx-v1-7-c69b84bac011@telaak.dev/",
+      "series": {
+        "id": "powervr-sgx",
+        "version": 1,
+        "index": 7
+      },
+      "patch": "20261112-powervr-sgx-v1-7-c69b84bac011_telaak.dev.patch"
+    },
+    {
+      "subject": "drm/powervr_sgx: Load and start the microkernel",
+      "subsystem": "drm/powervr_sgx",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-12T22:59:19Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261112-powervr-sgx-v1-6-c69b84bac011@telaak.dev/",
+      "series": {
+        "id": "powervr-sgx",
+        "version": 1,
+        "index": 6
+      },
+      "patch": "20261112-powervr-sgx-v1-6-c69b84bac011_telaak.dev.patch"
+    },
+    {
+      "subject": "drm/powervr_sgx: Add the core table, registers and device bring-up",
+      "subsystem": "drm/powervr_sgx",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-12T22:59:17Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261112-powervr-sgx-v1-5-c69b84bac011@telaak.dev/",
+      "series": {
+        "id": "powervr-sgx",
+        "version": 1,
+        "index": 5
+      },
+      "patch": "20261112-powervr-sgx-v1-5-c69b84bac011_telaak.dev.patch"
+    },
+    {
+      "subject": "drm/powervr_sgx: Add the uAPI header and its documentation",
+      "subsystem": "drm/powervr_sgx",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-12T22:59:15Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261112-powervr-sgx-v1-4-c69b84bac011@telaak.dev/",
+      "series": {
+        "id": "powervr-sgx",
+        "version": 1,
+        "index": 4
+      },
+      "patch": "20261112-powervr-sgx-v1-4-c69b84bac011_telaak.dev.patch"
+    },
+    {
+      "subject": "drm/gma500: Export GEM objects as dma-bufs",
+      "subsystem": "drm/gma500",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-12T22:59:13Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261112-powervr-sgx-v1-3-c69b84bac011@telaak.dev/",
+      "series": {
+        "id": "powervr-sgx",
+        "version": 1,
+        "index": 3
+      },
+      "patch": "20261112-powervr-sgx-v1-3-c69b84bac011_telaak.dev.patch"
+    },
+    {
+      "subject": "drm/gma500: Publish the Cedarview SGX as an auxiliary device",
+      "subsystem": "drm/gma500",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-12T22:59:11Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261112-powervr-sgx-v1-2-c69b84bac011@telaak.dev/",
+      "series": {
+        "id": "powervr-sgx",
+        "version": 1,
+        "index": 2
+      },
+      "patch": "20261112-powervr-sgx-v1-2-c69b84bac011_telaak.dev.patch"
+    },
+    {
+      "subject": "drm/gem-shmem: Map pages for the DMA device",
+      "subsystem": "drm/gem-shmem",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-12T22:59:08Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261112-powervr-sgx-v1-1-c69b84bac011@telaak.dev/",
+      "series": {
+        "id": "powervr-sgx",
+        "version": 1,
+        "index": 1
+      },
+      "patch": "20261112-powervr-sgx-v1-1-c69b84bac011_telaak.dev.patch"
+    },
+    {
+      "subject": "net: dsa: b53: mirror BPDUs to CPU port 5 when port 8 is not a CPU port",
+      "subsystem": "net: dsa: b53",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-11T06:31:05Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261111-b53-bpdu-mirror-v1-1-f9f32e9d25db@telaak.dev/",
+      "series": {
+        "id": "b53-bpdu-mirror",
+        "version": 1,
+        "index": 1
+      },
+      "patch": "20261111-b53-bpdu-mirror-v1-1-f9f32e9d25db_telaak.dev.patch"
+    },
+    {
+      "subject": "drm/sysfb: Copy damage outside the DIRTYFB ioctl",
+      "subsystem": "drm/sysfb",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-11T01:37:34Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261110-sysfb-dirtyfb-v1-1-8571d455ccbe@telaak.dev/",
+      "series": {
+        "id": "sysfb-dirtyfb",
+        "version": 1,
+        "index": 1
+      },
+      "patch": "20261110-sysfb-dirtyfb-v1-1-8571d455ccbe_telaak.dev.patch"
+    },
+    {
+      "subject": "usb: ehci-pci: Set has_hostpc for TDI EHCI on Intel CE5300/CE2600",
+      "subsystem": "usb: ehci-pci",
+      "author": {
+        "name": "Joseph Telaak via B4 Relay",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-10-16T01:09:22Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261015-ehci-ce5300-hostpc-v1-1-3cae67c11946@telaak.dev/",
+      "series": {
+        "id": "ehci-ce5300-hostpc",
+        "version": 1,
+        "index": 1
+      },
+      "patch": "20261015-ehci-ce5300-hostpc-v1-1-3cae67c11946_telaak.dev.patch"
     }
   ]
 }

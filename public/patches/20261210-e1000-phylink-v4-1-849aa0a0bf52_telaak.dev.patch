@@ -1,0 +1,132 @@
+The Gigabit Ethernet MAC of the Intel CE4100 family (CE4100, CE4200,
+CE5300) is a PCI function, 8086:2e6e, driven by e1000. It has an RGMII
+interface, which can also run as RMII, and its own MDIO controller.
+Boards put a PHY on that bus or wire the MAC straight to a switch port,
+which the device tree describes on the PCI device's node with phy-mode
+and a phy-handle or a fixed-link. An mdio child node describes the MAC's
+MDIO bus. Document the node so those properties have a schema.
+
+The existing falconfalls CE4100 tree lists the full PCI bus binding set
+in compatible ("pci8086,2e6e.2", "pci8086,2e6e", "pciclass020000",
+"pciclass0200"); only the vendor/device form is documented here, and its
+IOAPIC interrupts do not fit the INTx pin pci-device.yaml allows either.
+
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+---
+ .../devicetree/bindings/net/intel,ce4100-gbe.yaml  | 90 ++++++++++++++++++++++
+ MAINTAINERS                                        |  1 +
+ 2 files changed, 91 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml b/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml
+new file mode 100644
+index 000000000000..d7a7a4d0f8d0
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml
+@@ -0,0 +1,90 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/intel,ce4100-gbe.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Intel CE4100 family Gigabit Ethernet MAC
++
++maintainers:
++  - Joseph Telaak <joseph@telaak.dev>
++
++description:
++  The Gigabit Ethernet MAC built into the Intel CE4100 family of media SoCs
++  (CE4100, CE4200, CE5300), a PCI function on the SoC's internal bus. It has
++  an RGMII interface, which can also run as RMII, and its own MDIO
++  controller. A board either puts a PHY on that MDIO bus or wires the MAC
++  straight to a switch port.
++
++allOf:
++  - $ref: /schemas/pci/pci-device.yaml#
++  - $ref: ethernet-controller.yaml#
++
++properties:
++  compatible:
++    const: pci8086,2e6e
++
++  reg:
++    maxItems: 1
++
++  phy-mode:
++    enum:
++      - rgmii
++      - rgmii-id
++      - rgmii-rxid
++      - rgmii-txid
++      - rmii
++
++  mdio:
++    $ref: mdio.yaml#
++    unevaluatedProperties: false
++
++required:
++  - compatible
++  - reg
++
++dependencies:
++  fixed-link: [ phy-mode ]
++  phy-handle: [ phy-mode ]
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    pci {
++        #address-cells = <3>;
++        #size-cells = <2>;
++
++        ethernet@c,0 {
++            compatible = "pci8086,2e6e";
++            reg = <0x6000 0 0 0 0>;
++            phy-mode = "rgmii-id";
++            phy-handle = <&phy1>;
++
++            mdio {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                phy1: ethernet-phy@1 {
++                    reg = <1>;
++                };
++            };
++        };
++    };
++  - |
++    pci {
++        #address-cells = <3>;
++        #size-cells = <2>;
++
++        ethernet@c,0 {
++            compatible = "pci8086,2e6e";
++            reg = <0x6000 0 0 0 0>;
++            /* MAC to MAC: the switch port adds the RGMII delays */
++            phy-mode = "rgmii";
++
++            fixed-link {
++                speed = <1000>;
++                full-duplex;
++            };
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 70be821a1bb3..a4994ccd072a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -13425,6 +13425,7 @@ W:	https://www.intel.com/content/www/us/en/support.html
+ Q:	https://patchwork.ozlabs.org/project/intel-wired-lan/list/
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tnguy/net-queue.git
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tnguy/next-queue.git
++F:	Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml
+ F:	Documentation/networking/device_drivers/ethernet/intel/
+ F:	drivers/net/ethernet/intel/
+ F:	drivers/net/ethernet/intel/*/
+
+-- 
+Git-155)
