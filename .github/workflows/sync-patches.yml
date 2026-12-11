@@ -76,23 +76,36 @@ jobs:
           # eight of them.
           patch-dir: public/patches
 
-      # `changed` ignores the timestamp, so a day where nothing moved makes no
-      # commit and rebuilds nothing.
+      # What is staged decides this, rather than the `changed` output.
+      #
+      # `changed` speaks for the JSON alone, and a run can also delete a patch
+      # body that nothing links to any more. Keying the commit off the output
+      # meant those deletions happened on the runner and were thrown away with
+      # it, so the same files were deleted again every morning and never
+      # actually left the repository. A day where nothing moved still stages
+      # nothing and still makes no commit: the tracker leaves the JSON alone
+      # byte for byte when it has nothing new to say, timestamp included.
       - name: Commit the new status
-        if: steps.patches.outputs.changed == 'true'
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/patches.json public/patches
+          if git diff --cached --quiet; then
+            echo "nothing moved"
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           git commit -m "Update kernel patch status"
           git push
+          echo "committed=true" >> "$GITHUB_OUTPUT"
 
       # GitHub deliberately does not fire `push` workflows for a push made with
       # GITHUB_TOKEN, to stop a workflow triggering itself for ever. The commit
       # above is one of those, so without this the patch status lands in the
       # repository and the published site never rebuilds from it.
       - name: Publish the new status
-        if: steps.patches.outputs.changed == 'true'
+        if: steps.commit.outputs.committed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run deploy.yml --ref main
