@@ -52,6 +52,14 @@ jobs:
             net-next
             iwl-next
             asoc
+          # Counted in lore messages, not patches, and the search returns
+          # newest first. Every review reply on my own threads spends the
+          # budget, so at the default 200 the feed ran out around the middle of
+          # November and everything older was invisible: four series lost their
+          # lore link, which cost them both their diff and their series label.
+          # 456 messages is the whole archive today, and the walk stops on the
+          # first short page, so this only costs requests once there is more.
+          lore-limit: 2000
           output: src/data/patches.json
           # lore sends no CORS header, so the page cannot fetch a patch itself.
           # Each one is fetched here and served from this site's own origin.
