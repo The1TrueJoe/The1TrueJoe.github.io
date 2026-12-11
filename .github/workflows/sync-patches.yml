@@ -35,7 +35,7 @@ jobs:
           key: kernel-patches-${{ github.run_id }}
           restore-keys: kernel-patches-
 
-      - uses: The1TrueJoe/kernel-patch-tracker@c2e31f636abf58a3ab87ca810dac5d3b0e8c1d10 # v0.5.0
+      - uses: The1TrueJoe/kernel-patch-tracker@85cd31c5b5f010b6627636a548edd579b6bd78e8 # v0.6.0
         id: patches
         with:
           authors: joseph@telaak.dev
@@ -70,6 +70,10 @@ jobs:
           output: src/data/patches.json
           # lore sends no CORS header, so the page cannot fetch a patch itself.
           # Each one is fetched here and served from this site's own origin.
+          # Bodies nothing links to are deleted here too: a row keeps the newest
+          # message-id, so every reroll would otherwise strand the version before
+          # it in this directory for ever. The e1000 phylink series alone left
+          # eight of them.
           patch-dir: public/patches
 
       # `changed` ignores the timestamp, so a day where nothing moved makes no
