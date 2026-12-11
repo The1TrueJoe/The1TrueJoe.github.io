@@ -1,3 +1,5 @@
+From: Joseph Telaak <joseph@telaak.dev>
+
 Add a driver for the clock manager of the Siflower SF19A2890: the CPU,
 DDR and common PLLs, and the muxes with dividers that derive the bus,
 CPU and peripheral clocks from them. The GIC timer probes before the
@@ -17,14 +19,14 @@ Signed-off-by: Joseph Telaak <joseph@telaak.dev>
  drivers/clk/Makefile                 |   1 +
  drivers/clk/siflower/Kconfig         |  11 +
  drivers/clk/siflower/Makefile        |   2 +
- drivers/clk/siflower/clk-sf19a2890.c | 501 +++++++++++++++++++++++++++++++++++
- 6 files changed, 517 insertions(+)
+ drivers/clk/siflower/clk-sf19a2890.c | 514 +++++++++++++++++++++++++++++++++++
+ 6 files changed, 530 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index ce8d0596939c..de087d1c255d 100644
+index 45e28b15355e..822b7026363f 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -25703,6 +25703,7 @@ M:	Joseph Telaak <joseph@telaak.dev>
+@@ -25823,6 +25823,7 @@ M:	Joseph Telaak <joseph@telaak.dev>
  L:	linux-clk@vger.kernel.org
  S:	Maintained
  F:	Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml
@@ -33,10 +35,10 @@ index ce8d0596939c..de087d1c255d 100644
  
  SILEAD TOUCHSCREEN DRIVER
 diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
-index 37a8e35d4178..8e73490cb702 100644
+index 97db129f184e..b42935754a89 100644
 --- a/drivers/clk/Kconfig
 +++ b/drivers/clk/Kconfig
-@@ -536,6 +536,7 @@ source "drivers/clk/renesas/Kconfig"
+@@ -538,6 +538,7 @@ source "drivers/clk/renesas/Kconfig"
  source "drivers/clk/rockchip/Kconfig"
  source "drivers/clk/samsung/Kconfig"
  source "drivers/clk/sifive/Kconfig"
@@ -45,10 +47,10 @@ index 37a8e35d4178..8e73490cb702 100644
  source "drivers/clk/sophgo/Kconfig"
  source "drivers/clk/spacemit/Kconfig"
 diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
-index 52d138d4ffc8..d2f07584783e 100644
+index 99377a13ebc5..6f5a1c027ef2 100644
 --- a/drivers/clk/Makefile
 +++ b/drivers/clk/Makefile
-@@ -160,6 +160,7 @@ obj-y					+= renesas/
+@@ -161,6 +161,7 @@ obj-y					+= renesas/
  obj-$(CONFIG_COMMON_CLK_ROCKCHIP)	+= rockchip/
  obj-$(CONFIG_COMMON_CLK_SAMSUNG)	+= samsung/
  obj-$(CONFIG_CLK_SIFIVE)		+= sifive/
@@ -83,10 +85,10 @@ index 000000000000..3f4d689f7d9b
 +obj-$(CONFIG_CLK_SF19A2890) += clk-sf19a2890.o
 diff --git a/drivers/clk/siflower/clk-sf19a2890.c b/drivers/clk/siflower/clk-sf19a2890.c
 new file mode 100644
-index 000000000000..181febf5b30e
+index 000000000000..18b4fbc9aba4
 --- /dev/null
 +++ b/drivers/clk/siflower/clk-sf19a2890.c
-@@ -0,0 +1,501 @@
+@@ -0,0 +1,514 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +
 +#define pr_fmt(fmt) "sf19a2890-clk: " fmt
@@ -299,6 +301,10 @@ index 000000000000..181febf5b30e
 +	return parent_rate / div;
 +}
 +
++/*
++ * A muxdiv is a mux and a divider. A rate request keeps the parent that the
++ * bootloader or assigned-clock-parents selected, and only picks a divider.
++ */
 +static int sf19a28_muxdiv_determine_rate(struct clk_hw *hw,
 +					 struct clk_rate_request *req)
 +{
@@ -385,7 +391,11 @@ index 000000000000..181febf5b30e
 +	struct sf19a2890_clk *priv = cmn_to_clk(cmn_priv);
 +	u32 cfg = sf_readl(cmn_priv, priv->offset + REG_MUXDIV_CFG);
 +
-+	/* Keep MUXDIV_USE_NCO */
++	/*
++	 * Change only the source. MUXDIV_USE_NCO switches the divider to a
++	 * fractional mode this driver does not support, so it stays as the
++	 * bootloader set it: clear on every muxdiv of the GL-SFT1200.
++	 */
 +	cfg &= ~MUXDIV_SRC_SEL;
 +	cfg |= FIELD_PREP(MUXDIV_SRC_SEL, clk_mux_index_to_val(sf19a28_muxdiv_table, 0, index));
 +	sf_writel(cmn_priv, priv->offset + REG_MUXDIV_CFG, cfg);
@@ -419,10 +429,15 @@ index 000000000000..181febf5b30e
 +		.offset = REG_MUXDIV_BASE + (_offset),			\
 +	}
 +
++/*
++ * The bus clocks and the DDR PHY's clock have no consumer in the device tree,
++ * but the CPU, the memory and every peripheral depend on them, so they must
++ * never be gated.
++ */
 +static SF19A28_MUXDIV(muxdiv_bus1, 0x0, CLK_IS_CRITICAL);
 +static SF19A28_MUXDIV(muxdiv_bus2, 0x20, CLK_IS_CRITICAL);
 +static SF19A28_MUXDIV(muxdiv_bus3, 0x40, CLK_IS_CRITICAL);
-+static SF19A28_MUXDIV(muxdiv_cpu, 0x100, CLK_SET_RATE_NO_REPARENT);
++static SF19A28_MUXDIV(muxdiv_cpu, 0x100, 0);
 +static SF19A28_MUXDIV(muxdiv_pbus, 0x120, CLK_IS_CRITICAL);
 +static SF19A28_MUXDIV(muxdiv_mem_phy, 0x140, CLK_IS_CRITICAL);
 +static SF19A28_MUXDIV(muxdiv_uart, 0x180, 0);
@@ -537,7 +552,7 @@ index 000000000000..181febf5b30e
 +{
 +	struct clk_hw **hw = data;
 +
-+	*hw = ERR_PTR(-EPROBE_DEFER);
++	WRITE_ONCE(*hw, ERR_PTR(-EPROBE_DEFER));
 +}
 +
 +static int sf19a2890_clk_probe(struct platform_device *pdev)
@@ -559,10 +574,10 @@ index 000000000000..181febf5b30e
 +
 +		hw_to_sf_clk_common(hw)->base = sf19a2890_clk_base;
 +		/* Published first, so its orphans find it as it registers */
-+		data->hws[i] = hw;
++		WRITE_ONCE(data->hws[i], hw);
 +		ret = devm_clk_hw_register(dev, hw);
 +		if (ret) {
-+			data->hws[i] = ERR_PTR(-EPROBE_DEFER);
++			WRITE_ONCE(data->hws[i], ERR_PTR(-EPROBE_DEFER));
 +			return dev_err_probe(dev, ret, "failed to register clock %u\n", i);
 +		}
 +
@@ -593,122 +608,37 @@ index 000000000000..181febf5b30e
 Git-155)
 
 
+
 From mboxrd@z Thu Jan  1 00:00:00 1970
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795638309;
-	b=UjOEmYr//wprenIc0rmrYxo2wdRluSl2q4OE2ZWTxqHXGKKFgJFHjN+F4MtTIc2oxE/l
-	 QR61IUWRscnW3s4Y0X32Mx0dHODTEKcVnlLRkuUKltC1rvlVhnl0mWE26hYSAQ9GFmpVv
-	 uFPIg/Ecd1aBdX2+ANoBzij8yDM2StBtsO4i1wR1xTzP87/d0zErZRlvHmW9zImNAc6XS
-	 BLQu1iPPvD3fh2u3GX2Noo2N5Mn/BNq/MhkrPnS+WAw1yFlxroybyvO0rMI3uqmrGd6mR
-	 x60Lj0Q4B5VCHIt9fsrfAagL+s8qBNdyZp5ewrdoGlw7MR/kcYLtkQGmlXf21M0c01Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795638309;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EWCYG+2X5m1DqIj2hff3mLJpoByQ3qdU+WHH2Eg+vDs=;
-	b=My9iFGSU44/KbkpTQ9NhFPxP7NqIJF8G72+TuehGbrTDEg66OkXKF2bafHDWRLB6pH0q
-	 gRdaivgnfS6+3sD4gIzYgDom+QXX95tWkN85LbLHWlItmxtcY7+ZVQmk7/yF8csVgT6p1
-	 c1z3I1soN1B+XGxmpAscH1ORBvA/r7lswHcUaGjlFwLLAkaldcqmMspigSgrxHIMopxY+
-	 LboVy8/DbUDPBSqolIT4JMv+4HAQCJIng8V/uod/+GMFokzkN27apPwzoZFxzvaXy/sY2
-	 NasvhdVigTSlLeKoPTo/Tk9fLeZymdPKq6IZQOwcKZ/2ChqNw5AEKIcaEVl8KQZm11w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5KCZP5U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA0F606A697;
-	Wed, 25 Nov 2026 20:25:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5KCZP5U
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795638308;
-	b=LR7P6wgYM7763+M9sK06k9mZkt2K+g0cS9GzRmsjP5ETknVWpO1BRYCLRAGLBhlPnsoh
-	 Q5K6YIm5AvnWhDd89koWP/LQ4KWFZwd7BNIwJPsMvl455CxQU3QBs3OL375YhgIl3bsuR
-	 qbmwSSTs3ThS46rL5x+hrj47N3uMRJZ8vP1qAXkQYggACI/9IHCyQS9Ngt2imCb0il64H
-	 lKTdvM4pDeEVlD5ipQBaGivE49TfF83FOkyxzlvmB4XAqn7RP3XRjAHaN7W3vmjdBiWFA
-	 GNQu7jAN06OWhyqvv3/d3McuKepphapv7aBbJD+Ox8R9ai3gMbXb7w/KjCCdUDQUNVg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795638308;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EWCYG+2X5m1DqIj2hff3mLJpoByQ3qdU+WHH2Eg+vDs=;
-	b=Bl5ljTfeDdJNVv1qWG859ot6UEI/aYb236DZ6tAVCGoOxW1+3LFid0ORBasLwVdd9fYL
-	 sJq9Ta49+bG9a0zEjna8x6YO9SM5TfIt7np7j45Xby7+qEtit42ODz4F/UqIDe1xc7mJU
-	 5JL7x3FOvColDZkhsc6qNIEp5FSUAQPVQNn2infdCBi4W2XpsdZl2i1lEFi4pfDXUiFYC
-	 2HkrzPAtfn19FYl/EjTrODTKB+neAqtSUAU+bw+TZalphcwT0XjXOxkBjBTIxuwWK7ufq
-	 m/8O3f0hV9eNqyhEfxQpbeuamUfYgRukJCS9pp58t1BbdlgtuynxGkrnrw0MbHvW2fQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 05CF41F000C4;
-	Wed, 25 Nov 2026 20:24:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795638308;
-	bh=EWCYG+2X5m1DqIj2hff3mLJpoByQ3qdU+WHH2Eg+vDs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=N5KCZP5U4s0jeLAf876fM6ytWGzk9yYr/yThtwYmJtE6qDLO/jXOy4Ws5axxj5xd/
-	 /1UI19PS7DkkIuEOT4xkOJFElL2GyD2AfYsQu6EZk+aLr8FuoB/zAzJeCZ95lvHSZ7
-	 peesAUR223d6ptN5fsjkHa761cCrzyqa+KD/srGebBvg2CJSHEQ+GYKsTjQuhvdCQF
-	 xCftPCdDrq1Y66HmwnGG49KRb+wp48yGV6gaykar6GdnQKiJQksekReMFj64qh6Yk6
-	 EA89GEnLKhIdt4GoznqfRzo97KbILsRLFfrYxFHjh7pHdIjveheMw1SGNkUZqqL6x9
-	 jtr98/D1Q1E5g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 869264D029;
-	Wed, 25 Nov 2026 20:24:55 +0000 (UTC)
-From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
-Date: Wed, 25 Nov 2026 15:24:50 -0500
-Subject: [PATCH v6 3/6] clk: siflower: Add SF19A2890 clock manager driver
-X-Mailing-List: devicetree@vger.kernel.org
-List-Id: <devicetree.vger.kernel.org>
-List-Post: <mailto:devicetree@vger.kernel.org>
-List-Help: <mailto:devicetree+help@vger.kernel.org>
-List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
-List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
-List-Owner: <mailto:devicetree+owner@vger.kernel.org>
-Precedence: list
+From: Joseph Telaak <joseph@telaak.dev>
+Date: Thu, 10 Dec 2026 22:53:32 -0500
+Subject: [PATCH v7 3/6] clk: siflower: Add SF19A2890 clock manager driver
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261125-sf19a2890-sysm-v6-3-181875c10682@telaak.dev>
-References: <20261125-sf19a2890-sysm-v6-0-181875c10682@telaak.dev>
-In-Reply-To: <20261125-sf19a2890-sysm-v6-0-181875c10682@telaak.dev>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-sf19a2890-sysm-v7-3-5a360dda8091@telaak.dev>
+References: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
+In-Reply-To: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Paul Burton <paulburton@kernel.org>, 
- Jiaxun Yang <jiaxun.yang@flygoat.com>, Chuanhong Guo <gch981213@gmail.com>, 
- Yao Zi <me@ziyao.cc>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Chuanhong Guo <gch981213@gmail.com>, Yao Zi <me@ziyao.cc>, 
  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
  linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Joseph Telaak <joseph@telaak.dev>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795638294; l=18724;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796961213; l=19286;
  i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
- bh=Zth2jxYQvLJ7i1Vq9gWamHJVnnXBlNLeZRjIxhVi2tk=;
- b=qV7wEg7gXGJhek5NPd+ja54E6NftSgIR5Yzg5jjTZjrYeEUW5awTluQRpgROuw/jOMuZybJo6
- mFuADNJE0YnCcwsi+5cTMF0PUGyBY7PVgBAAO82Ot55bYQFWDKiGVME
+ bh=v9utWpZgbsk56aGBPWYssnvn0jg72r8XU625dnjgERc=;
+ b=UocVGGqnWBFE5mz4iNjfhB/EA/mDcERe8P5NFXfC9+842tTIq+tqSwYxRDLKv0V8Xs+d75fGe
+ +OHRvsL/qRDBSIgIA//4PkA6IzlEq4wQgJh9frs+IH7A19sRZKUfdWm
 X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
  pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
-X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
- auth_id=1404
-X-Original-From: Joseph Telaak <joseph@telaak.dev>
-Reply-To: joseph@telaak.dev
-Content-Transfer-Encoding: 7bit
-
-From: Joseph Telaak <joseph@telaak.dev>
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with auth_id=1404
+List-Id: B4 Relay Submissions <b4-sent.feeds.kernel.org>
 
 Add a driver for the clock manager of the Siflower SF19A2890: the CPU,
 DDR and common PLLs, and the muxes with dividers that derive the bus,
@@ -729,14 +659,14 @@ Signed-off-by: Joseph Telaak <joseph@telaak.dev>
  drivers/clk/Makefile                 |   1 +
  drivers/clk/siflower/Kconfig         |  11 +
  drivers/clk/siflower/Makefile        |   2 +
- drivers/clk/siflower/clk-sf19a2890.c | 501 +++++++++++++++++++++++++++++++++++
- 6 files changed, 517 insertions(+)
+ drivers/clk/siflower/clk-sf19a2890.c | 514 +++++++++++++++++++++++++++++++++++
+ 6 files changed, 530 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index ce8d0596939c..de087d1c255d 100644
+index 45e28b15355e..822b7026363f 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -25703,6 +25703,7 @@ M:	Joseph Telaak <joseph@telaak.dev>
+@@ -25823,6 +25823,7 @@ M:	Joseph Telaak <joseph@telaak.dev>
  L:	linux-clk@vger.kernel.org
  S:	Maintained
  F:	Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml
@@ -745,10 +675,10 @@ index ce8d0596939c..de087d1c255d 100644
  
  SILEAD TOUCHSCREEN DRIVER
 diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
-index 37a8e35d4178..8e73490cb702 100644
+index 97db129f184e..b42935754a89 100644
 --- a/drivers/clk/Kconfig
 +++ b/drivers/clk/Kconfig
-@@ -536,6 +536,7 @@ source "drivers/clk/renesas/Kconfig"
+@@ -538,6 +538,7 @@ source "drivers/clk/renesas/Kconfig"
  source "drivers/clk/rockchip/Kconfig"
  source "drivers/clk/samsung/Kconfig"
  source "drivers/clk/sifive/Kconfig"
@@ -757,10 +687,10 @@ index 37a8e35d4178..8e73490cb702 100644
  source "drivers/clk/sophgo/Kconfig"
  source "drivers/clk/spacemit/Kconfig"
 diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
-index 52d138d4ffc8..d2f07584783e 100644
+index 99377a13ebc5..6f5a1c027ef2 100644
 --- a/drivers/clk/Makefile
 +++ b/drivers/clk/Makefile
-@@ -160,6 +160,7 @@ obj-y					+= renesas/
+@@ -161,6 +161,7 @@ obj-y					+= renesas/
  obj-$(CONFIG_COMMON_CLK_ROCKCHIP)	+= rockchip/
  obj-$(CONFIG_COMMON_CLK_SAMSUNG)	+= samsung/
  obj-$(CONFIG_CLK_SIFIVE)		+= sifive/
@@ -795,10 +725,10 @@ index 000000000000..3f4d689f7d9b
 +obj-$(CONFIG_CLK_SF19A2890) += clk-sf19a2890.o
 diff --git a/drivers/clk/siflower/clk-sf19a2890.c b/drivers/clk/siflower/clk-sf19a2890.c
 new file mode 100644
-index 000000000000..181febf5b30e
+index 000000000000..18b4fbc9aba4
 --- /dev/null
 +++ b/drivers/clk/siflower/clk-sf19a2890.c
-@@ -0,0 +1,501 @@
+@@ -0,0 +1,514 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +
 +#define pr_fmt(fmt) "sf19a2890-clk: " fmt
@@ -1011,6 +941,10 @@ index 000000000000..181febf5b30e
 +	return parent_rate / div;
 +}
 +
++/*
++ * A muxdiv is a mux and a divider. A rate request keeps the parent that the
++ * bootloader or assigned-clock-parents selected, and only picks a divider.
++ */
 +static int sf19a28_muxdiv_determine_rate(struct clk_hw *hw,
 +					 struct clk_rate_request *req)
 +{
@@ -1097,7 +1031,11 @@ index 000000000000..181febf5b30e
 +	struct sf19a2890_clk *priv = cmn_to_clk(cmn_priv);
 +	u32 cfg = sf_readl(cmn_priv, priv->offset + REG_MUXDIV_CFG);
 +
-+	/* Keep MUXDIV_USE_NCO */
++	/*
++	 * Change only the source. MUXDIV_USE_NCO switches the divider to a
++	 * fractional mode this driver does not support, so it stays as the
++	 * bootloader set it: clear on every muxdiv of the GL-SFT1200.
++	 */
 +	cfg &= ~MUXDIV_SRC_SEL;
 +	cfg |= FIELD_PREP(MUXDIV_SRC_SEL, clk_mux_index_to_val(sf19a28_muxdiv_table, 0, index));
 +	sf_writel(cmn_priv, priv->offset + REG_MUXDIV_CFG, cfg);
@@ -1131,10 +1069,15 @@ index 000000000000..181febf5b30e
 +		.offset = REG_MUXDIV_BASE + (_offset),			\
 +	}
 +
++/*
++ * The bus clocks and the DDR PHY's clock have no consumer in the device tree,
++ * but the CPU, the memory and every peripheral depend on them, so they must
++ * never be gated.
++ */
 +static SF19A28_MUXDIV(muxdiv_bus1, 0x0, CLK_IS_CRITICAL);
 +static SF19A28_MUXDIV(muxdiv_bus2, 0x20, CLK_IS_CRITICAL);
 +static SF19A28_MUXDIV(muxdiv_bus3, 0x40, CLK_IS_CRITICAL);
-+static SF19A28_MUXDIV(muxdiv_cpu, 0x100, CLK_SET_RATE_NO_REPARENT);
++static SF19A28_MUXDIV(muxdiv_cpu, 0x100, 0);
 +static SF19A28_MUXDIV(muxdiv_pbus, 0x120, CLK_IS_CRITICAL);
 +static SF19A28_MUXDIV(muxdiv_mem_phy, 0x140, CLK_IS_CRITICAL);
 +static SF19A28_MUXDIV(muxdiv_uart, 0x180, 0);
@@ -1249,7 +1192,7 @@ index 000000000000..181febf5b30e
 +{
 +	struct clk_hw **hw = data;
 +
-+	*hw = ERR_PTR(-EPROBE_DEFER);
++	WRITE_ONCE(*hw, ERR_PTR(-EPROBE_DEFER));
 +}
 +
 +static int sf19a2890_clk_probe(struct platform_device *pdev)
@@ -1271,10 +1214,10 @@ index 000000000000..181febf5b30e
 +
 +		hw_to_sf_clk_common(hw)->base = sf19a2890_clk_base;
 +		/* Published first, so its orphans find it as it registers */
-+		data->hws[i] = hw;
++		WRITE_ONCE(data->hws[i], hw);
 +		ret = devm_clk_hw_register(dev, hw);
 +		if (ret) {
-+			data->hws[i] = ERR_PTR(-EPROBE_DEFER);
++			WRITE_ONCE(data->hws[i], ERR_PTR(-EPROBE_DEFER));
 +			return dev_err_probe(dev, ret, "failed to register clock %u\n", i);
 +		}
 +
