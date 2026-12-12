@@ -3,7 +3,7 @@ title: Kernel patches
 order: 4
 category: Upstream
 status: wip
-summary: "Drivers and fixes that fell out of making old hardware work, sent upstream rather than carried as local patches. Intel's CE4100 ethernet moved onto phylink, a division by zero that had sat in an LED driver since the day it was added, a rheostat nobody had taught IIO to read. {{queued}} of {{total}} are already in a maintainer's tree."
+summary: "Drivers and fixes that fell out of making hardware work. Intel's e1000 ethernet moved onto phylink, bringup of a MIPs SoC, CPU port fixes on Broadcom b53, etc. {{queued}} of {{total}} are already in a maintainer's tree."
 lede: Every patch I have sent to the Linux kernel, and where each one stands.
 cta: Browse the patches →
 tags:
