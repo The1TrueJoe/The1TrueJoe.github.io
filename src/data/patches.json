@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T06:43:46.073Z",
+  "generatedAt": "2026-12-12T06:39:43.369Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -8,7 +8,7 @@
   "carriedForward": 0,
   "excluded": 14,
   "superseded": 3,
-  "pruned": 5,
+  "pruned": 0,
   "trees": [
     {
       "name": "mainline",
@@ -17,7 +17,7 @@
       "refs": [
         "master"
       ],
-      "head": "b3b75d4f18c4fe2f2be3cb718095483d46330808",
+      "head": "c7e6e95444f8ce006354c276220cbcf1948d086a",
       "describe": "v7.4-rc6",
       "commits": 0
     },
@@ -28,9 +28,9 @@
       "refs": [
         "master"
       ],
-      "head": "0caf783ff13f7742f816097f9beab830026a5983",
+      "head": "b9e6e52465c9671bf006314041a9f8fd5277f9b1",
       "describe": null,
-      "commits": 27
+      "commits": 30
     },
     {
       "name": "iio",
@@ -53,7 +53,7 @@
         "usb-testing",
         "usb-next"
       ],
-      "head": "d6ed2c3c5bb60dc173b2edf38044695b6aefedd2",
+      "head": "07c25043b233834ee0c407f41875161f4fea1bb6",
       "describe": null,
       "commits": 3
     },
@@ -64,7 +64,7 @@
       "refs": [
         "main"
       ],
-      "head": "f1c42c4dd54f1c80f9f0398af73185b2c08fb691",
+      "head": "82560a7ce5dd73a01856b11124e81fd868e7bf54",
       "describe": null,
       "commits": 2
     },
@@ -75,7 +75,7 @@
       "refs": [
         "main"
       ],
-      "head": "71a58f7ebc7cdd7a9aa4de60749280058e1044a7",
+      "head": "82560a7ce5dd73a01856b11124e81fd868e7bf54",
       "describe": null,
       "commits": 2
     },
@@ -86,17 +86,17 @@
       "refs": [
         "for-next"
       ],
-      "head": "11f400b65ad429426362607ecffd8ffc7fce9fee",
+      "head": "d10effefce1e833293a99493ff3e6f5460704e7a",
       "describe": null,
       "commits": 2
     }
   ],
   "summary": {
-    "total": 55,
+    "total": 59,
     "released": 0,
     "mainline": 0,
-    "queued": 27,
-    "posted": 28
+    "queued": 30,
+    "posted": 29
   },
   "warnings": [],
   "patches": [
@@ -163,6 +163,87 @@
         "index": 1
       },
       "patch": "20261203-omap-mcbsp-tdm-slot-v4-1-08985f4284f9_telaak.dev.patch"
+    },
+    {
+      "subject": "MIPS: configs: Add sf19a2890_defconfig",
+      "subsystem": "MIPS: configs",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-26T14:21:33-05:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "linux-next",
+          "sha": "b68e6c8c11e9025696266baa029708ec70deb83b",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-5-1f808d38ab37@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-mips",
+        "version": 3,
+        "index": 5
+      },
+      "patch": "20261126-sf19a2890-mips-v3-5-1f808d38ab37_telaak.dev.patch"
+    },
+    {
+      "subject": "MIPS: dts: Add Siflower SF19A2890 and GL.iNet GL-SFT1200",
+      "subsystem": "MIPS: dts",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-26T14:21:32-05:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "linux-next",
+          "sha": "e3f7b145cf3110b1ef838da1243ff4b1065593f2",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-4-1f808d38ab37@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-mips",
+        "version": 3,
+        "index": 4
+      },
+      "patch": "20261126-sf19a2890-mips-v3-4-1f808d38ab37_telaak.dev.patch"
+    },
+    {
+      "subject": "dt-bindings: mips: Add Siflower SF19A2890 based boards",
+      "subsystem": "dt-bindings: mips",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-26T14:21:30-05:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "linux-next",
+          "sha": "28a75aacc4d85f8eacc6b00c0c40f9ecc709e9e0",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-2-1f808d38ab37@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-mips",
+        "version": 3,
+        "index": 2
+      },
+      "patch": "20261126-sf19a2890-mips-v3-2-1f808d38ab37_telaak.dev.patch"
     },
     {
       "subject": "iio: potentiometer: mcp4018: Add Analog Devices AD5246",
@@ -905,6 +986,90 @@
       "patch": "20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74_telaak.dev.patch"
     },
     {
+      "subject": "serial: 8250: Check THRE in the LSR on polled ports",
+      "subsystem": "serial: 8250",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-12T00:51:56Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261211-serial-8250-polled-thre-v1-1-4ec23e18149f@telaak.dev/",
+      "series": {
+        "id": "serial-8250-polled-thre",
+        "version": 1,
+        "index": 1
+      },
+      "patch": "20261211-serial-8250-polled-thre-v1-1-4ec23e18149f_telaak.dev.patch"
+    },
+    {
+      "subject": "usb: dwc2: Disable power saving on the SF19A2890",
+      "subsystem": "usb: dwc2",
+      "author": {
+        "name": "Joseph Telaak via B4 Relay",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-11T07:03:17Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261211-dwc2-suspend-irq-v1-1-f1ef86da4a7d@telaak.dev/",
+      "series": {
+        "id": "dwc2-suspend-irq",
+        "version": 1,
+        "index": 1
+      },
+      "patch": "20261211-dwc2-suspend-irq-v1-1-f1ef86da4a7d_telaak.dev.patch"
+    },
+    {
+      "subject": "usb: dwc2: Keep the PHY on for host suspend on the SF19A2890",
+      "subsystem": "usb: dwc2",
+      "author": {
+        "name": "Joseph Telaak via B4 Relay",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-11T07:03:17Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261211-dwc2-suspend-irq-v1-2-f1ef86da4a7d@telaak.dev/",
+      "series": {
+        "id": "dwc2-suspend-irq",
+        "version": 1,
+        "index": 2
+      },
+      "patch": "20261211-dwc2-suspend-irq-v1-2-f1ef86da4a7d_telaak.dev.patch"
+    },
+    {
+      "subject": "net: dsa: b53: add LED support for BCM53125",
+      "subsystem": "net: dsa: b53",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-11T07:00:04Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261211-b53-leds-v1-1-7570fd4b1a87@telaak.dev/",
+      "series": {
+        "id": "b53-leds",
+        "version": 1,
+        "index": 1
+      },
+      "patch": "20261211-b53-leds-v1-1-7570fd4b1a87_telaak.dev.patch"
+    },
+    {
       "subject": "clk: siflower: Add SF19A2890 peripheral clock driver",
       "subsystem": "clk: siflower",
       "author": {
@@ -1243,69 +1408,6 @@
         "index": 1
       },
       "patch": "20261201-sf19a2890-gmac-v2-1-8d2c513db496_telaak.dev.patch"
-    },
-    {
-      "subject": "MIPS: configs: Add sf19a2890_defconfig",
-      "subsystem": "MIPS: configs",
-      "author": {
-        "name": "Joseph Telaak via B4 Relay",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-26T19:21:47Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-5-1f808d38ab37@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-mips",
-        "version": 3,
-        "index": 5
-      },
-      "patch": "20261126-sf19a2890-mips-v3-5-1f808d38ab37_telaak.dev.patch"
-    },
-    {
-      "subject": "dt-bindings: mips: Add Siflower SF19A2890 based boards",
-      "subsystem": "dt-bindings: mips",
-      "author": {
-        "name": "Joseph Telaak via B4 Relay",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-26T19:21:44Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-2-1f808d38ab37@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-mips",
-        "version": 3,
-        "index": 2
-      },
-      "patch": "20261126-sf19a2890-mips-v3-2-1f808d38ab37_telaak.dev.patch"
-    },
-    {
-      "subject": "MIPS: dts: Add Siflower SF19A2890 and GL.iNet GL-SFT1200",
-      "subsystem": "MIPS: dts",
-      "author": {
-        "name": "Joseph Telaak via B4 Relay",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-26T19:21:43Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-4-1f808d38ab37@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-mips",
-        "version": 3,
-        "index": 4
-      },
-      "patch": "20261126-sf19a2890-mips-v3-4-1f808d38ab37_telaak.dev.patch"
     },
     {
       "subject": "MIPS: Add support for Siflower MIPS SoCs",

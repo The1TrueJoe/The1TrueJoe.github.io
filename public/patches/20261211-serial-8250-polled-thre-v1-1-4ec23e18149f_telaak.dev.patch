@@ -1,0 +1,114 @@
+serial8250_THRE_test() returns early for a port without an interrupt,
+before it even looks at UPF_BUG_THRE, so a polled port whose UART does
+not report THRE in the IIR never gets UART_BUG_THRE. serial8250_timeout()
+then services it through the IIR alone: serial8250_handle_irq() sees no
+interrupt pending and returns, and the transmitter is refilled only when
+a receive or modem status interrupt happens to be pending.
+
+The XScale UARTs of the Intel CE5300 behave this way. The CE4100 has the
+same erratum and works around it with its own serial_in in
+8250_ce4100.c, which is installed only for the ports that platform code
+sets up.
+
+Move the transmit step of serial8250_handle_irq_locked() into
+serial8250_handle_thre(), and call it from serial8250_timeout() with the
+LSR while THRI is enabled. A UART that reports THRE in the IIR has been
+serviced by then, so this adds an LSR read per poll while transmitting.
+The backup timer is no substitute: it would replace serial8250_timeout()
+and so stop receive and modem status handling, and its check for queued
+data would leave THRI set after the last character instead of stopping
+the transmitter.
+
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+---
+Tested on a CE5300 whose XScale UARTs are polled (irq 0): a
+microcontroller on one of them answers its commands at 460800 baud,
+and without this change it receives nothing. Built with W=1.
+---
+ drivers/tty/serial/8250/8250.h      |  1 +
+ drivers/tty/serial/8250/8250_core.c | 12 ++++++++++--
+ drivers/tty/serial/8250/8250_port.c | 20 ++++++++++++++------
+ 3 files changed, 25 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
+index 6225027ed7b4..8ea829d7d270 100644
+--- a/drivers/tty/serial/8250/8250.h
++++ b/drivers/tty/serial/8250/8250.h
+@@ -185,6 +185,7 @@ void serial8250_fifo_wait_for_lsr_thre(struct uart_8250_port *up,
+ 				       unsigned int count);
+ void serial8250_wait_for_xmitr(struct uart_8250_port *up, int bits);
+ 
++void serial8250_handle_thre(struct uart_8250_port *up, u16 lsr);
+ void serial8250_rpm_get(struct uart_8250_port *p);
+ void serial8250_rpm_put(struct uart_8250_port *p);
+ DEFINE_GUARD(serial8250_rpm, struct uart_8250_port *,
+diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
+index f79306d2f558..3bae3cce55f7 100644
+--- a/drivers/tty/serial/8250/8250_core.c
++++ b/drivers/tty/serial/8250/8250_core.c
+@@ -210,9 +210,17 @@ static void serial_unlink_irq_chain(struct uart_8250_port *up)
+ static void serial8250_timeout(struct timer_list *t)
+ {
+ 	struct uart_8250_port *up = timer_container_of(up, t, timer);
++	struct uart_port *port = &up->port;
++
++	port->handle_irq(port);
++
++	/* Polled ports skip serial8250_THRE_test(): check THRE in the LSR */
++	scoped_guard(uart_port_lock_irqsave, port) {
++		if (up->ier & UART_IER_THRI)
++			serial8250_handle_thre(up, serial_lsr_in(up));
++	}
+ 
+-	up->port.handle_irq(&up->port);
+-	mod_timer(&up->timer, jiffies + uart_poll_timeout(&up->port));
++	mod_timer(&up->timer, jiffies + uart_poll_timeout(port));
+ }
+ 
+ static void serial8250_backup_timeout(struct timer_list *t)
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 462441237a90..1bd7ecf6aa4e 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -1743,6 +1743,19 @@ void serial8250_tx_chars(struct uart_8250_port *up)
+ }
+ EXPORT_SYMBOL_GPL(serial8250_tx_chars);
+ 
++/* Refill the transmitter if @lsr has THRE and THRI is enabled; port locked */
++void serial8250_handle_thre(struct uart_8250_port *up, u16 lsr)
++{
++	if (!(lsr & UART_LSR_THRE) || !(up->ier & UART_IER_THRI))
++		return;
++
++	if (!up->dma || up->dma->tx_err)
++		serial8250_tx_chars(up);
++	else if (!up->dma->tx_running)
++		__stop_tx(up);
++}
++EXPORT_SYMBOL_GPL(serial8250_handle_thre);
++
+ /* Caller holds uart port lock */
+ unsigned int serial8250_modem_status(struct uart_8250_port *up)
+ {
+@@ -1842,12 +1855,7 @@ void serial8250_handle_irq_locked(struct uart_port *port, unsigned int iir)
+ 			status = serial8250_rx_chars(up, status);
+ 	}
+ 	serial8250_modem_status(up);
+-	if ((status & UART_LSR_THRE) && (up->ier & UART_IER_THRI)) {
+-		if (!up->dma || up->dma->tx_err)
+-			serial8250_tx_chars(up);
+-		else if (!up->dma->tx_running)
+-			__stop_tx(up);
+-	}
++	serial8250_handle_thre(up, status);
+ }
+ EXPORT_SYMBOL_NS_GPL(serial8250_handle_irq_locked, "SERIAL_8250");
+ 
+
+---
+base-commit: 0fc23d8d9db8e31249755a7954546703ae22b870
+change-id: 20261211-serial-8250-polled-thre-924f346d9cc3
+
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
