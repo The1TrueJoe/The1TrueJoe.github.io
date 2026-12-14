@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-14T06:50:55.632Z",
+  "generatedAt": "2026-12-14T21:48:57.883Z",
   "authors": [
     "joseph@telaak.dev"
   ],
   "since": "3 years ago",
   "treeSince": "9 months ago",
   "carriedForward": 0,
-  "excluded": 14,
+  "excluded": 15,
   "superseded": 3,
-  "pruned": 7,
+  "pruned": 1,
   "trees": [
     {
       "name": "mainline",
@@ -17,7 +17,7 @@
       "refs": [
         "master"
       ],
-      "head": "0c2bc7e77f8a46125d6da37a048612fe7dd4be24",
+      "head": "741be8d29b7ed4f9410ff8e70589e93b816f150a",
       "describe": "v7.4-rc7",
       "commits": 0
     },
@@ -28,7 +28,7 @@
       "refs": [
         "master"
       ],
-      "head": "b9e6e52465c9671bf006314041a9f8fd5277f9b1",
+      "head": "18bc3012f24ca15c0650f707cbaf55e49d3d64f8",
       "describe": null,
       "commits": 30
     },
@@ -53,7 +53,7 @@
         "usb-testing",
         "usb-next"
       ],
-      "head": "07c25043b233834ee0c407f41875161f4fea1bb6",
+      "head": "42ab02b80f8c678e18288f84b6a72102b6ba8dfe",
       "describe": null,
       "commits": 3
     },
@@ -64,7 +64,7 @@
       "refs": [
         "main"
       ],
-      "head": "a53bed0517b24acc34c90244e81c675f9afa6056",
+      "head": "5522001ea087422dccd05018e1b7ec9dc1060cd7",
       "describe": null,
       "commits": 2
     },
@@ -75,7 +75,7 @@
       "refs": [
         "main"
       ],
-      "head": "82560a7ce5dd73a01856b11124e81fd868e7bf54",
+      "head": "5522001ea087422dccd05018e1b7ec9dc1060cd7",
       "describe": null,
       "commits": 2
     },
@@ -86,17 +86,17 @@
       "refs": [
         "for-next"
       ],
-      "head": "3a35055cac29d053ada801c143acba816d07791d",
+      "head": "6acc849bd56d47d079a88f59356c55ee317e8e08",
       "describe": null,
       "commits": 2
     }
   ],
   "summary": {
-    "total": 60,
+    "total": 59,
     "released": 0,
     "mainline": 0,
     "queued": 30,
-    "posted": 30
+    "posted": 29
   },
   "warnings": [],
   "patches": [
@@ -1156,27 +1156,6 @@
         "index": 1
       },
       "patch": "20261213-b53-leds-v2-1-e198fdd507b7_telaak.dev.patch"
-    },
-    {
-      "subject": "serial: 8250: Check THRE in the LSR on polled ports",
-      "subsystem": "serial: 8250",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-12T00:51:56Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261211-serial-8250-polled-thre-v1-1-4ec23e18149f@telaak.dev/",
-      "series": {
-        "id": "serial-8250-polled-thre",
-        "version": 1,
-        "index": 1
-      },
-      "patch": "20261211-serial-8250-polled-thre-v1-1-4ec23e18149f_telaak.dev.patch"
     },
     {
       "subject": "usb: dwc2: Disable power saving on the SF19A2890",
