@@ -1,0 +1,195 @@
+clk_unregister() frees the clk_core once its last reference goes, but
+leaves the clk_hw pointing at it. A lookup that got the clk_hw from a
+provider before the clock went away then reaches clk_hw_create_clk(),
+which takes a reference on the freed clk_core.
+
+Now that clk_hw_create_clk() reads hw->core under clk_prepare_lock(),
+clear it under the same lock when the clock is unregistered. Such a
+lookup then gets -EPROBE_DEFER, as for a clk_hw not registered yet.
+
+The window has always been there for a consumer racing the removal of
+a provider. A provider that hands out its clk_hws before registering
+them and unregisters them when its probe fails opens it wider.
+
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+---
+ drivers/clk/clk.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 76fdfb82175e..b65dcfd2e653 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -4710,6 +4710,13 @@ void clk_unregister(struct clk *clk)
+ 	hash_del(&clk->core->hashtable_node);
+ 	hlist_del_init(&clk->core->child_node);
+ 
++	/*
++	 * A lookup may still hold the clk_hw. Let clk_hw_create_clk() see that
++	 * it has no clk_core any more, instead of taking a reference on one
++	 * that is about to be freed.
++	 */
++	clk->core->hw->core = NULL;
++
+ 	if (clk->core->prepare_count)
+ 		pr_warn("%s: unregistering prepared clock: %s\n",
+ 					__func__, clk->core->name);
+
+-- 
+Git-155)
+
+
+From mboxrd@z Thu Jan  1 00:00:00 1970
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797200485;
+	b=WupBnW+bxiiDNrVMYm2muBytfbej4imGk85eLjDKu9XzmyZDnVFTGFHv+8YnFNGqZjF+
+	 2O5QS2bYgBqcFjamL26nuPu6DpKx/PIA2JhT/rlmtnoeu4r8C7pNdab+zPpQw8DZLntPl
+	 F9JN8obfT4I1sU7iyiPLrY9eHqFzCd00yFbaZ2Zp2IH0E8vwT/EWwlWHaYi/NvPmBwiVw
+	 J/8WXTwyjjWvghbsRDfBYNhBFbcyns25wZEX+2wAvU5y+1ZW9a613Wwf6yY2GQcZka045
+	 qEA9OT4ZNr01g+MU/TrEurQtaIrT3T2nZf6yKPGFUHezGABeta/I+9g64DHHqzv4N5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200485;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=o5SHDQUBO9P2fHxFcSrDR0TBJRIYJ0n2+UHbzA9Vzrw=;
+	b=lIDCGHSpEE7EqKsm9BQdTNLqNkoMRYFca80D39SKoq9wwfmyl+raug7R4NQfSWBTsAUt
+	 8eNStnLedvHdMvSVMoLGKEPMrgKQ/63+P0uddLfOLRQxK922YWK9MxkwhPnxdQHgnHhcz
+	 IkhDJOVbZy/ClyZ/93k98CZjHDxtfx/mLSyjB1wMUTWAxveUreBXfDwPJpoLMnee9eT0z
+	 Dnp8IjEWN+RJCs+m46Bsf1jLYPTKNXPPje9egkNjKfiALuu3kk2vZjKn7zq9y7CP0bIxd
+	 XBQXQk0nJR/vBImcPZcBFTaDmFpjSqXaiyYj9wBLtUyZ8+aE5bt/V9bLe+3h9nyKEqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bk8RCy9w;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB87606A688;
+	Sun, 13 Dec 2026 22:21:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bk8RCy9w
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797200485;
+	b=jkhFtwiMvMBH7zj1uocMMSaIqaEniY/Y8dTKYHU2IYoDlzQibfn9qUSrH9uzUoDTwb5P
+	 igxFIpKa6awyWqxVwI8ZIQaP+HdY1Dll4ltquw4aAx3rga5nJPL3670tc19Cz0D/j3zGC
+	 7UmXlGQnHFxHynbzWV+oSUz5XZWC3DUNzD2fSiUnYzC4xHDi/37ldQskC/Rq50agzIoEY
+	 yRu8iTDUgTPVubHR8O/bnRDQEYNnHCgyhsQmpeR2tubxawkH2KLHS0J9GWvQRbvkYZdSh
+	 hVfNjNeZUV92sLIS8QSw2axlqfsyYpCxemU9MVNIZ8PNtYu2FiVaMGhGS8ZVkCXxSRQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797200485;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=o5SHDQUBO9P2fHxFcSrDR0TBJRIYJ0n2+UHbzA9Vzrw=;
+	b=Z/342tvDsQahHKmMSzjPWd9Rj6vlBqiNQdLb7YUOjCsRZGpbAIZi46JVmI8RsF9Q142L
+	 x9BHMcLlvSp1EpV2g02kvP/YFv33WpiPUqDjaGDOOgQoDXRad5D8F7rfnmX3nYG3FcjY/
+	 9/Ybzox+tfdtuE+o1BSiGIorIgnvUP//9n2kTxqc1zbgiePq3iK9A+tWwDdjaAsjLWpSv
+	 YHeItHdkJaUu4DOfOwYg3bXS2aJ58v6eq32Zjj2PS42SxotWFwbwy30PixB/YJR1b1ZEW
+	 lCF6FgeBKNcMv0Gbf2yK+2NkAE9sxZ7Be2lRBQU9xSqTQBnDpG5J7QEOtlskOkujuBA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0DE811F01563;
+	Sun, 13 Dec 2026 22:21:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797200484;
+	bh=o5SHDQUBO9P2fHxFcSrDR0TBJRIYJ0n2+UHbzA9Vzrw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=bk8RCy9w3+jDrwSKbd+xokwfZdLAdImJAp9+6roBY/NK22ULC7RADJ5xcbLfhSGwV
+	 rJtIfuyir9rsSA2OKskPSmLcbhvRH+NVWtinMT8RjlfZ6ETOmKj77uuK0ynak6gcEB
+	 W20Ng48JVDGV489Q81T/rrAkMk2IjKfVrf7+uZzq7ympT0pNjdWv6R1Yqhb9b4UBy8
+	 siZV641alIbYW7yURQbNuEjYf0qR2p5Mo7LiqCt7wORftys/U64w1JczBzK8/pYmo5
+	 Eq1D2obcedP4VmpwMJ8iif07EuZaxw3IMAnXirNeqhS65c43Otwdhv1OLI4kpHBmFq
+	 WLCDndKzceo7A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 91F8A53720;
+	Sun, 13 Dec 2026 22:21:22 +0000 (UTC)
+From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
+Date: Sun, 13 Dec 2026 17:21:19 -0500
+Subject: [PATCH v8 2/7] clk: Forget the clk_core of an unregistered clk_hw
+X-Mailing-List: devicetree@vger.kernel.org
+List-Id: <devicetree.vger.kernel.org>
+List-Post: <mailto:devicetree@vger.kernel.org>
+List-Help: <mailto:devicetree+help@vger.kernel.org>
+List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
+List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
+List-Owner: <mailto:devicetree+owner@vger.kernel.org>
+Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-sf19a2890-sysm-v8-2-7a111a28557f@telaak.dev>
+References: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
+In-Reply-To: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Chuanhong Guo <gch981213@gmail.com>, Yao Zi <me@ziyao.cc>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797200481; l=1461;
+ i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
+ bh=usrK2JM4tWcZ29lI21tSP10Xn+vvi/lFUhambEFfzkQ=;
+ b=Ri/AB7C8h/O2JFDZAdZJUvnAVBttRvuaqdRkwCubo1BqSZDoHtv+z5Co9tRyhQzYxr6zzQKqR
+ 65WB73ibkvqCJeziey6WK+pDLy+t763mvzaXJ2GfpsBWMRJlgHEWiMd
+X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
+ pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
+ auth_id=1404
+X-Original-From: Joseph Telaak <joseph@telaak.dev>
+Reply-To: joseph@telaak.dev
+Content-Transfer-Encoding: 7bit
+
+From: Joseph Telaak <joseph@telaak.dev>
+
+clk_unregister() frees the clk_core once its last reference goes, but
+leaves the clk_hw pointing at it. A lookup that got the clk_hw from a
+provider before the clock went away then reaches clk_hw_create_clk(),
+which takes a reference on the freed clk_core.
+
+Now that clk_hw_create_clk() reads hw->core under clk_prepare_lock(),
+clear it under the same lock when the clock is unregistered. Such a
+lookup then gets -EPROBE_DEFER, as for a clk_hw not registered yet.
+
+The window has always been there for a consumer racing the removal of
+a provider. A provider that hands out its clk_hws before registering
+them and unregisters them when its probe fails opens it wider.
+
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+---
+ drivers/clk/clk.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 76fdfb82175e..b65dcfd2e653 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -4710,6 +4710,13 @@ void clk_unregister(struct clk *clk)
+ 	hash_del(&clk->core->hashtable_node);
+ 	hlist_del_init(&clk->core->child_node);
+ 
++	/*
++	 * A lookup may still hold the clk_hw. Let clk_hw_create_clk() see that
++	 * it has no clk_core any more, instead of taking a reference on one
++	 * that is about to be freed.
++	 */
++	clk->core->hw->core = NULL;
++
+ 	if (clk->core->prepare_count)
+ 		pr_warn("%s: unregistering prepared clock: %s\n",
+ 					__func__, clk->core->name);
+
+-- 
+Git-155)

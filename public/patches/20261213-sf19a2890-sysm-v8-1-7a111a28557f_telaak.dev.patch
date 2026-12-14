@@ -117,18 +117,97 @@ index 4f6396725057..76fdfb82175e 100644
 Git-155)
 
 
-
 From mboxrd@z Thu Jan  1 00:00:00 1970
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Thu, 10 Dec 2026 22:53:30 -0500
-Subject: [PATCH v7 1/6] clk: Allow handing out a clk_hw before registration
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797200483;
+	b=rlrs1MVd2Ndci7VME5b26yTWIFoLgK+6kNtowzTETJMm1Zn8opxquVAAsMt+E9KHIKV+
+	 Ybz2O/WrY2Ppgi+KOc+3V8vtUSKOrgxretBquXe30KIat687kuvxpaUxbx81Qy0a35rtg
+	 LPIN8rn+M7ogchoiyTau0flNPntApmOsJ88B6iFTUOrFrO9EqPk2IZ/zQbBU+djOUGodG
+	 lsOmdntvusWzhhUhuDeGd8ld61IgKhz2uPQ87cdEy0QxF5U5o/nw1MgJ2wyuqHOwf8Xdo
+	 Nt85kihekdZa5If5Wu8E/V96NN4bugyXeE37eimia8VN5aonjVsDARZttjNVC+Bq1Ng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200483;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
+	b=XXm36mYdd6m9b+aSW8gm0+aAU6CjLAFqJ+fUdUuwW6j9b/T43TC9VpVAIffqCPRSOjSt
+	 d4sxooKcKeS7PzsLZyiIa6i4iumz/HnstwwUnLzYDs6aUt1If4LPX5U0QAEdkoTMw7rhA
+	 5lS3IwghQFjY8BqbMNuLbw8Fg0KekupO6H3BvcYfXRD3Pp8hsMuWLUH5gbkZcHW1nh7Xv
+	 yOY3HhfiGeIA6jzGKaNDSXTML8gkm1wzjmsU2nB5vD3c3aS6zlWsZEKqdqgDarscAUl0n
+	 J59FzE7LE1r2k2tcSQNUzUD9dOmOheiKVdh0l69ecINQnAqiWekDWaMU61nWo5/QIvQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DFetzM9g;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C72606A31D;
+	Sun, 13 Dec 2026 22:21:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DFetzM9g
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797200483;
+	b=yR55wAqM0vALDkG0mA2Euvc/w97Q3rcDTzfiXPym8LTl6bNWCOLUjXCd9spFyg3piqHo
+	 rFnLw/hmyFVj02BhU93buXJclHONTd4c2hcNyohY7SXf21bDMIw6AX+7iveMPP/LmVxvz
+	 WF/jHqZVuu2PDwTaa89JECYetqBd1Sakp8SZWID/btMvnFvI2QgHlgwU6BqiAChxAJYdh
+	 9JnBU1/0v5O8686v4C/ElVJDDl93Lh4mfi+xbXVmAaiD8C4iqbyGyjPAQkQ+e3w3EvGq+
+	 0b1IPSbbu0vPfi+3QDBbEjYHs88rL7I5aVK8ObMTRfzcxFv7Knof7ryOcRf/Jf3miyg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797200483;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
+	b=PQRBG/LoPZHk0YaqhaqUOVYv3ZmI+qw5P8+1tg25OpqtZOHOiy13WnbW9sExEavBXoJY
+	 b8SztCvHReX9dsQVqSPaUMq+2CcA2VLnCEf/ZoWClrwkFLIrlRT/k8D3oq2SO3P1eiyC8
+	 Mn54ieRxVnaMNvmSx5xEmuuUedrBoN9QMKOSecSqlzAfuMW9qnW1psY+rubAhUGHDwnP5
+	 8nPJGWF34gsLarmNhPE7pNNoDCUjROKnO8OHCr+8ZC29LjEzIdZ0PAIvU+oNUM83Wtxqp
+	 ZfUGms6c5gvCOwUGPTBh/mpwAzGfZoGk2n7Y+AV+X/f5QxyKb06XO61hsplqABGKEbg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D13A11F01562;
+	Sun, 13 Dec 2026 22:21:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797200483;
+	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DFetzM9gDu3iDgWTjz3sxCvZ4JTgycS2ANKQoDmTMWo4nmhKu9EOme26cXTKAjEIv
+	 IoUIj1JDMHH0VQA6/3G8kiaFjbxnjdbM07ZLh4fHnYOmzXRD2Hhyf6fAUktYvWMaHy
+	 FMQbRW9FgmY2t1IINhjcU2cgMv49mW3NyO0Nq8mqpvysteifPyu/fOZC1LFE0ovW3N
+	 l5LLnGLjbH3hl51qGxMV6dclrW0B7BojWDbYjVNZsfNTl05SsuhACZbfwFkinDbzdY
+	 yEvv15D8aiOfihODICjB47ZGiALFo62Ttqt+xXBS04N+siRJvfwjnORiPxgrOXI04d
+	 4rcCU3VISFYzA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 608B553716;
+	Sun, 13 Dec 2026 22:21:22 +0000 (UTC)
+From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
+Date: Sun, 13 Dec 2026 17:21:18 -0500
+Subject: [PATCH v8 1/7] clk: Allow handing out a clk_hw before registration
  is complete
+X-Mailing-List: devicetree@vger.kernel.org
+List-Id: <devicetree.vger.kernel.org>
+List-Post: <mailto:devicetree@vger.kernel.org>
+List-Help: <mailto:devicetree+help@vger.kernel.org>
+List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
+List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
+List-Owner: <mailto:devicetree+owner@vger.kernel.org>
+Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-sf19a2890-sysm-v7-1-5a360dda8091@telaak.dev>
-References: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
-In-Reply-To: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
+Message-Id: <20261213-sf19a2890-sysm-v8-1-7a111a28557f@telaak.dev>
+References: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
+In-Reply-To: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -139,16 +218,18 @@ Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
  linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Brian Masney <masneyb@kernel.org>, Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796961213; l=4022;
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797200481; l=4022;
  i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
  bh=p60D3AUsJqegaiz+kRV/fdeRLpfyQMvhjy3+OpiN3xA=;
- b=ii2fukeSzShFyBXsKUGuECyYthCFvw4KT/g+WUfFSQBMFkewDiXagPObus909TDWCmpheXSS+
- kLVJFrwBSvFBGHEnamRmtuDe/uEfPvFA2YrxhFfqhwZxwuwl0/Cn4dK
+ b=A+Aezi45HDpj8VKNjg0Qe82wsK4EqjsZCPZn7s2Bg7kheVlMvJcKOSf56gHe8DTtEBQlYTiYd
+ BwOjGWbPeN1C78f4q6B/np5XkKR/CeeLBG4XmyonlQgDo6cTbSJ1kN7
 X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
  pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
-X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with auth_id=1404
-List-Id: B4 Relay Submissions <b4-sent.feeds.kernel.org>
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
+ auth_id=1404
+X-Original-From: Joseph Telaak <joseph@telaak.dev>
+Reply-To: joseph@telaak.dev
 
 From: Brian Masney <masneyb@kernel.org>
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T06:39:43.369Z",
+  "generatedAt": "2026-12-14T06:50:55.632Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -8,7 +8,7 @@
   "carriedForward": 0,
   "excluded": 14,
   "superseded": 3,
-  "pruned": 0,
+  "pruned": 7,
   "trees": [
     {
       "name": "mainline",
@@ -17,8 +17,8 @@
       "refs": [
         "master"
       ],
-      "head": "c7e6e95444f8ce006354c276220cbcf1948d086a",
-      "describe": "v7.4-rc6",
+      "head": "0c2bc7e77f8a46125d6da37a048612fe7dd4be24",
+      "describe": "v7.4-rc7",
       "commits": 0
     },
     {
@@ -64,7 +64,7 @@
       "refs": [
         "main"
       ],
-      "head": "82560a7ce5dd73a01856b11124e81fd868e7bf54",
+      "head": "a53bed0517b24acc34c90244e81c675f9afa6056",
       "describe": null,
       "commits": 2
     },
@@ -86,17 +86,17 @@
       "refs": [
         "for-next"
       ],
-      "head": "d10effefce1e833293a99493ff3e6f5460704e7a",
+      "head": "3a35055cac29d053ada801c143acba816d07791d",
       "describe": null,
       "commits": 2
     }
   ],
   "summary": {
-    "total": 59,
+    "total": 60,
     "released": 0,
     "mainline": 0,
     "queued": 30,
-    "posted": 29
+    "posted": 30
   },
   "warnings": [],
   "patches": [
@@ -986,6 +986,178 @@
       "patch": "20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74_telaak.dev.patch"
     },
     {
+      "subject": "dt-bindings: clock: Add Siflower SF19A2890 peripheral clock/reset managers",
+      "subsystem": "dt-bindings: clock",
+      "author": {
+        "name": "Joseph Telaak via B4 Relay",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-13T22:21:27Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261213-sf19a2890-sysm-v8-5-7a111a28557f@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-sysm",
+        "version": 8,
+        "index": 5
+      },
+      "patch": "20261213-sf19a2890-sysm-v8-5-7a111a28557f_telaak.dev.patch"
+    },
+    {
+      "subject": "reset: Add Siflower SF19A2890 peripheral reset driver",
+      "subsystem": "reset",
+      "author": {
+        "name": "Joseph Telaak via B4 Relay",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-13T22:21:26Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261213-sf19a2890-sysm-v8-7-7a111a28557f@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-sysm",
+        "version": 8,
+        "index": 7
+      },
+      "patch": "20261213-sf19a2890-sysm-v8-7-7a111a28557f_telaak.dev.patch"
+    },
+    {
+      "subject": "clk: siflower: Add SF19A2890 peripheral clock driver",
+      "subsystem": "clk: siflower",
+      "author": {
+        "name": "Joseph Telaak via B4 Relay",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-13T22:21:26Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261213-sf19a2890-sysm-v8-6-7a111a28557f@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-sysm",
+        "version": 8,
+        "index": 6
+      },
+      "patch": "20261213-sf19a2890-sysm-v8-6-7a111a28557f_telaak.dev.patch"
+    },
+    {
+      "subject": "clk: siflower: Add SF19A2890 clock manager driver",
+      "subsystem": "clk: siflower",
+      "author": {
+        "name": "Joseph Telaak via B4 Relay",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-13T22:21:26Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261213-sf19a2890-sysm-v8-4-7a111a28557f@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-sysm",
+        "version": 8,
+        "index": 4
+      },
+      "patch": "20261213-sf19a2890-sysm-v8-4-7a111a28557f_telaak.dev.patch"
+    },
+    {
+      "subject": "clk: Forget the clk_core of an unregistered clk_hw",
+      "subsystem": "clk",
+      "author": {
+        "name": "Joseph Telaak via B4 Relay",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-13T22:21:25Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261213-sf19a2890-sysm-v8-2-7a111a28557f@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-sysm",
+        "version": 8,
+        "index": 2
+      },
+      "patch": "20261213-sf19a2890-sysm-v8-2-7a111a28557f_telaak.dev.patch"
+    },
+    {
+      "subject": "dt-bindings: clock: Add Siflower SF19A2890 clock manager",
+      "subsystem": "dt-bindings: clock",
+      "author": {
+        "name": "Joseph Telaak via B4 Relay",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-13T22:21:25Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261213-sf19a2890-sysm-v8-3-7a111a28557f@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-sysm",
+        "version": 8,
+        "index": 3
+      },
+      "patch": "20261213-sf19a2890-sysm-v8-3-7a111a28557f_telaak.dev.patch"
+    },
+    {
+      "subject": "clk: Allow handing out a clk_hw before registration is complete",
+      "subsystem": "clk",
+      "author": {
+        "name": "Joseph Telaak via B4 Relay",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-13T22:21:23Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261213-sf19a2890-sysm-v8-1-7a111a28557f@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-sysm",
+        "version": 8,
+        "index": 1
+      },
+      "patch": "20261213-sf19a2890-sysm-v8-1-7a111a28557f_telaak.dev.patch",
+      "carried": {
+        "name": "Brian Masney",
+        "email": "masneyb@kernel.org"
+      }
+    },
+    {
+      "subject": "net: dsa: b53: add LED support for BCM53125",
+      "subsystem": "net: dsa: b53",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-13T21:56:04Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261213-b53-leds-v2-1-e198fdd507b7@telaak.dev/",
+      "series": {
+        "id": "b53-leds",
+        "version": 2,
+        "index": 1
+      },
+      "patch": "20261213-b53-leds-v2-1-e198fdd507b7_telaak.dev.patch"
+    },
+    {
       "subject": "serial: 8250: Check THRE in the LSR on polled ports",
       "subsystem": "serial: 8250",
       "author": {
@@ -1047,157 +1219,6 @@
         "index": 2
       },
       "patch": "20261211-dwc2-suspend-irq-v1-2-f1ef86da4a7d_telaak.dev.patch"
-    },
-    {
-      "subject": "net: dsa: b53: add LED support for BCM53125",
-      "subsystem": "net: dsa: b53",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-11T07:00:04Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261211-b53-leds-v1-1-7570fd4b1a87@telaak.dev/",
-      "series": {
-        "id": "b53-leds",
-        "version": 1,
-        "index": 1
-      },
-      "patch": "20261211-b53-leds-v1-1-7570fd4b1a87_telaak.dev.patch"
-    },
-    {
-      "subject": "clk: siflower: Add SF19A2890 peripheral clock driver",
-      "subsystem": "clk: siflower",
-      "author": {
-        "name": "Joseph Telaak via B4 Relay",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-11T03:53:38Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261210-sf19a2890-sysm-v7-5-5a360dda8091@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-sysm",
-        "version": 7,
-        "index": 5
-      },
-      "patch": "20261210-sf19a2890-sysm-v7-5-5a360dda8091_telaak.dev.patch"
-    },
-    {
-      "subject": "clk: siflower: Add SF19A2890 clock manager driver",
-      "subsystem": "clk: siflower",
-      "author": {
-        "name": "Joseph Telaak via B4 Relay",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-11T03:53:38Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261210-sf19a2890-sysm-v7-3-5a360dda8091@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-sysm",
-        "version": 7,
-        "index": 3
-      },
-      "patch": "20261210-sf19a2890-sysm-v7-3-5a360dda8091_telaak.dev.patch"
-    },
-    {
-      "subject": "reset: Add Siflower SF19A2890 peripheral reset driver",
-      "subsystem": "reset",
-      "author": {
-        "name": "Joseph Telaak via B4 Relay",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-11T03:53:37Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261210-sf19a2890-sysm-v7-6-5a360dda8091@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-sysm",
-        "version": 7,
-        "index": 6
-      },
-      "patch": "20261210-sf19a2890-sysm-v7-6-5a360dda8091_telaak.dev.patch"
-    },
-    {
-      "subject": "dt-bindings: clock: Add Siflower SF19A2890 clock manager",
-      "subsystem": "dt-bindings: clock",
-      "author": {
-        "name": "Joseph Telaak via B4 Relay",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-11T03:53:36Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261210-sf19a2890-sysm-v7-2-5a360dda8091@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-sysm",
-        "version": 7,
-        "index": 2
-      },
-      "patch": "20261210-sf19a2890-sysm-v7-2-5a360dda8091_telaak.dev.patch"
-    },
-    {
-      "subject": "dt-bindings: clock: Add Siflower SF19A2890 peripheral clock/reset managers",
-      "subsystem": "dt-bindings: clock",
-      "author": {
-        "name": "Joseph Telaak via B4 Relay",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-11T03:53:36Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261210-sf19a2890-sysm-v7-4-5a360dda8091@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-sysm",
-        "version": 7,
-        "index": 4
-      },
-      "patch": "20261210-sf19a2890-sysm-v7-4-5a360dda8091_telaak.dev.patch"
-    },
-    {
-      "subject": "clk: Allow handing out a clk_hw before registration is complete",
-      "subsystem": "clk",
-      "author": {
-        "name": "Joseph Telaak via B4 Relay",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-11T03:53:35Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261210-sf19a2890-sysm-v7-1-5a360dda8091@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-sysm",
-        "version": 7,
-        "index": 1
-      },
-      "patch": "20261210-sf19a2890-sysm-v7-1-5a360dda8091_telaak.dev.patch",
-      "carried": {
-        "name": "Brian Masney",
-        "email": "masneyb@kernel.org"
-      }
     },
     {
       "subject": "net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused",

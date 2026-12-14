@@ -1,5 +1,3 @@
-From: Joseph Telaak <joseph@telaak.dev>
-
 Add a driver for the resets of the Siflower SF19A2890 peripheral clock
 and reset managers. It binds to the auxiliary device that their clock
 driver creates and uses the registers that driver has mapped. Where an
@@ -16,10 +14,10 @@ Signed-off-by: Chuanhong Guo <gch981213@gmail.com>
 Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
  MAINTAINERS                               |   1 +
- drivers/reset/Kconfig                     |  13 ++
+ drivers/reset/Kconfig                     |  13 +++
  drivers/reset/Makefile                    |   1 +
- drivers/reset/reset-sf19a2890-periphcrm.c | 191 ++++++++++++++++++++++++++++++
- 4 files changed, 206 insertions(+)
+ drivers/reset/reset-sf19a2890-periphcrm.c | 184 ++++++++++++++++++++++++++++++
+ 4 files changed, 199 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
 index b48723db1451..0b8ec8b87fdb 100644
@@ -71,10 +69,10 @@ index 489fafd6bbe3..d4b707505c3d 100644
  obj-$(CONFIG_RESET_SKY1_AUDSS) += reset-sky1-audss.o
 diff --git a/drivers/reset/reset-sf19a2890-periphcrm.c b/drivers/reset/reset-sf19a2890-periphcrm.c
 new file mode 100644
-index 000000000000..db6b5bef30a6
+index 000000000000..cbaae1b6c164
 --- /dev/null
 +++ b/drivers/reset/reset-sf19a2890-periphcrm.c
-@@ -0,0 +1,191 @@
+@@ -0,0 +1,184 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Siflower SF19A2890 peripheral reset driver
@@ -121,10 +119,8 @@ index 000000000000..db6b5bef30a6
 +				      unsigned long id, bool assert)
 +{
 +	struct sf19a2890_periphrst *rst = rcdev_to_periphrst(rcdev);
-+	u32 mask = rst->masks[id];
 +
-+	return regmap_update_bits(rst->regmap, REG_RESET, mask,
-+				  assert ? mask : 0);
++	return regmap_assign_bits(rst->regmap, REG_RESET, rst->masks[id], assert);
 +}
 +
 +static int sf19a2890_periphrst_assert(struct reset_controller_dev *rcdev,
@@ -143,14 +139,9 @@ index 000000000000..db6b5bef30a6
 +				      unsigned long id)
 +{
 +	struct sf19a2890_periphrst *rst = rcdev_to_periphrst(rcdev);
-+	u32 reg;
-+	int ret;
 +
-+	ret = regmap_read(rst->regmap, REG_RESET, &reg);
-+	if (ret)
-+		return ret;
-+
-+	return !!(reg & rst->masks[id]);
++	/* The bits of a reset are always set and cleared together */
++	return regmap_test_bits(rst->regmap, REG_RESET, rst->masks[id]);
 +}
 +
 +static const struct reset_control_ops sf19a2890_periphrst_ops = {
@@ -271,18 +262,96 @@ index 000000000000..db6b5bef30a6
 Git-155)
 
 
-
 From mboxrd@z Thu Jan  1 00:00:00 1970
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Thu, 10 Dec 2026 22:53:35 -0500
-Subject: [PATCH v7 6/6] reset: Add Siflower SF19A2890 peripheral reset
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797200486;
+	b=bRhZznlP+kimLomM6d67LWzrZ1GTHUcQIoiVNRItnVqFpBmI40hd1n46zHiY7jNv9sJy
+	 yfuifjKniNNRu9Ns7PR40KDuvDVHnLeLUVfiZqXmmob8Llolxzjv3kvSlrQ7geYb1/CcJ
+	 XUKcy/JECXQxQAbF/VNmItgvQ3XMmtcVH1wrZGivwzbL4W2g33kEw3YU10n8WG+KYHbE7
+	 zqmqYnm4kfa04yMbLQHPut5hRflIvH4zYsMiEl4kTqmP1f65PBxTpx8kcgESipB30HT4E
+	 rUi9ulpxXxlc/sUGlSV0XHjg6ZuNo+Wq5aA3q758t2JlnZyF2EgtiOmILTmyjgXq+UA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200486;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9d6ge48w25xj9jYHrZJEwLnjT8RPa2UlYA7o4j4Mm5c=;
+	b=m0AofbpXtcKgzH+60/TsiyP61neKNBs7JUyEuQbYWhiBORY0R1j0LYQM+hkRUdAAaW6R
+	 /gwXCPw199jD0ASzKvdriEwkdPI/xnm1GhGQb2URhNMtQQcBPaCYYzBPG4ZTtx20emeQU
+	 kDNoFGuybtwlUOYLA/8iwrxtDGN/KLq+WH9Njm85SGjZ3qbEy5jZfoidKFh2Buc4k5uQU
+	 clA/XAcOAjq6Sp7We/Qo+uxJqAikJwvVevKlwropXHXqXEXb8mO3kEQ1FTDvk/MY84kW5
+	 Blw/mcHHUhSbEP1bX2IJmHqlnuWNLhms+IpS/SqjFaTRpxoEqiK1sqUXeyrXPrqxViA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cF17En8q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86371606A6B2;
+	Sun, 13 Dec 2026 22:21:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cF17En8q
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797200486;
+	b=D8mU++YsxkhssC0KkBEUhOKgZxf7bNphANyLCovLtLdx5Dpo6iwK0POCk2d9XFigUomE
+	 bTqeXooPDBkeagGpQbP/aRhefcILZ9ofOUnPyU/PKeStqT+/XkMpSd5LmM7JCqgsq6j5e
+	 sHqYshK9iiE3liojA4bMkJEqGnUnTZUO3WdqYIDcOKhYe2HKpnH5VPsw0zGsm+hBZGL63
+	 FyYqf6HgBtJR3kG/cPVzbI9IyOCwKNDdzJKKZV/VnG0c7HuMoYJShCYvrtPQ+4ApNlnb7
+	 YfF8JU4f/JPV7SII1/XE1nVAb18EneQbrdWUrr1IHvsbQQjxyO59z4w23E2ecuz+HIQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797200486;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9d6ge48w25xj9jYHrZJEwLnjT8RPa2UlYA7o4j4Mm5c=;
+	b=IhPIHa/ulijslhuIIYkpQs2VwPNZ6P+LCu7QDQSlX4t1d/gsHC7D36FUYDYTEHQ2ry+g
+	 joykcGRLFgBGk7Nzl05aEAy2sBy4T6zHVl2ZoJjs0GIh8+2BCHLTPvGrJCytUlgmld2pR
+	 pTOgLr5iNDCeGswnlsVae0jqBf4Gbk3q9h8pfYtqjFH4PkLAOlITIE9BMcxbmPeYV+cqe
+	 wE0CgRWdROQSLeMLEYPO6gzGCtBEzQzYt0c7YfzPUx9Fx9VjEcrGUBhtyQHGWuS0WXKb6
+	 kVpuirVDby81oKAOQTnbX8+0MYQJWfqwZ4gCo+zXhXhQPzQH9sWet5pmzfMHRq2bGgQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EB4F91F00936;
+	Sun, 13 Dec 2026 22:21:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797200486;
+	bh=9d6ge48w25xj9jYHrZJEwLnjT8RPa2UlYA7o4j4Mm5c=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=cF17En8qTAcKZr8qhK0XAZBWcW9Z93BGLPi6yJguTizxE3TZf3QpG2YaAIrtERWQf
+	 TNksXWWRklAtLQLLSUbiBmrOfXU36vScy1FtZRuSH7fjnm9ukjHairFBwd1hwONdqc
+	 gHBhRGnrofasloM2LUzBH1+n0xwndlxJEfCqeyNIjiarpPsfcJ5IInfV2PNItIUBVO
+	 o7JRTYRNnMTcKXKkmS9w+u1IK3HTc8vJuaicCrwkNoZZpjf5NgVL7ueat5j3uz6L+8
+	 NiL5XFRyvyDVJL62x8zZTUgaNZLyvM1ozEE4+8O9fuDB3T5hJpGB1jhDIYywodcQPE
+	 z3UMunYl8gwUA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9DBA753733;
+	Sun, 13 Dec 2026 22:21:23 +0000 (UTC)
+From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
+Date: Sun, 13 Dec 2026 17:21:24 -0500
+Subject: [PATCH v8 7/7] reset: Add Siflower SF19A2890 peripheral reset
  driver
+X-Mailing-List: devicetree@vger.kernel.org
+List-Id: <devicetree.vger.kernel.org>
+List-Post: <mailto:devicetree@vger.kernel.org>
+List-Help: <mailto:devicetree+help@vger.kernel.org>
+List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
+List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
+List-Owner: <mailto:devicetree+owner@vger.kernel.org>
+Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-sf19a2890-sysm-v7-6-5a360dda8091@telaak.dev>
-References: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
-In-Reply-To: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
+Message-Id: <20261213-sf19a2890-sysm-v8-7-7a111a28557f@telaak.dev>
+References: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
+In-Reply-To: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -293,16 +362,21 @@ Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
  linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796961213; l=9687;
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797200481; l=9639;
  i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
- bh=OKsKsDatsTuqyMhli7OeqeWWQASAMUH8rf9gRtqSWEc=;
- b=eMsRUbQAUWX8ydqiKV+6ejiZ3D4AxR3N5H53WJGfG+Dh2uma+CNSLQdKiapzTXsQcAvKel+FG
- YWt699g360lDlXVa84blhjqmwpbdVoQ9hMJwHVK2wHv+q5bmTvg7JHO
+ bh=wZOMt1tohUxt418f+jJI11Y5uelwGcLOynDdqTYbqEY=;
+ b=qRtk5O2Yb1k8tqmbtqkTqNnRNcBK6l+Ht0jL35XrVqTAfvNgIibXz6xhn9v2OVlsoOAqSOf4Y
+ u/2S7MCf4jtC8SiE2dVu9IMcdk6n/MzNqlCd69ub/FvIywhRq16exRv
 X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
  pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
-X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with auth_id=1404
-List-Id: B4 Relay Submissions <b4-sent.feeds.kernel.org>
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
+ auth_id=1404
+X-Original-From: Joseph Telaak <joseph@telaak.dev>
+Reply-To: joseph@telaak.dev
+Content-Transfer-Encoding: 7bit
+
+From: Joseph Telaak <joseph@telaak.dev>
 
 Add a driver for the resets of the Siflower SF19A2890 peripheral clock
 and reset managers. It binds to the auxiliary device that their clock
@@ -320,10 +394,10 @@ Signed-off-by: Chuanhong Guo <gch981213@gmail.com>
 Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
  MAINTAINERS                               |   1 +
- drivers/reset/Kconfig                     |  13 ++
+ drivers/reset/Kconfig                     |  13 +++
  drivers/reset/Makefile                    |   1 +
- drivers/reset/reset-sf19a2890-periphcrm.c | 191 ++++++++++++++++++++++++++++++
- 4 files changed, 206 insertions(+)
+ drivers/reset/reset-sf19a2890-periphcrm.c | 184 ++++++++++++++++++++++++++++++
+ 4 files changed, 199 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
 index b48723db1451..0b8ec8b87fdb 100644
@@ -375,10 +449,10 @@ index 489fafd6bbe3..d4b707505c3d 100644
  obj-$(CONFIG_RESET_SKY1_AUDSS) += reset-sky1-audss.o
 diff --git a/drivers/reset/reset-sf19a2890-periphcrm.c b/drivers/reset/reset-sf19a2890-periphcrm.c
 new file mode 100644
-index 000000000000..db6b5bef30a6
+index 000000000000..cbaae1b6c164
 --- /dev/null
 +++ b/drivers/reset/reset-sf19a2890-periphcrm.c
-@@ -0,0 +1,191 @@
+@@ -0,0 +1,184 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Siflower SF19A2890 peripheral reset driver
@@ -425,10 +499,8 @@ index 000000000000..db6b5bef30a6
 +				      unsigned long id, bool assert)
 +{
 +	struct sf19a2890_periphrst *rst = rcdev_to_periphrst(rcdev);
-+	u32 mask = rst->masks[id];
 +
-+	return regmap_update_bits(rst->regmap, REG_RESET, mask,
-+				  assert ? mask : 0);
++	return regmap_assign_bits(rst->regmap, REG_RESET, rst->masks[id], assert);
 +}
 +
 +static int sf19a2890_periphrst_assert(struct reset_controller_dev *rcdev,
@@ -447,14 +519,9 @@ index 000000000000..db6b5bef30a6
 +				      unsigned long id)
 +{
 +	struct sf19a2890_periphrst *rst = rcdev_to_periphrst(rcdev);
-+	u32 reg;
-+	int ret;
 +
-+	ret = regmap_read(rst->regmap, REG_RESET, &reg);
-+	if (ret)
-+		return ret;
-+
-+	return !!(reg & rst->masks[id]);
++	/* The bits of a reset are always set and cleared together */
++	return regmap_test_bits(rst->regmap, REG_RESET, rst->masks[id]);
 +}
 +
 +static const struct reset_control_ops sf19a2890_periphrst_ops = {

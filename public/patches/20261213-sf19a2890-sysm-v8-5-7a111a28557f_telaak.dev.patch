@@ -1,5 +1,3 @@
-From: Joseph Telaak <joseph@telaak.dev>
-
 Each peripheral block of the Siflower SF19A2890 has a clock and reset
 manager of its own, with a reset register, a clock gate register and a
 bus output enable. The blocks differ in which gate and reset bits they
@@ -303,18 +301,96 @@ index 000000000000..1cf54761fe72
 Git-155)
 
 
-
 From mboxrd@z Thu Jan  1 00:00:00 1970
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Thu, 10 Dec 2026 22:53:33 -0500
-Subject: [PATCH v7 4/6] dt-bindings: clock: Add Siflower SF19A2890
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797200487;
+	b=NU3qIuZZPBvXr1Q52RhNBwf8V6r9TTePfUTPJcG43FvCmghSsbAn9j3vWOf/iIBZVzHt
+	 iC0vDmWMObKo15ZIWMNpnLADMSewEEQTd+BFbKfVyR02bLQKhuG3myUoYxikDrKTDtrB7
+	 a+w5pHw67DR12ZsWk+UTRHkbLin7mwL89upNONFY8umjN2UuXrUASFCS+ck/xiwBMYDUt
+	 gaPeSK5oinjH85HUmr1FY0o6uXkmKbT/APZ416kEL5JlX2Qv11u2XCn9v6Iiod28tab9M
+	 vWc2ygKB+AN4BmKvvSTewxTJHy+Cnd6KmOE53dYjZb5SsOV7k1ZvESzDbLLVSeJQC7g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200487;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZY6/onLDzvgBq865r+ozO7oDltfu+8fnBo0SYtmIgsg=;
+	b=ODemBx/9AGobIJaL5eJJ6BZ8wRoEnE1ueP5BYR3YXmhSQ+hlcIY02pcKsMKyCqqfB49A
+	 mX6tnzJNeL9XHe3Zx8qaaaUPJM4Mafz1yXItc21yDLY/QerXp1J4Be8O6f4sXjx9Fgi8U
+	 JHVlgQq2jMP/LiZi7HR6KQB3NFl/edMAwHyagu/DhQ13t4fruZusTQTQiSyQds7qnW8+R
+	 KqyrQL9Lrn8vDDYbooj5isesvZwRIIy5STxEPpDpakXRCFYy6d/STunKSXpsp/k+lVBt2
+	 UCXTth4+rzLktFfhzznR+44HlBL46Of5YVODDi7+M15L/K62Ra4Zv0ZBtNaFQvALrxg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNNAzmHU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D61360A260B;
+	Sun, 13 Dec 2026 22:21:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNNAzmHU
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797200486;
+	b=SUVy7GiBYgko1YAqaYeQQMCC9wlGuPjUCHJZNZvpW9LmZhgzu7LY0l370FbOcVme/o/x
+	 Inf47wTAXcpoRok6yC3+szo+FnQURan9GnPDxvfphyef1TZXI74Ak25MiMmgBiloVJRim
+	 Kdz2gzSHKqw22CxQnNCEISoAWJMZHIas99dJlaL3jI+P1xNQaMsv4W6AoFhWP6KZ5rQI8
+	 i97qTp4o3biFompwS0fmBxe7++ukw1+cv4pouA7XSEDtt87hNipHAV07agFpaKo7efB2h
+	 ksY6Sl6IFg3i9BOFiMbuNbIMCOvViSM8PDFq05cPKIeluPtKMbX7V4GSBgNU3CdsJLg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797200486;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZY6/onLDzvgBq865r+ozO7oDltfu+8fnBo0SYtmIgsg=;
+	b=QoHdWnzAGqYry1ygBjavukyHm8jZbXu0ejMC5VRm15+njAHolOXcRTi6X3Os+XsVJDwk
+	 EwD4Ifr3DKgksvsZC9p8RVJQ2sokHADHAWcjTrhLDPij9BhTz/8NoRS8yaOPXNnGLMzQ3
+	 3pQM/7f3HFoieO3DTysXDcu48NU9CvXM7A+UAWQggbP2sIBzmPUetRRHTQTzkQtguAkdC
+	 EadkYT2022BJhUgqRsP7mSXiFO6hTMRBOn0G1a19fklJ/55jvbZC9bfHfn0+fJF3hgZux
+	 w/ndeASRadE3v8ZmVFSM3DrV7zVFPJdUCajv5dDWOSKBYjsMjhR72zBh5/ltYBKPN6Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 19F751F01568;
+	Sun, 13 Dec 2026 22:21:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797200486;
+	bh=ZY6/onLDzvgBq865r+ozO7oDltfu+8fnBo0SYtmIgsg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=RNNAzmHUIsLhMRRaDIehomM0s+/t6sAmxRzdJ+uR5cZf4ffvMFgtXV0Wiy8jGuSOA
+	 C8X497iQcAwMNjQNYlZwD/Xt+XbmC+LycW0mHzt5cULyN0B/gZQBbU1vpueBZcA9Gv
+	 vl/ThwwjSavX6vKBF8ZFHbJzAolweoSAM8PmYUVYpHufgrNB7gJTscvll/dj1415fT
+	 KCsSj1giKxXgcmyaXd8rLPcy/SRA5xFne+FnvstIFfq++LrTfa4Kc4kxurMrv1uQ9D
+	 ktQAScJ2xC6yNojthNgeleSf0adaJymBqXbLfJ4hVLcCsxF3ewhvMBtkixet6AXyAB
+	 hEJ31hriYxBUA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 370AB5372B;
+	Sun, 13 Dec 2026 22:21:23 +0000 (UTC)
+From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
+Date: Sun, 13 Dec 2026 17:21:22 -0500
+Subject: [PATCH v8 5/7] dt-bindings: clock: Add Siflower SF19A2890
  peripheral clock/reset managers
+X-Mailing-List: devicetree@vger.kernel.org
+List-Id: <devicetree.vger.kernel.org>
+List-Post: <mailto:devicetree@vger.kernel.org>
+List-Help: <mailto:devicetree+help@vger.kernel.org>
+List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
+List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
+List-Owner: <mailto:devicetree+owner@vger.kernel.org>
+Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-sf19a2890-sysm-v7-4-5a360dda8091@telaak.dev>
-References: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
-In-Reply-To: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
+Message-Id: <20261213-sf19a2890-sysm-v8-5-7a111a28557f@telaak.dev>
+References: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
+In-Reply-To: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -326,16 +402,21 @@ Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Conor Dooley <conor.dooley@microchip.com>, 
  Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796961213; l=8716;
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797200481; l=8716;
  i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
  bh=HpDJNPzqRzT/mihtjP/L0oWLvfhesbBHQvsew+JfNsE=;
- b=bn5KDKTP6frM3+jfRcBCjedRpLkT6q/h8MV1ZH/URK8cppz/1omyhQBnf6vHmOTI0oe7p+4Ym
- 7KI99YMW15OC1fOwnZBw1qDtZBj8GP4+IEw9l0NHJUjY5kNG8AP8jWE
+ b=VgZoPrqvAfTrQkWUaaR/kLG5sAl+czeJLaaez2KYcDSkR9me/RMm35HwJfePIPrpiw/UHgv4Q
+ WfyQOuOPsUcC2EYuVYgU5cHD00YABm/OrLe+sM9iNmNy0XhFoPtnEpY
 X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
  pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
-X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with auth_id=1404
-List-Id: B4 Relay Submissions <b4-sent.feeds.kernel.org>
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
+ auth_id=1404
+X-Original-From: Joseph Telaak <joseph@telaak.dev>
+Reply-To: joseph@telaak.dev
+Content-Transfer-Encoding: 7bit
+
+From: Joseph Telaak <joseph@telaak.dev>
 
 Each peripheral block of the Siflower SF19A2890 has a clock and reset
 manager of its own, with a reset register, a clock gate register and a
