@@ -60,13 +60,16 @@ jobs:
           # 456 messages is the whole archive today, and the walk stops on the
           # first short page, so this only costs requests once there is more.
           lore-limit: 2000
-          # Work I stopped pursuing. It stays on lore for ever and sits in no
+          # Work that is not going anywhere: the two DRM series I stopped
+          # pursuing, and the 8250 patch Greg and Andy rejected on design, which
+          # I asked them to drop. All of it stays on lore for ever and sits in no
           # tree, which from the outside is identical to waiting for review, so
-          # without this the page claims I am still chasing thirteen DRM patches
-          # I am not.
+          # without this the page claims I am still chasing fifteen patches I am
+          # not.
           exclude: |
             powervr-sgx
             sysfb-dirtyfb
+            serial-8250-polled-thre
           output: src/data/patches.json
           # lore sends no CORS header, so the page cannot fetch a patch itself.
           # Each one is fetched here and served from this site's own origin.
