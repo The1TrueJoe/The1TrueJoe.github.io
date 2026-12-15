@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T21:48:57.883Z",
+  "generatedAt": "2026-12-15T06:40:52.657Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -64,7 +64,7 @@
       "refs": [
         "main"
       ],
-      "head": "5522001ea087422dccd05018e1b7ec9dc1060cd7",
+      "head": "078098e3d3c79b629bcc59bec0ee7f3f260b4d93",
       "describe": null,
       "commits": 2
     },
@@ -986,6 +986,27 @@
       "patch": "20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74_telaak.dev.patch"
     },
     {
+      "subject": "net: dsa: b53: add LED support for BCM53125",
+      "subsystem": "net: dsa: b53",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-14T22:19:31Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261214-b53-leds-v3-1-df831e90b502@telaak.dev/",
+      "series": {
+        "id": "b53-leds",
+        "version": 3,
+        "index": 1
+      },
+      "patch": "20261214-b53-leds-v3-1-df831e90b502_telaak.dev.patch"
+    },
+    {
       "subject": "dt-bindings: clock: Add Siflower SF19A2890 peripheral clock/reset managers",
       "subsystem": "dt-bindings: clock",
       "author": {
@@ -1135,27 +1156,6 @@
         "name": "Brian Masney",
         "email": "masneyb@kernel.org"
       }
-    },
-    {
-      "subject": "net: dsa: b53: add LED support for BCM53125",
-      "subsystem": "net: dsa: b53",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-13T21:56:04Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261213-b53-leds-v2-1-e198fdd507b7@telaak.dev/",
-      "series": {
-        "id": "b53-leds",
-        "version": 2,
-        "index": 1
-      },
-      "patch": "20261213-b53-leds-v2-1-e198fdd507b7_telaak.dev.patch"
     },
     {
       "subject": "usb: dwc2: Disable power saving on the SF19A2890",

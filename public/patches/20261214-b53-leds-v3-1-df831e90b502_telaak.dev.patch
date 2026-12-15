@@ -9,20 +9,24 @@ b53 leaves all of this at its strap defaults.
 Register the LEDs under a user port's "leds" node as LED class devices
 the netdev trigger can offload: link, activity, link and activity, full
 duplex, and link or link and activity at given speeds. A request is
-supported only if the port's LED order can show it and a word can hold
-the port's new word: one that already does, else one no other port uses,
-else one only ports without LED nodes use, which then show the new
-functions too. A word another port with LED nodes uses is never
-rewritten. Only chips flagged as having this controller register LEDs,
+supported only if its function fits in order with those the trigger
+holds on the port's other LEDs, and a word can hold the port's new
+word: one that already does, else one no other port uses, else one that
+shows the held functions, else one only ports without LED nodes use,
+which then show the new functions too. A word another port with LED
+nodes uses is never rewritten. The port's other LEDs, which may have no
+DT node, keep their functions if the order allows, else take others
+that fit. Only chips flagged as having this controller register LEDs,
 today the BCM53125.
 
 The mode maps act per port, so one LED cannot be switched on, off or
 made to blink alone: there are no brightness or blink operations,
-default-state is not applied, and an LED keeps its hardware function
-when its trigger is removed.
+default-state is not applied, and an LED keeps its hardware function,
+and its place in the order, when its trigger is removed.
 
-Tested on a BCM53125 with two user ports' LEDs offloaded to the netdev
-trigger (link; link and activity).
+Tested on a BCM53125 with the two LEDs of two user ports offloaded to
+the netdev trigger from the strap defaults, one port's LEDs set first
+to last and the other's last to first.
 
 Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
@@ -30,16 +34,26 @@ Hardware-offloaded port LEDs through the netdev trigger, following
 qca8k and mv88e6xxx. Only the BCM53125 is enabled, the chip I could
 test.
 
-It is independent of my b53 CPU mirror patch, v4 of which is on the
-list; the two apply in either order.
+It is independent of my b53 CPU mirror patch, which is on the list;
+the two apply in either order.
 
-Sashiko's other v1 points are left as they are. The LEDs can reach the
-user port's netdev before it is registered or after it is freed, as in
-mv88e6xxx and qca8k, so a fix belongs in DSA. Two LEDs set at once can
-leave one of them reported as offloaded while it isn't: the driver
-rechecks under its lock and warns, but the netdev trigger ignores what
-hw_control_set() returns.
+Sashiko's points on v1 and v2 that this doesn't change are left as they
+are. As in mv88e6xxx and qca8k, the LEDs register before the user port's
+netdev exists, so a "netdev" default trigger can't bind to it at boot,
+and the trigger can reach the netdev before it is registered or after it
+is freed; a fix belongs in DSA. Two LEDs set at once can leave one of
+them reported as offloaded while it isn't: the driver rechecks under its
+lock and warns, but the netdev trigger ignores what hw_control_set()
+returns.
 ---
+Changes in v3:
+- Only the functions the trigger holds on a port's other LEDs limit a
+  new one, so a port's LEDs can be set in any order (Florian)
+- A port's other LEDs keep their functions if the order allows, else
+  take others that fit, so LEDs without a DT node no longer go dark
+  (Florian)
+- Link to v2: https://patch.msgid.link/20261213-b53-leds-v2-1-e198fdd507b7@telaak.dev
+
 Changes in v2:
 - Fail setup on an LED node with a missing, out of range or duplicate
   reg instead of skipping it (Andrew)
@@ -51,13 +65,13 @@ Changes in v2:
 - Link to v1: https://patch.msgid.link/20261211-b53-leds-v1-1-7570fd4b1a87@telaak.dev
 ---
  drivers/net/dsa/b53/Kconfig      |  10 +
- drivers/net/dsa/b53/b53_common.c | 436 +++++++++++++++++++++++++++++++++++++++
- drivers/net/dsa/b53/b53_priv.h   |  12 ++
+ drivers/net/dsa/b53/b53_common.c | 525 +++++++++++++++++++++++++++++++++++++++
+ drivers/net/dsa/b53/b53_priv.h   |  14 ++
  drivers/net/dsa/b53/b53_regs.h   |  21 ++
- 4 files changed, 479 insertions(+)
+ 4 files changed, 570 insertions(+)
 
 diff --git a/drivers/net/dsa/b53/Kconfig b/drivers/net/dsa/b53/Kconfig
-index 915008e8eff5..ac177b4987fb 100644
+index 915008e8eff53..ac177b4987fb4 100644
 --- a/drivers/net/dsa/b53/Kconfig
 +++ b/drivers/net/dsa/b53/Kconfig
 @@ -12,6 +12,16 @@ menuconfig B53
@@ -78,7 +92,7 @@ index 915008e8eff5..ac177b4987fb 100644
  	tristate "B53 SPI connected switch driver"
  	depends on B53 && SPI
 diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index ee2d27732c0c..98c527cfe99a 100644
+index ee2d27732c0c8..05d1329448d22 100644
 --- a/drivers/net/dsa/b53/b53_common.c
 +++ b/drivers/net/dsa/b53/b53_common.c
 @@ -21,9 +21,11 @@
@@ -93,7 +107,7 @@ index ee2d27732c0c..98c527cfe99a 100644
  #include <linux/platform_data/b53.h>
  #include <linux/phy.h>
  #include <linux/phylink.h>
-@@ -664,6 +666,422 @@ static void b53_eee_enable_set(struct dsa_switch *ds, int port, bool enable)
+@@ -664,6 +666,511 @@ static void b53_eee_enable_set(struct dsa_switch *ds, int port, bool enable)
  	b53_write16(dev, B53_EEE_PAGE, B53_EEE_EN_CTRL, reg);
  }
  
@@ -153,7 +167,96 @@ index ee2d27732c0c..98c527cfe99a 100644
 +	return 0;
 +}
 +
++/* Every function a word can hold */
++#define B53_LED_FUNCS	(GENMASK(13, 0) | B53_LED_PHYLED3)
++
++/* The functions below @hi and above @lo, where 0 is no bound */
++static u16 b53_led_between(u16 lo, u16 hi)
++{
++	u16 mask = B53_LED_FUNCS;
++
++	if (hi)
++		mask &= hi - 1;
++	if (lo)
++		mask &= ~(lo | (lo - 1));
++
++	return mask;
++}
++
++/* Whether @word shows each function in @funcs on its LED */
++static bool b53_led_word_shows(u16 word, const u16 *funcs)
++{
++	int i;
++
++	for (i = 0; i < B53_LEDS_PER_PORT; i++)
++		if (funcs[i] && b53_led_nth_func(word, i) != funcs[i])
++			return false;
++
++	return true;
++}
++
++/* Build a word that shows @funcs, the functions held on a port's LEDs,
++ * from @cur, the port's word now. Any other LED keeps its function if
++ * the order allows, else takes one of @cur's that fits, else any that
++ * does: it needs one if a later LED is held, and keeps one if it had
++ * one, as it may have no DT node.
++ */
++static int b53_led_build_word(const u16 *funcs, u16 cur, u16 *word)
++{
++	u16 prev = 0;
++	int last, i, j;
++
++	for (last = B53_LEDS_PER_PORT - 1; last >= 0; last--)
++		if (funcs[last])
++			break;
++
++	*word = 0;
++	for (i = 0; i < B53_LEDS_PER_PORT; i++) {
++		u16 bit = funcs[i], keep, next = 0, fits = 0, avail;
++		int gap = 0;
++
++		if (bit && prev && bit >= prev)
++			return -EOPNOTSUPP;
++
++		keep = b53_led_nth_func(cur, i);
++		if (!bit && (i < last || keep)) {
++			/* Leave room for the LEDs before the next held one */
++			for (j = i + 1; j <= last; j++) {
++				if (funcs[j]) {
++					next = funcs[j];
++					gap = j - i - 1;
++					break;
++				}
++			}
++			for (avail = b53_led_between(next, prev); avail;
++			     avail &= avail - 1) {
++				u16 b = avail & -avail;
++
++				if (hweight16(b53_led_between(next, b)) >= gap)
++					fits |= b;
++			}
++
++			if (keep & fits)
++				bit = keep;
++			else if (cur & fits)
++				bit = BIT(__fls(cur & fits));
++			else if (fits)
++				bit = BIT(__fls(fits));
++			else if (i < last)
++				return -EOPNOTSUPP;
++		}
++		if (!bit)
++			break;
++
++		*word |= bit;
++		prev = bit;
++	}
++
++	return 0;
++}
++
 +struct b53_led_plan {
++	u16 func;	/* the LED's new function */
 +	u16 word;	/* function word the port needs */
 +	int set;	/* function word register to use */
 +	bool rewrite;	/* that register needs the new word */
@@ -175,35 +278,39 @@ index ee2d27732c0c..98c527cfe99a 100644
 +	return head;
 +}
 +
-+/* Rank a function word whose first functions are @head for a port that
-+ * needs @new, where @users are the other ports selecting it and
-+ * @led_users those of them with LED nodes: 0 shows @new already, 1 is
-+ * free, 2 is used only by ports without LED nodes, which then show the
-+ * new functions too.
++/* Rank a function word for a port that needs @new to show @funcs, where
++ * @users are the other ports selecting it and @led_users those of them
++ * with LED nodes: 0 shows @new already, 1 is free, 2 shows @funcs but
++ * not the port's other LEDs' functions, 3 is used only by ports without
++ * LED nodes, which then show the new functions too.
 + */
-+static int b53_led_word_rank(u16 head, u16 new, u16 users, u16 led_users)
++static int b53_led_word_rank(u16 word, u16 new, const u16 *funcs,
++			     u16 users, u16 led_users)
 +{
-+	if (head == new)
++	if (b53_led_head(word, hweight16(new)) == new)
 +		return 0;
 +	if (!users)
 +		return 1;
-+	if (!led_users)
++	if (b53_led_word_shows(word, funcs))
 +		return 2;
++	if (!led_users)
++		return 3;
 +
-+	return 3;
++	return 4;
 +}
 +
-+/* Work out how to show @rules on @led without writing anything: the
-+ * port's word with the new function in its LED's place, and a function
-+ * word for it, the best ranked of the two, this port's on a tie. A word
-+ * another port with LED nodes uses is never rewritten.
++/* Work out how to show @rules on @led without writing anything: a word
++ * with the new function in its LED's place and the port's other held
++ * functions in theirs, and a function word for it, the best ranked of
++ * the two, this port's on a tie. A word another port with LED nodes
++ * uses is never rewritten.
 + */
 +static int b53_led_plan(struct b53_led *led, unsigned long rules,
 +			struct b53_led_plan *plan)
 +{
-+	u16 map, en, word[2], users[2], led_users[2], all, prev = 0;
++	u16 map, en, word[2], users[2], led_users[2], all;
 +	struct b53_device *dev = led->dev;
-+	unsigned int num_leds;
++	u16 funcs[B53_LEDS_PER_PORT];
 +	int func, cur, ret, i;
 +	int rank[2];
 +
@@ -221,23 +328,12 @@ index ee2d27732c0c..98c527cfe99a 100644
 +		return ret;
 +	cur = !!(map & BIT(led->port));
 +
-+	/* The order of the LEDs fixes the order of the bits */
-+	num_leds = dev->ports[led->port].num_leds;
-+	plan->word = 0;
-+	for (i = 0; i < num_leds; i++) {
-+		u16 bit = i == led->index ? func :
-+				b53_led_nth_func(word[cur], i);
-+
-+		if (!bit) {
-+			if (i < led->index)
-+				return -EOPNOTSUPP;
-+			break;
-+		}
-+		if (prev && bit >= prev)
-+			return -EOPNOTSUPP;
-+		plan->word |= bit;
-+		prev = bit;
-+	}
++	memcpy(funcs, dev->ports[led->port].led_funcs, sizeof(funcs));
++	funcs[led->index] = func;
++	ret = b53_led_build_word(funcs, word[cur], &plan->word);
++	if (ret)
++		return ret;
++	plan->func = func;
 +
 +	all = (en | dev->led_ports) & GENMASK(B53_LED_PORTS - 1, 0) &
 +	      ~BIT(led->port);
@@ -245,14 +341,14 @@ index ee2d27732c0c..98c527cfe99a 100644
 +	users[1] = all & map;
 +	for (i = 0; i < 2; i++) {
 +		led_users[i] = users[i] & dev->led_ports;
-+		rank[i] = b53_led_word_rank(b53_led_head(word[i], num_leds),
-+					    plan->word, users[i], led_users[i]);
++		rank[i] = b53_led_word_rank(word[i], plan->word, funcs,
++					    users[i], led_users[i]);
 +	}
-+	if (rank[cur] == 3 && rank[!cur] == 3)
++	if (rank[cur] == 4 && rank[!cur] == 4)
 +		return -EOPNOTSUPP;
 +
 +	plan->set = rank[!cur] < rank[cur] ? !cur : cur;
-+	plan->rewrite = rank[plan->set] != 0;
++	plan->rewrite = rank[plan->set] == 1 || rank[plan->set] == 3;
 +	plan->map = plan->set ? map | BIT(led->port) : map & ~BIT(led->port);
 +
 +	return 0;
@@ -310,10 +406,11 @@ index ee2d27732c0c..98c527cfe99a 100644
 +		if (ret)
 +			goto out;
 +	}
-+	ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP, &val);
++	ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP, &val) ?:
++	      b53_write16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP,
++			  val | BIT(led->port));
 +	if (!ret)
-+		ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP,
-+				  val | BIT(led->port));
++		dev->ports[led->port].led_funcs[led->index] = plan.func;
 +out:
 +	mutex_unlock(&dev->led_mutex);
 +	return ret;
@@ -334,22 +431,27 @@ index ee2d27732c0c..98c527cfe99a 100644
 +	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_FUNC_MAP, &map) ?:
 +	      b53_read16(dev, B53_CTRL_PAGE,
 +			 B53_LED_FUNC_CTL(!!(map & BIT(led->port))), &word);
-+	mutex_unlock(&dev->led_mutex);
 +	if (ret)
-+		return ret;
++		goto out;
 +
++	ret = -EINVAL;
 +	if (!(en & mode0 & mode1 & BIT(led->port)))
-+		return -EINVAL;
++		goto out;
 +
++	ret = -EOPNOTSUPP;
 +	func = b53_led_nth_func(word, led->index);
 +	for (i = 0; i < ARRAY_SIZE(b53_led_funcs); i++) {
 +		if (b53_led_funcs[i].func == func) {
 +			*rules = b53_led_funcs[i].rules;
-+			return 0;
++			/* The trigger takes it over: hold it */
++			dev->ports[led->port].led_funcs[led->index] = func;
++			ret = 0;
++			break;
 +		}
 +	}
-+
-+	return -EOPNOTSUPP;
++out:
++	mutex_unlock(&dev->led_mutex);
++	return ret;
 +}
 +
 +static struct device *b53_led_hw_control_get_device(struct led_classdev *ldev)
@@ -375,6 +477,7 @@ index ee2d27732c0c..98c527cfe99a 100644
 +	p->num_leds = 0;
 +
 +	mutex_lock(&dev->led_mutex);
++	memset(p->led_funcs, 0, sizeof(p->led_funcs));
 +	dev->led_ports &= ~BIT(port);
 +	mutex_unlock(&dev->led_mutex);
 +}
@@ -516,7 +619,7 @@ index ee2d27732c0c..98c527cfe99a 100644
  int b53_setup_port(struct dsa_switch *ds, int port)
  {
  	struct b53_device *dev = ds->priv;
-@@ -693,10 +1111,18 @@ int b53_setup_port(struct dsa_switch *ds, int port)
+@@ -693,10 +1200,18 @@ int b53_setup_port(struct dsa_switch *ds, int port)
  		b53_write8(dev, B53_CTRL_PAGE, B53_PD_MODE_CTRL_25, reg);
  	}
  
@@ -535,7 +638,7 @@ index ee2d27732c0c..98c527cfe99a 100644
  int b53_enable_port(struct dsa_switch *ds, int port, struct phy_device *phy)
  {
  	struct b53_device *dev = ds->priv;
-@@ -1360,6 +1786,11 @@ static int b53_setup(struct dsa_switch *ds)
+@@ -1360,6 +1875,11 @@ static int b53_setup(struct dsa_switch *ds)
  		return ret;
  	}
  
@@ -547,7 +650,7 @@ index ee2d27732c0c..98c527cfe99a 100644
  	ret = b53_mirror_init(ds);
  	if (ret)
  		return ret;
-@@ -2901,6 +3332,7 @@ static const struct dsa_switch_ops b53_switch_ops = {
+@@ -2901,6 +3421,7 @@ static const struct dsa_switch_ops b53_switch_ops = {
  	.phy_write		= b53_phy_write16,
  	.phylink_get_caps	= b53_phylink_get_caps,
  	.port_setup		= b53_setup_port,
@@ -555,7 +658,7 @@ index ee2d27732c0c..98c527cfe99a 100644
  	.port_enable		= b53_enable_port,
  	.port_disable		= b53_disable_port,
  	.support_eee		= b53_support_eee,
-@@ -2963,6 +3395,7 @@ struct b53_chip_data {
+@@ -2963,6 +3484,7 @@ struct b53_chip_data {
  	u8 duplex_reg;
  	u8 jumbo_pm_reg;
  	u8 jumbo_size_reg;
@@ -563,7 +666,7 @@ index ee2d27732c0c..98c527cfe99a 100644
  	const struct b53_arl_ops *arl_ops;
  };
  
-@@ -3083,6 +3516,7 @@ static const struct b53_chip_data b53_switch_chips[] = {
+@@ -3083,6 +3605,7 @@ static const struct b53_chip_data b53_switch_chips[] = {
  	{
  		.chip_id = BCM53125_DEVICE_ID,
  		.dev_name = "BCM53125",
@@ -571,7 +674,7 @@ index ee2d27732c0c..98c527cfe99a 100644
  		.vlans = 4096,
  		.enabled_ports = 0x1ff,
  		.arl_bins = 4,
-@@ -3306,6 +3740,7 @@ static int b53_switch_init(struct b53_device *dev)
+@@ -3306,6 +3829,7 @@ static int b53_switch_init(struct b53_device *dev)
  			dev->num_arl_bins = chip->arl_bins;
  			dev->num_arl_buckets = chip->arl_buckets;
  			dev->arl_ops = chip->arl_ops;
@@ -579,7 +682,7 @@ index ee2d27732c0c..98c527cfe99a 100644
  			break;
  		}
  	}
-@@ -3407,6 +3842,7 @@ struct b53_device *b53_switch_alloc(struct device *base,
+@@ -3407,6 +3931,7 @@ struct b53_device *b53_switch_alloc(struct device *base,
  	mutex_init(&dev->reg_mutex);
  	mutex_init(&dev->stats_mutex);
  	mutex_init(&dev->arl_mutex);
@@ -588,10 +691,10 @@ index ee2d27732c0c..98c527cfe99a 100644
  	return dev;
  }
 diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
-index df00a5ae46c9..5bbce8ae5b98 100644
+index df00a5ae46c9d..23390517ba401 100644
 --- a/drivers/net/dsa/b53/b53_priv.h
 +++ b/drivers/net/dsa/b53/b53_priv.h
-@@ -118,12 +118,19 @@ struct b53_pcs {
+@@ -118,12 +118,21 @@ struct b53_pcs {
  #define B53_N_PORTS_25	6
  #define B53_N_PCS	2
  
@@ -607,11 +710,13 @@ index df00a5ae46c9..5bbce8ae5b98 100644
  	u16		pvid;
  	struct ethtool_keee eee;
 +	struct b53_led	*leds[B53_LEDS_PER_PORT];
++	/* Function the trigger holds on each LED, 0 if none */
++	u16		led_funcs[B53_LEDS_PER_PORT];
 +	u8		num_leds;
  };
  
  struct b53_vlan {
-@@ -140,6 +147,8 @@ struct b53_device {
+@@ -140,6 +149,8 @@ struct b53_device {
  	struct mutex reg_mutex;
  	struct mutex stats_mutex;
  	struct mutex arl_mutex;
@@ -620,7 +725,7 @@ index df00a5ae46c9..5bbce8ae5b98 100644
  	const struct b53_io_ops *ops;
  	const struct b53_arl_ops *arl_ops;
  
-@@ -158,6 +167,9 @@ struct b53_device {
+@@ -158,6 +169,9 @@ struct b53_device {
  
  	/* used ports mask */
  	u16 enabled_ports;
@@ -631,7 +736,7 @@ index df00a5ae46c9..5bbce8ae5b98 100644
  
  	/* connect specific data */
 diff --git a/drivers/net/dsa/b53/b53_regs.h b/drivers/net/dsa/b53/b53_regs.h
-index ee049927a63a..825d6ada5a98 100644
+index ee049927a63ae..825d6ada5a984 100644
 --- a/drivers/net/dsa/b53/b53_regs.h
 +++ b/drivers/net/dsa/b53/b53_regs.h
 @@ -109,6 +109,27 @@
