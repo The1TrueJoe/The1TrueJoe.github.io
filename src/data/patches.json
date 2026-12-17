@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T06:40:52.657Z",
+  "generatedAt": "2026-12-17T06:31:00.318Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -8,7 +8,7 @@
   "carriedForward": 0,
   "excluded": 15,
   "superseded": 3,
-  "pruned": 1,
+  "pruned": 5,
   "trees": [
     {
       "name": "mainline",
@@ -17,7 +17,7 @@
       "refs": [
         "master"
       ],
-      "head": "741be8d29b7ed4f9410ff8e70589e93b816f150a",
+      "head": "db76e4b3b62c3466ba829ce49da26324be6ae1f2",
       "describe": "v7.4-rc7",
       "commits": 0
     },
@@ -28,7 +28,7 @@
       "refs": [
         "master"
       ],
-      "head": "18bc3012f24ca15c0650f707cbaf55e49d3d64f8",
+      "head": "7689e5ba871e9f586cf016f475187f3a31f645bd",
       "describe": null,
       "commits": 30
     },
@@ -41,7 +41,7 @@
         "togreg",
         "fixes-togreg"
       ],
-      "head": "d0ac0ed03397698072d7b3b146b75cef734b70f9",
+      "head": "17b43afc6bae2d4fd5d736db060fd156db1557a2",
       "describe": null,
       "commits": 6
     },
@@ -53,7 +53,7 @@
         "usb-testing",
         "usb-next"
       ],
-      "head": "42ab02b80f8c678e18288f84b6a72102b6ba8dfe",
+      "head": "ed33571be246833f63e637e6333cceede7be2ab3",
       "describe": null,
       "commits": 3
     },
@@ -64,7 +64,7 @@
       "refs": [
         "main"
       ],
-      "head": "078098e3d3c79b629bcc59bec0ee7f3f260b4d93",
+      "head": "da33363d4e38951ff54698117453311a1879ddab",
       "describe": null,
       "commits": 2
     },
@@ -75,7 +75,7 @@
       "refs": [
         "main"
       ],
-      "head": "5522001ea087422dccd05018e1b7ec9dc1060cd7",
+      "head": "0439aad66eaa55af3df6ae9e8cf9618e0b6839bf",
       "describe": null,
       "commits": 2
     },
@@ -86,7 +86,7 @@
       "refs": [
         "for-next"
       ],
-      "head": "6acc849bd56d47d079a88f59356c55ee317e8e08",
+      "head": "c7f890799354846c62f217fbd8bee6d9a4d6677a",
       "describe": null,
       "commits": 2
     }
@@ -986,6 +986,111 @@
       "patch": "20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74_telaak.dev.patch"
     },
     {
+      "subject": "e1000: disable EEE on a CE4100 PHY under phylink",
+      "subsystem": "e1000",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-16T07:22:31Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261216-e1000-phylink-v5-4-61d881e9e2c7@telaak.dev/",
+      "series": {
+        "id": "e1000-phylink",
+        "version": 5,
+        "index": 4
+      },
+      "patch": "20261216-e1000-phylink-v5-4-61d881e9e2c7_telaak.dev.patch"
+    },
+    {
+      "subject": "e1000: attach a CE4100 PHY through phylink",
+      "subsystem": "e1000",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-16T07:22:30Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261216-e1000-phylink-v5-3-61d881e9e2c7@telaak.dev/",
+      "series": {
+        "id": "e1000-phylink",
+        "version": 5,
+        "index": 3
+      },
+      "patch": "20261216-e1000-phylink-v5-3-61d881e9e2c7_telaak.dev.patch"
+    },
+    {
+      "subject": "e1000: use phylink for a CE4100 fixed link",
+      "subsystem": "e1000",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-16T07:22:28Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261216-e1000-phylink-v5-2-61d881e9e2c7@telaak.dev/",
+      "series": {
+        "id": "e1000-phylink",
+        "version": 5,
+        "index": 2
+      },
+      "patch": "20261216-e1000-phylink-v5-2-61d881e9e2c7_telaak.dev.patch"
+    },
+    {
+      "subject": "dt-bindings: net: add the Intel CE4100 GbE",
+      "subsystem": "dt-bindings: net",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-16T07:22:27Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261216-e1000-phylink-v5-1-61d881e9e2c7@telaak.dev/",
+      "series": {
+        "id": "e1000-phylink",
+        "version": 5,
+        "index": 1
+      },
+      "patch": "20261216-e1000-phylink-v5-1-61d881e9e2c7_telaak.dev.patch"
+    },
+    {
+      "subject": "net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused",
+      "subsystem": "net: dsa: b53",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-16T07:22:02Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261216-b53-bpdu-mirror-v5-1-16f673c331fa@telaak.dev/",
+      "series": {
+        "id": "b53-bpdu-mirror",
+        "version": 5,
+        "index": 1
+      },
+      "patch": "20261216-b53-bpdu-mirror-v5-1-16f673c331fa_telaak.dev.patch"
+    },
+    {
       "subject": "net: dsa: b53: add LED support for BCM53125",
       "subsystem": "net: dsa: b53",
       "author": {
@@ -1198,111 +1303,6 @@
         "index": 2
       },
       "patch": "20261211-dwc2-suspend-irq-v1-2-f1ef86da4a7d_telaak.dev.patch"
-    },
-    {
-      "subject": "net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused",
-      "subsystem": "net: dsa: b53",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-11T03:00:20Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261210-b53-bpdu-mirror-v4-1-5ee022627b10@telaak.dev/",
-      "series": {
-        "id": "b53-bpdu-mirror",
-        "version": 4,
-        "index": 1
-      },
-      "patch": "20261210-b53-bpdu-mirror-v4-1-5ee022627b10_telaak.dev.patch"
-    },
-    {
-      "subject": "e1000: disable EEE on a CE4100 PHY under phylink",
-      "subsystem": "e1000",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-11T01:07:58Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261210-e1000-phylink-v4-4-849aa0a0bf52@telaak.dev/",
-      "series": {
-        "id": "e1000-phylink",
-        "version": 4,
-        "index": 4
-      },
-      "patch": "20261210-e1000-phylink-v4-4-849aa0a0bf52_telaak.dev.patch"
-    },
-    {
-      "subject": "e1000: attach a CE4100 PHY through phylink",
-      "subsystem": "e1000",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-11T01:07:56Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261210-e1000-phylink-v4-3-849aa0a0bf52@telaak.dev/",
-      "series": {
-        "id": "e1000-phylink",
-        "version": 4,
-        "index": 3
-      },
-      "patch": "20261210-e1000-phylink-v4-3-849aa0a0bf52_telaak.dev.patch"
-    },
-    {
-      "subject": "e1000: use phylink for a CE4100 fixed link",
-      "subsystem": "e1000",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-11T01:07:55Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261210-e1000-phylink-v4-2-849aa0a0bf52@telaak.dev/",
-      "series": {
-        "id": "e1000-phylink",
-        "version": 4,
-        "index": 2
-      },
-      "patch": "20261210-e1000-phylink-v4-2-849aa0a0bf52_telaak.dev.patch"
-    },
-    {
-      "subject": "dt-bindings: net: add the Intel CE4100 GbE",
-      "subsystem": "dt-bindings: net",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-11T01:07:53Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261210-e1000-phylink-v4-1-849aa0a0bf52@telaak.dev/",
-      "series": {
-        "id": "e1000-phylink",
-        "version": 4,
-        "index": 1
-      },
-      "patch": "20261210-e1000-phylink-v4-1-849aa0a0bf52_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: net: Move nvmem-cells into the bindings that use them",

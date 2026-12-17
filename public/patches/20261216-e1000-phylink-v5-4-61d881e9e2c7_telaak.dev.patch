@@ -16,7 +16,7 @@ Signed-off-by: Joseph Telaak <joseph@telaak.dev>
  1 file changed, 16 insertions(+)
 
 diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
-index 3c4f6a097a1a..1efadaa3275c 100644
+index e593a3a7ff7f7..bc80a5484ff98 100644
 --- a/drivers/net/ethernet/intel/e1000/e1000_main.c
 +++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
 @@ -1076,10 +1076,26 @@ static void e1000_mac_link_up(struct phylink_config *config,

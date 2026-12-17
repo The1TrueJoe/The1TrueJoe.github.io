@@ -17,20 +17,22 @@ With Wake-on-LAN enabled through ethtool, phy_suspend() leaves the PHY
 up when phylink stops, so it keeps its link for the MAC's wake filters.
 As the MAC manages the PHY's power, resume initializes the PHY again
 before phylink resumes, since the PHY may have lost power and with it
-its setup.
+its setup. phylib doesn't quiesce the PHY's interrupt for a MAC that
+manages its power, so this holds the PHY's lock, as phylib does when it
+resets a PHY itself.
 
 Without an "mdio" child or a phy-handle, nothing changes.
 
 Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
  drivers/net/ethernet/intel/e1000/e1000.h      |   1 +
- drivers/net/ethernet/intel/e1000/e1000_hw.c   |  63 +++++++++++++++
+ drivers/net/ethernet/intel/e1000/e1000_hw.c   |  63 ++++++++++++++
  drivers/net/ethernet/intel/e1000/e1000_hw.h   |   2 +
- drivers/net/ethernet/intel/e1000/e1000_main.c | 112 ++++++++++++++++++++++++--
- 4 files changed, 172 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/intel/e1000/e1000_main.c | 120 ++++++++++++++++++++++++--
+ 4 files changed, 180 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/e1000/e1000.h b/drivers/net/ethernet/intel/e1000/e1000.h
-index d01944eda1a1..9d98051a80a6 100644
+index d01944eda1a17..9d98051a80a66 100644
 --- a/drivers/net/ethernet/intel/e1000/e1000.h
 +++ b/drivers/net/ethernet/intel/e1000/e1000.h
 @@ -273,6 +273,7 @@ struct e1000_adapter {
@@ -42,7 +44,7 @@ index d01944eda1a1..9d98051a80a6 100644
  	struct phylink_config phylink_config;
  	/* phylink's link state vs. MAC resets and TX enable */
 diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.c b/drivers/net/ethernet/intel/e1000/e1000_hw.c
-index f367b87938f1..20130d576d40 100644
+index f367b87938f14..1842fec4f16ca 100644
 --- a/drivers/net/ethernet/intel/e1000/e1000_hw.c
 +++ b/drivers/net/ethernet/intel/e1000/e1000_hw.c
 @@ -6,6 +6,7 @@
@@ -86,8 +88,8 @@ index f367b87938f1..20130d576d40 100644
 +	if (reg > MAX_PHY_REG_ADDRESS)
 +		return -EINVAL;
 +
-+	ret = e1000_ce4100_mdio_cmd(hw, ((u32)reg << E1000_MDIC_REG_SHIFT) |
-+				    ((u32)addr << E1000_MDIC_PHY_SHIFT) |
++	ret = e1000_ce4100_mdio_cmd(hw, FIELD_PREP(E1000_MDIC_REG_MASK, reg) |
++				    FIELD_PREP(E1000_MDIC_PHY_MASK, addr) |
 +				    INTEL_CE_GBE_MDIC_OP_READ);
 +	if (ret)
 +		return ret;
@@ -113,9 +115,9 @@ index f367b87938f1..20130d576d40 100644
 +	if (reg > MAX_PHY_REG_ADDRESS)
 +		return -EINVAL;
 +
-+	return e1000_ce4100_mdio_cmd(hw, val |
-+				     ((u32)reg << E1000_MDIC_REG_SHIFT) |
-+				     ((u32)addr << E1000_MDIC_PHY_SHIFT) |
++	return e1000_ce4100_mdio_cmd(hw, FIELD_PREP(E1000_MDIC_DATA_MASK, val) |
++				     FIELD_PREP(E1000_MDIC_REG_MASK, reg) |
++				     FIELD_PREP(E1000_MDIC_PHY_MASK, addr) |
 +				     INTEL_CE_GBE_MDIC_OP_WRITE);
 +}
 +
@@ -123,7 +125,7 @@ index f367b87938f1..20130d576d40 100644
   * e1000_read_phy_reg - read a phy register
   * @hw: Struct containing variables accessed by shared code
 diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.h b/drivers/net/ethernet/intel/e1000/e1000_hw.h
-index 31a916be4ec0..74fec6518818 100644
+index 31a916be4ec0b..74fec65188183 100644
 --- a/drivers/net/ethernet/intel/e1000/e1000_hw.h
 +++ b/drivers/net/ethernet/intel/e1000/e1000_hw.h
 @@ -273,6 +273,8 @@ void e1000_set_media_type(struct e1000_hw *hw);
@@ -136,7 +138,7 @@ index 31a916be4ec0..74fec6518818 100644
  void e1000_config_collision_dist(struct e1000_hw *hw);
  s32 e1000_check_for_link(struct e1000_hw *hw);
 diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
-index 9151f60e9f8d..3c4f6a097a1a 100644
+index 7519e56362023..e593a3a7ff7f7 100644
 --- a/drivers/net/ethernet/intel/e1000/e1000_main.c
 +++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
 @@ -943,6 +943,80 @@ static int e1000_init_hw_struct(struct e1000_adapter *adapter,
@@ -314,15 +316,23 @@ index 9151f60e9f8d..3c4f6a097a1a 100644
  
  	e1000_down(adapter);
  	e1000_power_down_phy(adapter);
-@@ -5420,8 +5516,12 @@ static int e1000_resume(struct device *dev)
+@@ -5420,8 +5516,20 @@ static int e1000_resume(struct device *dev)
  
  	if (netif_running(netdev)) {
  		e1000_up(adapter);
 -		if (adapter->phylink)
 +		if (adapter->phylink) {
-+			/* phylib leaves the PHY's setup to us on resume */
-+			if (netdev->phydev && phy_init_hw(netdev->phydev))
-+				e_dev_warn("PHY setup failed on resume\n");
++			struct phy_device *phydev = netdev->phydev;
++
++			/* phylib leaves the PHY's setup to us on resume; the
++			 * lock keeps its IRQ handler and state machine out
++			 */
++			if (phydev) {
++				mutex_lock(&phydev->lock);
++				if (phy_init_hw(phydev))
++					e_dev_warn("PHY setup failed on resume\n");
++				mutex_unlock(&phydev->lock);
++			}
  			phylink_resume(adapter->phylink);
 +		}
  	}

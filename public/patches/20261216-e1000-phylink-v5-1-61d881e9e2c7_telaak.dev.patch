@@ -21,7 +21,7 @@ Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 
 diff --git a/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml b/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml
 new file mode 100644
-index 000000000000..d7a7a4d0f8d0
+index 0000000000000..d7a7a4d0f8d0a
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml
 @@ -0,0 +1,90 @@
@@ -116,10 +116,10 @@ index 000000000000..d7a7a4d0f8d0
 +        };
 +    };
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 70be821a1bb3..a4994ccd072a 100644
+index 0675dbf094ac6..30b6f4dd2f2a0 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -13425,6 +13425,7 @@ W:	https://www.intel.com/content/www/us/en/support.html
+@@ -13427,6 +13427,7 @@ W:	https://www.intel.com/content/www/us/en/support.html
  Q:	https://patchwork.ozlabs.org/project/intel-wired-lan/list/
  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tnguy/net-queue.git
  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tnguy/next-queue.git
