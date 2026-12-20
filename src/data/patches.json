@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T06:31:00.318Z",
+  "generatedAt": "2026-12-20T06:29:07.560Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -8,7 +8,7 @@
   "carriedForward": 0,
   "excluded": 15,
   "superseded": 3,
-  "pruned": 5,
+  "pruned": 0,
   "trees": [
     {
       "name": "mainline",
@@ -17,7 +17,7 @@
       "refs": [
         "master"
       ],
-      "head": "db76e4b3b62c3466ba829ce49da26324be6ae1f2",
+      "head": "1e61db4fe7c354e8414e0ea90424301678ab0d41",
       "describe": "v7.4-rc7",
       "commits": 0
     },
@@ -28,7 +28,7 @@
       "refs": [
         "master"
       ],
-      "head": "7689e5ba871e9f586cf016f475187f3a31f645bd",
+      "head": "1c7085b7b1c1af7a491a7c8275f02acb853e4045",
       "describe": null,
       "commits": 30
     },
@@ -53,7 +53,7 @@
         "usb-testing",
         "usb-next"
       ],
-      "head": "ed33571be246833f63e637e6333cceede7be2ab3",
+      "head": "190437dbf86ed6ae20b8d57d45f9c559c49abfe9",
       "describe": null,
       "commits": 3
     },
@@ -64,9 +64,9 @@
       "refs": [
         "main"
       ],
-      "head": "da33363d4e38951ff54698117453311a1879ddab",
+      "head": "37637ba8d441e3a59e0c54f5b97b63507607ae18",
       "describe": null,
-      "commits": 2
+      "commits": 3
     },
     {
       "name": "iwl-next",
@@ -75,7 +75,7 @@
       "refs": [
         "main"
       ],
-      "head": "0439aad66eaa55af3df6ae9e8cf9618e0b6839bf",
+      "head": "e6e28890172d0a3fb71f2f349e24f463fa3de6bc",
       "describe": null,
       "commits": 2
     },
@@ -86,7 +86,7 @@
       "refs": [
         "for-next"
       ],
-      "head": "c7f890799354846c62f217fbd8bee6d9a4d6677a",
+      "head": "649e54c0362dfeaec1a2cd8d41331ffc93a471d4",
       "describe": null,
       "commits": 2
     }
@@ -95,11 +95,38 @@
     "total": 59,
     "released": 0,
     "mainline": 0,
-    "queued": 30,
-    "posted": 29
+    "queued": 31,
+    "posted": 28
   },
   "warnings": [],
   "patches": [
+    {
+      "subject": "net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused",
+      "subsystem": "net: dsa: b53",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-16T02:21:58-05:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "net-next",
+          "sha": "88c9578b625e9f79217bab3aef1ca6697d5d08f8",
+          "commitDate": "2026-12-19T17:08:20-08:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261216-b53-bpdu-mirror-v5-1-16f673c331fa@telaak.dev/",
+      "series": {
+        "id": "b53-bpdu-mirror",
+        "version": 5,
+        "index": 1
+      },
+      "patch": "20261216-b53-bpdu-mirror-v5-1-16f673c331fa_telaak.dev.patch"
+    },
     {
       "subject": "ASoC: ti: omap-mcbsp: Implement set_tdm_slot",
       "subsystem": "ASoC: ti: omap-mcbsp",
@@ -1068,27 +1095,6 @@
         "index": 1
       },
       "patch": "20261216-e1000-phylink-v5-1-61d881e9e2c7_telaak.dev.patch"
-    },
-    {
-      "subject": "net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused",
-      "subsystem": "net: dsa: b53",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-16T07:22:02Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261216-b53-bpdu-mirror-v5-1-16f673c331fa@telaak.dev/",
-      "series": {
-        "id": "b53-bpdu-mirror",
-        "version": 5,
-        "index": 1
-      },
-      "patch": "20261216-b53-bpdu-mirror-v5-1-16f673c331fa_telaak.dev.patch"
     },
     {
       "subject": "net: dsa: b53: add LED support for BCM53125",
