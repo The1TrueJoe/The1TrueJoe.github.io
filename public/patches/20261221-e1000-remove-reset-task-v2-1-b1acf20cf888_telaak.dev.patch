@@ -17,6 +17,7 @@ takes RTNL, cannot deadlock. e1000e also cancels its reset task
 unconditionally in its remove path.
 
 Fixes: b4a8085ceefb ("e1000: Move cancel_work_sync to avoid deadlock")
+Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
 Sashiko pointed this out while reviewing an unrelated e1000 series:
@@ -31,14 +32,19 @@ use-after-free in e1000_reinit_locked() from the reset task, with the
 netdev freed by e1000_remove(). With it, e1000_remove() waits for the
 task, and unbind and rebind work with no reports.
 ---
+Changes in v2:
+- Target net instead of iwl-net, and add Tony's Acked-by (Tony)
+- Rebase onto net
+- Link to v1: https://patch.msgid.link/20261203-e1000-remove-reset-task-v1-1-71d6e9464dc5@telaak.dev
+---
  drivers/net/ethernet/intel/e1000/e1000_main.c | 4 +---
  1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
-index a52fff0259a1..d79e7ca69792 100644
+index d7e279b739b8d..3652732ae78aa 100644
 --- a/drivers/net/ethernet/intel/e1000/e1000_main.c
 +++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
-@@ -1270,9 +1270,7 @@ static void e1000_remove(struct pci_dev *pdev)
+@@ -1262,9 +1262,7 @@ static void e1000_remove(struct pci_dev *pdev)
  
  	unregister_netdev(netdev);
  
@@ -51,7 +57,7 @@ index a52fff0259a1..d79e7ca69792 100644
  
 
 ---
-base-commit: 68be40d53028e490d37ff7e754dac4afae2ef421
+base-commit: 8092f60a2062c617212ef365fc78259a89286a02
 change-id: 20261202-e1000-remove-reset-task-f2c8d8518822
 
 Best regards,

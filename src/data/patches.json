@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T06:29:07.560Z",
+  "generatedAt": "2026-12-22T07:14:19.927Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -8,7 +8,7 @@
   "carriedForward": 0,
   "excluded": 15,
   "superseded": 3,
-  "pruned": 0,
+  "pruned": 1,
   "trees": [
     {
       "name": "mainline",
@@ -17,9 +17,9 @@
       "refs": [
         "master"
       ],
-      "head": "1e61db4fe7c354e8414e0ea90424301678ab0d41",
-      "describe": "v7.4-rc7",
-      "commits": 0
+      "head": "c912c0c963de8cfd561de2f7711a06eb3a623f6c",
+      "describe": "v7.4",
+      "commits": 5
     },
     {
       "name": "linux-next",
@@ -28,9 +28,9 @@
       "refs": [
         "master"
       ],
-      "head": "1c7085b7b1c1af7a491a7c8275f02acb853e4045",
+      "head": "742bc5bf1c12d4ca86de3d45fc3347781332dd54",
       "describe": null,
-      "commits": 30
+      "commits": 31
     },
     {
       "name": "iio",
@@ -41,7 +41,7 @@
         "togreg",
         "fixes-togreg"
       ],
-      "head": "17b43afc6bae2d4fd5d736db060fd156db1557a2",
+      "head": "0531f18b3cf9074eba0455214951a50fda55ea2a",
       "describe": null,
       "commits": 6
     },
@@ -64,7 +64,7 @@
       "refs": [
         "main"
       ],
-      "head": "37637ba8d441e3a59e0c54f5b97b63507607ae18",
+      "head": "73726e7bf8e67ff0c71e4034a23d16afb6412304",
       "describe": null,
       "commits": 3
     },
@@ -94,12 +94,172 @@
   "summary": {
     "total": 59,
     "released": 0,
-    "mainline": 0,
-    "queued": 31,
+    "mainline": 5,
+    "queued": 26,
     "posted": 28
   },
   "warnings": [],
   "patches": [
+    {
+      "subject": "MIPS: configs: Add sf19a2890_defconfig",
+      "subsystem": "MIPS: configs",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-26T14:21:33-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "b68e6c8c11e9025696266baa029708ec70deb83b",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "linux-next",
+          "sha": "b68e6c8c11e9025696266baa029708ec70deb83b",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-5-1f808d38ab37@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-mips",
+        "version": 3,
+        "index": 5
+      },
+      "patch": "20261126-sf19a2890-mips-v3-5-1f808d38ab37_telaak.dev.patch"
+    },
+    {
+      "subject": "MIPS: dts: Add Siflower SF19A2890 and GL.iNet GL-SFT1200",
+      "subsystem": "MIPS: dts",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-26T14:21:32-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "e3f7b145cf3110b1ef838da1243ff4b1065593f2",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "linux-next",
+          "sha": "e3f7b145cf3110b1ef838da1243ff4b1065593f2",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-4-1f808d38ab37@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-mips",
+        "version": 3,
+        "index": 4
+      },
+      "patch": "20261126-sf19a2890-mips-v3-4-1f808d38ab37_telaak.dev.patch"
+    },
+    {
+      "subject": "dt-bindings: mips: Add Siflower SF19A2890 based boards",
+      "subsystem": "dt-bindings: mips",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-26T14:21:30-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "28a75aacc4d85f8eacc6b00c0c40f9ecc709e9e0",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "linux-next",
+          "sha": "28a75aacc4d85f8eacc6b00c0c40f9ecc709e9e0",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-2-1f808d38ab37@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-mips",
+        "version": 3,
+        "index": 2
+      },
+      "patch": "20261126-sf19a2890-mips-v3-2-1f808d38ab37_telaak.dev.patch"
+    },
+    {
+      "subject": "pinctrl: Add Siflower SF19A2890 pin controller driver",
+      "subsystem": "pinctrl",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-23T23:42:07-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "fec468bd273fa8e1b6a43ab7bd8b5de762b11dcb",
+          "commitDate": "2026-12-03T08:52:25+01:00"
+        },
+        {
+          "name": "linux-next",
+          "sha": "fec468bd273fa8e1b6a43ab7bd8b5de762b11dcb",
+          "commitDate": "2026-12-03T08:52:25+01:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261123-sf19a2890-pinctrl-v2-2-a10af32bc844@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-pinctrl",
+        "version": 2,
+        "index": 2
+      },
+      "patch": "20261123-sf19a2890-pinctrl-v2-2-a10af32bc844_telaak.dev.patch"
+    },
+    {
+      "subject": "dt-bindings: pinctrl: Add Siflower SF19A2890 pin controller",
+      "subsystem": "dt-bindings: pinctrl",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-23T23:42:06-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "39945b2be232495149d6358be3843a7b2dc06cc5",
+          "commitDate": "2026-12-03T08:52:25+01:00"
+        },
+        {
+          "name": "linux-next",
+          "sha": "39945b2be232495149d6358be3843a7b2dc06cc5",
+          "commitDate": "2026-12-03T08:52:25+01:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261123-sf19a2890-pinctrl-v2-1-a10af32bc844@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-pinctrl",
+        "version": 2,
+        "index": 1
+      },
+      "patch": "20261123-sf19a2890-pinctrl-v2-1-a10af32bc844_telaak.dev.patch"
+    },
     {
       "subject": "net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused",
       "subsystem": "net: dsa: b53",
@@ -113,6 +273,11 @@
       "rc": null,
       "predictedRelease": null,
       "trees": [
+        {
+          "name": "linux-next",
+          "sha": "88c9578b625e9f79217bab3aef1ca6697d5d08f8",
+          "commitDate": "2026-12-19T17:08:20-08:00"
+        },
         {
           "name": "net-next",
           "sha": "88c9578b625e9f79217bab3aef1ca6697d5d08f8",
@@ -190,87 +355,6 @@
         "index": 1
       },
       "patch": "20261203-omap-mcbsp-tdm-slot-v4-1-08985f4284f9_telaak.dev.patch"
-    },
-    {
-      "subject": "MIPS: configs: Add sf19a2890_defconfig",
-      "subsystem": "MIPS: configs",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-26T14:21:33-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "b68e6c8c11e9025696266baa029708ec70deb83b",
-          "commitDate": "2026-12-11T11:31:28+01:00"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-5-1f808d38ab37@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-mips",
-        "version": 3,
-        "index": 5
-      },
-      "patch": "20261126-sf19a2890-mips-v3-5-1f808d38ab37_telaak.dev.patch"
-    },
-    {
-      "subject": "MIPS: dts: Add Siflower SF19A2890 and GL.iNet GL-SFT1200",
-      "subsystem": "MIPS: dts",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-26T14:21:32-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "e3f7b145cf3110b1ef838da1243ff4b1065593f2",
-          "commitDate": "2026-12-11T11:31:28+01:00"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-4-1f808d38ab37@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-mips",
-        "version": 3,
-        "index": 4
-      },
-      "patch": "20261126-sf19a2890-mips-v3-4-1f808d38ab37_telaak.dev.patch"
-    },
-    {
-      "subject": "dt-bindings: mips: Add Siflower SF19A2890 based boards",
-      "subsystem": "dt-bindings: mips",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-26T14:21:30-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "28a75aacc4d85f8eacc6b00c0c40f9ecc709e9e0",
-          "commitDate": "2026-12-11T11:31:28+01:00"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-2-1f808d38ab37@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-mips",
-        "version": 3,
-        "index": 2
-      },
-      "patch": "20261126-sf19a2890-mips-v3-2-1f808d38ab37_telaak.dev.patch"
     },
     {
       "subject": "iio: potentiometer: mcp4018: Add Analog Devices AD5246",
@@ -463,60 +547,6 @@
         "index": 1
       },
       "patch": "20261125-iio-ad5246-v2-1-8feeb630f0b6_telaak.dev.patch"
-    },
-    {
-      "subject": "pinctrl: Add Siflower SF19A2890 pin controller driver",
-      "subsystem": "pinctrl",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-23T23:42:07-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "fec468bd273fa8e1b6a43ab7bd8b5de762b11dcb",
-          "commitDate": "2026-12-03T08:52:25+01:00"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261123-sf19a2890-pinctrl-v2-2-a10af32bc844@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-pinctrl",
-        "version": 2,
-        "index": 2
-      },
-      "patch": "20261123-sf19a2890-pinctrl-v2-2-a10af32bc844_telaak.dev.patch"
-    },
-    {
-      "subject": "dt-bindings: pinctrl: Add Siflower SF19A2890 pin controller",
-      "subsystem": "dt-bindings: pinctrl",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-23T23:42:06-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "39945b2be232495149d6358be3843a7b2dc06cc5",
-          "commitDate": "2026-12-03T08:52:25+01:00"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261123-sf19a2890-pinctrl-v2-1-a10af32bc844@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-pinctrl",
-        "version": 2,
-        "index": 1
-      },
-      "patch": "20261123-sf19a2890-pinctrl-v2-1-a10af32bc844_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: usb: dwc2: Add Siflower SF19A2890",
@@ -1013,6 +1043,27 @@
       "patch": "20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74_telaak.dev.patch"
     },
     {
+      "subject": "e1000: always cancel the reset task in e1000_remove()",
+      "subsystem": "e1000",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-21T17:28:04Z",
+      "status": "posted",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261221-e1000-remove-reset-task-v2-1-b1acf20cf888@telaak.dev/",
+      "series": {
+        "id": "e1000-remove-reset-task",
+        "version": 2,
+        "index": 1
+      },
+      "patch": "20261221-e1000-remove-reset-task-v2-1-b1acf20cf888_telaak.dev.patch"
+    },
+    {
       "subject": "e1000: disable EEE on a CE4100 PHY under phylink",
       "subsystem": "e1000",
       "author": {
@@ -1330,27 +1381,6 @@
         "index": 1
       },
       "patch": "20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343_telaak.dev.patch"
-    },
-    {
-      "subject": "e1000: always cancel the reset task in e1000_remove()",
-      "subsystem": "e1000",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-03T06:14:28Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261203-e1000-remove-reset-task-v1-1-71d6e9464dc5@telaak.dev/",
-      "series": {
-        "id": "e1000-remove-reset-task",
-        "version": 1,
-        "index": 1
-      },
-      "patch": "20261203-e1000-remove-reset-task-v1-1-71d6e9464dc5_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: net: Add Siflower SF19A2890 GMAC",
