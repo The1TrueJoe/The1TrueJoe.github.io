@@ -35,7 +35,7 @@ jobs:
           key: kernel-patches-${{ github.run_id }}
           restore-keys: kernel-patches-
 
-      - uses: The1TrueJoe/kernel-patch-tracker@85cd31c5b5f010b6627636a548edd579b6bd78e8 # v0.6.0
+      - uses: The1TrueJoe/kernel-patch-tracker@70e0f5964723306ac5d612dcee9a47a91fddcb4f # v0.7.0
         id: patches
         with:
           authors: joseph@telaak.dev
