@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T07:14:19.927Z",
+  "generatedAt": "2026-12-22T20:49:25.313Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -8,7 +8,7 @@
   "carriedForward": 0,
   "excluded": 15,
   "superseded": 3,
-  "pruned": 1,
+  "pruned": 0,
   "trees": [
     {
       "name": "mainline",
@@ -17,9 +17,9 @@
       "refs": [
         "master"
       ],
-      "head": "c912c0c963de8cfd561de2f7711a06eb3a623f6c",
+      "head": "36a892d0dc65d9e8720dba821643dd267079a54e",
       "describe": "v7.4",
-      "commits": 5
+      "commits": 11
     },
     {
       "name": "linux-next",
@@ -64,9 +64,9 @@
       "refs": [
         "main"
       ],
-      "head": "73726e7bf8e67ff0c71e4034a23d16afb6412304",
+      "head": "52ea7895c537e60cb3b6e15831ab729d3f9fac2e",
       "describe": null,
-      "commits": 3
+      "commits": 8
     },
     {
       "name": "iwl-next",
@@ -75,9 +75,9 @@
       "refs": [
         "main"
       ],
-      "head": "e6e28890172d0a3fb71f2f349e24f463fa3de6bc",
+      "head": "73726e7bf8e67ff0c71e4034a23d16afb6412304",
       "describe": null,
-      "commits": 2
+      "commits": 3
     },
     {
       "name": "asoc",
@@ -94,12 +94,128 @@
   "summary": {
     "total": 59,
     "released": 0,
-    "mainline": 5,
-    "queued": 26,
-    "posted": 28
+    "mainline": 13,
+    "queued": 22,
+    "posted": 24
   },
   "warnings": [],
   "patches": [
+    {
+      "subject": "net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused",
+      "subsystem": "net: dsa: b53",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-16T02:21:58-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "88c9578b625e9f79217bab3aef1ca6697d5d08f8",
+          "commitDate": "2026-12-19T17:08:20-08:00"
+        },
+        {
+          "name": "linux-next",
+          "sha": "88c9578b625e9f79217bab3aef1ca6697d5d08f8",
+          "commitDate": "2026-12-19T17:08:20-08:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "88c9578b625e9f79217bab3aef1ca6697d5d08f8",
+          "commitDate": "2026-12-19T17:08:20-08:00"
+        },
+        {
+          "name": "iwl-next",
+          "sha": "88c9578b625e9f79217bab3aef1ca6697d5d08f8",
+          "commitDate": "2026-12-19T17:08:20-08:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261216-b53-bpdu-mirror-v5-1-16f673c331fa@telaak.dev/",
+      "series": {
+        "id": "b53-bpdu-mirror",
+        "version": 5,
+        "index": 1
+      },
+      "patch": "20261216-b53-bpdu-mirror-v5-1-16f673c331fa_telaak.dev.patch"
+    },
+    {
+      "subject": "ASoC: ti: omap-mcbsp: Implement set_tdm_slot",
+      "subsystem": "ASoC: ti: omap-mcbsp",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-03T22:13:17-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "81cc0254cecd76353037d4ec7ec394110119bfe1",
+          "commitDate": "2026-12-08T12:28:47Z"
+        },
+        {
+          "name": "linux-next",
+          "sha": "81cc0254cecd76353037d4ec7ec394110119bfe1",
+          "commitDate": "2026-12-08T12:28:47Z"
+        },
+        {
+          "name": "asoc",
+          "sha": "81cc0254cecd76353037d4ec7ec394110119bfe1",
+          "commitDate": "2026-12-08T12:28:47Z"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9@telaak.dev/",
+      "series": {
+        "id": "omap-mcbsp-tdm-slot",
+        "version": 4,
+        "index": 2
+      },
+      "patch": "20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9_telaak.dev.patch"
+    },
+    {
+      "subject": "ASoC: ti: omap-mcbsp: Use all 8 bits of CLKGDV",
+      "subsystem": "ASoC: ti: omap-mcbsp",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-03T22:13:16-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "313b4535416a45fcb1ec9e45d6addfe251cfe873",
+          "commitDate": "2026-12-08T12:28:47Z"
+        },
+        {
+          "name": "linux-next",
+          "sha": "313b4535416a45fcb1ec9e45d6addfe251cfe873",
+          "commitDate": "2026-12-08T12:28:47Z"
+        },
+        {
+          "name": "asoc",
+          "sha": "313b4535416a45fcb1ec9e45d6addfe251cfe873",
+          "commitDate": "2026-12-08T12:28:47Z"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261203-omap-mcbsp-tdm-slot-v4-1-08985f4284f9@telaak.dev/",
+      "series": {
+        "id": "omap-mcbsp-tdm-slot",
+        "version": 4,
+        "index": 1
+      },
+      "patch": "20261203-omap-mcbsp-tdm-slot-v4-1-08985f4284f9_telaak.dev.patch"
+    },
     {
       "subject": "MIPS: configs: Add sf19a2890_defconfig",
       "subsystem": "MIPS: configs",
@@ -120,6 +236,11 @@
         },
         {
           "name": "linux-next",
+          "sha": "b68e6c8c11e9025696266baa029708ec70deb83b",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "net-next",
           "sha": "b68e6c8c11e9025696266baa029708ec70deb83b",
           "commitDate": "2026-12-11T11:31:28+01:00"
         }
@@ -154,6 +275,11 @@
           "name": "linux-next",
           "sha": "e3f7b145cf3110b1ef838da1243ff4b1065593f2",
           "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "e3f7b145cf3110b1ef838da1243ff4b1065593f2",
+          "commitDate": "2026-12-11T11:31:28+01:00"
         }
       ],
       "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-4-1f808d38ab37@telaak.dev/",
@@ -184,6 +310,11 @@
         },
         {
           "name": "linux-next",
+          "sha": "28a75aacc4d85f8eacc6b00c0c40f9ecc709e9e0",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "net-next",
           "sha": "28a75aacc4d85f8eacc6b00c0c40f9ecc709e9e0",
           "commitDate": "2026-12-11T11:31:28+01:00"
         }
@@ -218,6 +349,11 @@
           "name": "linux-next",
           "sha": "fec468bd273fa8e1b6a43ab7bd8b5de762b11dcb",
           "commitDate": "2026-12-03T08:52:25+01:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "fec468bd273fa8e1b6a43ab7bd8b5de762b11dcb",
+          "commitDate": "2026-12-03T08:52:25+01:00"
         }
       ],
       "lore": "https://lore.kernel.org/all/20261123-sf19a2890-pinctrl-v2-2-a10af32bc844@telaak.dev/",
@@ -250,6 +386,11 @@
           "name": "linux-next",
           "sha": "39945b2be232495149d6358be3843a7b2dc06cc5",
           "commitDate": "2026-12-03T08:52:25+01:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "39945b2be232495149d6358be3843a7b2dc06cc5",
+          "commitDate": "2026-12-03T08:52:25+01:00"
         }
       ],
       "lore": "https://lore.kernel.org/all/20261123-sf19a2890-pinctrl-v2-1-a10af32bc844@telaak.dev/",
@@ -261,100 +402,120 @@
       "patch": "20261123-sf19a2890-pinctrl-v2-1-a10af32bc844_telaak.dev.patch"
     },
     {
-      "subject": "net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused",
-      "subsystem": "net: dsa: b53",
+      "subject": "net: dsa: mxl-gsw1xx: reset the switch through reset-gpios",
+      "subsystem": "net: dsa: mxl-gsw1xx",
       "author": {
         "name": "Joseph Telaak",
         "email": "joseph@telaak.dev"
       },
-      "authorDate": "2026-12-16T02:21:58-05:00",
-      "status": "queued",
+      "authorDate": "2026-11-15T17:33:46-05:00",
+      "status": "mainline",
       "release": null,
       "rc": null,
-      "predictedRelease": null,
+      "predictedRelease": "v7.5",
       "trees": [
         {
+          "name": "mainline",
+          "sha": "839a787e9ba9ceaf9ebb28ec417bf3529553056e",
+          "commitDate": "2026-11-19T11:25:43+01:00"
+        },
+        {
           "name": "linux-next",
-          "sha": "88c9578b625e9f79217bab3aef1ca6697d5d08f8",
-          "commitDate": "2026-12-19T17:08:20-08:00"
+          "sha": "839a787e9ba9ceaf9ebb28ec417bf3529553056e",
+          "commitDate": "2026-11-19T11:25:43+01:00"
         },
         {
           "name": "net-next",
-          "sha": "88c9578b625e9f79217bab3aef1ca6697d5d08f8",
-          "commitDate": "2026-12-19T17:08:20-08:00"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261216-b53-bpdu-mirror-v5-1-16f673c331fa@telaak.dev/",
-      "series": {
-        "id": "b53-bpdu-mirror",
-        "version": 5,
-        "index": 1
-      },
-      "patch": "20261216-b53-bpdu-mirror-v5-1-16f673c331fa_telaak.dev.patch"
-    },
-    {
-      "subject": "ASoC: ti: omap-mcbsp: Implement set_tdm_slot",
-      "subsystem": "ASoC: ti: omap-mcbsp",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-03T22:13:17-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "81cc0254cecd76353037d4ec7ec394110119bfe1",
-          "commitDate": "2026-12-08T12:28:47Z"
+          "sha": "839a787e9ba9ceaf9ebb28ec417bf3529553056e",
+          "commitDate": "2026-11-19T11:25:43+01:00"
         },
         {
-          "name": "asoc",
-          "sha": "81cc0254cecd76353037d4ec7ec394110119bfe1",
-          "commitDate": "2026-12-08T12:28:47Z"
+          "name": "iwl-next",
+          "sha": "839a787e9ba9ceaf9ebb28ec417bf3529553056e",
+          "commitDate": "2026-11-19T11:25:43+01:00"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9@telaak.dev/",
+      "lore": "https://lore.kernel.org/all/20261115-mxl-gsw1xx-reset-v4-2-4ecd18c922e2@telaak.dev/",
       "series": {
-        "id": "omap-mcbsp-tdm-slot",
+        "id": "mxl-gsw1xx-reset",
         "version": 4,
         "index": 2
       },
-      "patch": "20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9_telaak.dev.patch"
+      "patch": "20261115-mxl-gsw1xx-reset-v4-2-4ecd18c922e2_telaak.dev.patch"
     },
     {
-      "subject": "ASoC: ti: omap-mcbsp: Use all 8 bits of CLKGDV",
-      "subsystem": "ASoC: ti: omap-mcbsp",
+      "subject": "dt-bindings: net: dsa: lantiq,gswip: add reset-gpios",
+      "subsystem": "dt-bindings: net: dsa: lantiq,gswip",
       "author": {
         "name": "Joseph Telaak",
         "email": "joseph@telaak.dev"
       },
-      "authorDate": "2026-12-03T22:13:16-05:00",
-      "status": "queued",
+      "authorDate": "2026-11-15T17:33:45-05:00",
+      "status": "mainline",
       "release": null,
       "rc": null,
-      "predictedRelease": null,
+      "predictedRelease": "v7.5",
       "trees": [
         {
-          "name": "linux-next",
-          "sha": "313b4535416a45fcb1ec9e45d6addfe251cfe873",
-          "commitDate": "2026-12-08T12:28:47Z"
+          "name": "mainline",
+          "sha": "98b59921757010129fa908937e3aaf549f908868",
+          "commitDate": "2026-11-19T11:25:43+01:00"
         },
         {
-          "name": "asoc",
-          "sha": "313b4535416a45fcb1ec9e45d6addfe251cfe873",
-          "commitDate": "2026-12-08T12:28:47Z"
+          "name": "linux-next",
+          "sha": "98b59921757010129fa908937e3aaf549f908868",
+          "commitDate": "2026-11-19T11:25:43+01:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "98b59921757010129fa908937e3aaf549f908868",
+          "commitDate": "2026-11-19T11:25:43+01:00"
+        },
+        {
+          "name": "iwl-next",
+          "sha": "98b59921757010129fa908937e3aaf549f908868",
+          "commitDate": "2026-11-19T11:25:43+01:00"
         }
       ],
-      "lore": "https://lore.kernel.org/all/20261203-omap-mcbsp-tdm-slot-v4-1-08985f4284f9@telaak.dev/",
+      "lore": "https://lore.kernel.org/all/20261115-mxl-gsw1xx-reset-v4-1-4ecd18c922e2@telaak.dev/",
       "series": {
-        "id": "omap-mcbsp-tdm-slot",
+        "id": "mxl-gsw1xx-reset",
         "version": 4,
         "index": 1
       },
-      "patch": "20261203-omap-mcbsp-tdm-slot-v4-1-08985f4284f9_telaak.dev.patch"
+      "patch": "20261115-mxl-gsw1xx-reset-v4-1-4ecd18c922e2_telaak.dev.patch"
+    },
+    {
+      "subject": "ALSA: hda/generic: Add indep_dig_outs hint",
+      "subsystem": "ALSA: hda/generic",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-02T18:55:23-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "dddc85c161758963d7d9aced4882e3cd6f2e8c61",
+          "commitDate": "2026-11-05T08:55:10+01:00"
+        },
+        {
+          "name": "linux-next",
+          "sha": "dddc85c161758963d7d9aced4882e3cd6f2e8c61",
+          "commitDate": "2026-11-05T08:55:10+01:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261102-indep-dig-outs-v1-1-b468f76bdd2e@telaak.dev/",
+      "series": {
+        "id": "indep-dig-outs",
+        "version": 1,
+        "index": 1
+      },
+      "patch": "20261102-indep-dig-outs-v1-1-b468f76bdd2e_telaak.dev.patch"
     },
     {
       "subject": "iio: potentiometer: mcp4018: Add Analog Devices AD5246",
@@ -878,107 +1039,6 @@
       "patch": "20261119-ktd202x-et6326-v3-1-98b836b1cddc_telaak.dev.patch"
     },
     {
-      "subject": "net: dsa: mxl-gsw1xx: reset the switch through reset-gpios",
-      "subsystem": "net: dsa: mxl-gsw1xx",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-15T17:33:46-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "839a787e9ba9ceaf9ebb28ec417bf3529553056e",
-          "commitDate": "2026-11-19T11:25:43+01:00"
-        },
-        {
-          "name": "net-next",
-          "sha": "839a787e9ba9ceaf9ebb28ec417bf3529553056e",
-          "commitDate": "2026-11-19T11:25:43+01:00"
-        },
-        {
-          "name": "iwl-next",
-          "sha": "839a787e9ba9ceaf9ebb28ec417bf3529553056e",
-          "commitDate": "2026-11-19T11:25:43+01:00"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261115-mxl-gsw1xx-reset-v4-2-4ecd18c922e2@telaak.dev/",
-      "series": {
-        "id": "mxl-gsw1xx-reset",
-        "version": 4,
-        "index": 2
-      },
-      "patch": "20261115-mxl-gsw1xx-reset-v4-2-4ecd18c922e2_telaak.dev.patch"
-    },
-    {
-      "subject": "dt-bindings: net: dsa: lantiq,gswip: add reset-gpios",
-      "subsystem": "dt-bindings: net: dsa: lantiq,gswip",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-15T17:33:45-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "98b59921757010129fa908937e3aaf549f908868",
-          "commitDate": "2026-11-19T11:25:43+01:00"
-        },
-        {
-          "name": "net-next",
-          "sha": "98b59921757010129fa908937e3aaf549f908868",
-          "commitDate": "2026-11-19T11:25:43+01:00"
-        },
-        {
-          "name": "iwl-next",
-          "sha": "98b59921757010129fa908937e3aaf549f908868",
-          "commitDate": "2026-11-19T11:25:43+01:00"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261115-mxl-gsw1xx-reset-v4-1-4ecd18c922e2@telaak.dev/",
-      "series": {
-        "id": "mxl-gsw1xx-reset",
-        "version": 4,
-        "index": 1
-      },
-      "patch": "20261115-mxl-gsw1xx-reset-v4-1-4ecd18c922e2_telaak.dev.patch"
-    },
-    {
-      "subject": "ALSA: hda/generic: Add indep_dig_outs hint",
-      "subsystem": "ALSA: hda/generic",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-02T18:55:23-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "dddc85c161758963d7d9aced4882e3cd6f2e8c61",
-          "commitDate": "2026-11-05T08:55:10+01:00"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261102-indep-dig-outs-v1-1-b468f76bdd2e@telaak.dev/",
-      "series": {
-        "id": "indep-dig-outs",
-        "version": 1,
-        "index": 1
-      },
-      "patch": "20261102-indep-dig-outs-v1-1-b468f76bdd2e_telaak.dev.patch"
-    },
-    {
       "subject": "usb: ehci-pci: Set has_hostpc for TDI EHCI on Intel CE5300",
       "subsystem": "usb: ehci-pci",
       "author": {
@@ -1453,11 +1513,27 @@
         "email": "joseph@telaak.dev"
       },
       "authorDate": "2026-11-26T19:21:42Z",
-      "status": "posted",
+      "status": "mainline",
       "release": null,
       "rc": null,
-      "predictedRelease": null,
-      "trees": [],
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "efd9670061893525218b1ed1d12112bbf57c9952",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "linux-next",
+          "sha": "efd9670061893525218b1ed1d12112bbf57c9952",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "efd9670061893525218b1ed1d12112bbf57c9952",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        }
+      ],
       "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-1-1f808d38ab37@telaak.dev/",
       "series": {
         "id": "sf19a2890-mips",
@@ -1478,11 +1554,27 @@
         "email": "joseph@telaak.dev"
       },
       "authorDate": "2026-11-26T19:21:38Z",
-      "status": "posted",
+      "status": "mainline",
       "release": null,
       "rc": null,
-      "predictedRelease": null,
-      "trees": [],
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "941da248d58fd215ef189fcab2ebfdab4f8206ff",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "linux-next",
+          "sha": "941da248d58fd215ef189fcab2ebfdab4f8206ff",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "941da248d58fd215ef189fcab2ebfdab4f8206ff",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        }
+      ],
       "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-3-1f808d38ab37@telaak.dev/",
       "series": {
         "id": "sf19a2890-mips",
@@ -1553,11 +1645,22 @@
         "email": "joseph@telaak.dev"
       },
       "authorDate": "2026-11-20T20:31:28Z",
-      "status": "posted",
+      "status": "queued",
       "release": null,
       "rc": null,
       "predictedRelease": null,
-      "trees": [],
+      "trees": [
+        {
+          "name": "linux-next",
+          "sha": "53150bee132cbca50725952bf6ef34d86e51f08a",
+          "commitDate": "2026-12-03T22:02:59+01:00"
+        },
+        {
+          "name": "usb",
+          "sha": "53150bee132cbca50725952bf6ef34d86e51f08a",
+          "commitDate": "2026-12-03T22:02:59+01:00"
+        }
+      ],
       "lore": "https://lore.kernel.org/all/20261120-sf19a2890-dwc2-v3-2-de377bd408a0@telaak.dev/",
       "series": {
         "id": "sf19a2890-dwc2",
@@ -1578,11 +1681,22 @@
         "email": "joseph@telaak.dev"
       },
       "authorDate": "2026-11-20T20:31:26Z",
-      "status": "posted",
+      "status": "queued",
       "release": null,
       "rc": null,
       "predictedRelease": null,
-      "trees": [],
+      "trees": [
+        {
+          "name": "linux-next",
+          "sha": "727c57c88fcb3d82051f6f7f97637e0e3c3f8afe",
+          "commitDate": "2026-12-03T22:03:01+01:00"
+        },
+        {
+          "name": "usb",
+          "sha": "727c57c88fcb3d82051f6f7f97637e0e3c3f8afe",
+          "commitDate": "2026-12-03T22:03:01+01:00"
+        }
+      ],
       "lore": "https://lore.kernel.org/all/20261120-sf19a2890-dwc2-v3-3-de377bd408a0@telaak.dev/",
       "series": {
         "id": "sf19a2890-dwc2",
