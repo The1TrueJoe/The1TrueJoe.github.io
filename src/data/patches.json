@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T05:55:47.425Z",
+  "generatedAt": "2026-12-26T06:29:04.719Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -52,7 +52,8 @@
       "ok": true,
       "refs": [
         "usb-testing",
-        "usb-next"
+        "usb-next",
+        "usb-linus"
       ],
       "head": "190437dbf86ed6ae20b8d57d45f9c559c49abfe9",
       "describe": null,
@@ -70,6 +71,17 @@
       "commits": 8
     },
     {
+      "name": "net",
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git",
+      "ok": true,
+      "refs": [
+        "main"
+      ],
+      "head": "4fce10a18a46651e1994b112e8fb44038d1c02b3",
+      "describe": null,
+      "commits": 9
+    },
+    {
       "name": "iwl-next",
       "url": "https://git.kernel.org/pub/scm/linux/kernel/git/tnguy/next-queue.git",
       "ok": true,
@@ -85,7 +97,8 @@
       "url": "https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git",
       "ok": true,
       "refs": [
-        "for-next"
+        "for-next",
+        "for-linus"
       ],
       "head": "eaaf7f79bea5c7341e435014631eea2bdba91ee1",
       "describe": null,
@@ -96,8 +109,8 @@
     "total": 59,
     "released": 0,
     "mainline": 13,
-    "queued": 22,
-    "posted": 24
+    "queued": 23,
+    "posted": 23
   },
   "warnings": [],
   "patches": [
@@ -126,6 +139,11 @@
         },
         {
           "name": "net-next",
+          "sha": "88c9578b625e9f79217bab3aef1ca6697d5d08f8",
+          "commitDate": "2026-12-19T17:08:20-08:00"
+        },
+        {
+          "name": "net",
           "sha": "88c9578b625e9f79217bab3aef1ca6697d5d08f8",
           "commitDate": "2026-12-19T17:08:20-08:00"
         },
@@ -244,6 +262,11 @@
           "name": "net-next",
           "sha": "b68e6c8c11e9025696266baa029708ec70deb83b",
           "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "net",
+          "sha": "b68e6c8c11e9025696266baa029708ec70deb83b",
+          "commitDate": "2026-12-11T11:31:28+01:00"
         }
       ],
       "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-5-1f808d38ab37@telaak.dev/",
@@ -283,6 +306,11 @@
         },
         {
           "name": "net-next",
+          "sha": "e3f7b145cf3110b1ef838da1243ff4b1065593f2",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "net",
           "sha": "e3f7b145cf3110b1ef838da1243ff4b1065593f2",
           "commitDate": "2026-12-11T11:31:28+01:00"
         }
@@ -326,6 +354,11 @@
           "name": "net-next",
           "sha": "28a75aacc4d85f8eacc6b00c0c40f9ecc709e9e0",
           "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "net",
+          "sha": "28a75aacc4d85f8eacc6b00c0c40f9ecc709e9e0",
+          "commitDate": "2026-12-11T11:31:28+01:00"
         }
       ],
       "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-2-1f808d38ab37@telaak.dev/",
@@ -367,6 +400,11 @@
           "name": "net-next",
           "sha": "fec468bd273fa8e1b6a43ab7bd8b5de762b11dcb",
           "commitDate": "2026-12-03T08:52:25+01:00"
+        },
+        {
+          "name": "net",
+          "sha": "fec468bd273fa8e1b6a43ab7bd8b5de762b11dcb",
+          "commitDate": "2026-12-03T08:52:25+01:00"
         }
       ],
       "lore": "https://lore.kernel.org/all/20261123-sf19a2890-pinctrl-v2-2-a10af32bc844@telaak.dev/",
@@ -406,6 +444,11 @@
         },
         {
           "name": "net-next",
+          "sha": "39945b2be232495149d6358be3843a7b2dc06cc5",
+          "commitDate": "2026-12-03T08:52:25+01:00"
+        },
+        {
+          "name": "net",
           "sha": "39945b2be232495149d6358be3843a7b2dc06cc5",
           "commitDate": "2026-12-03T08:52:25+01:00"
         }
@@ -451,6 +494,11 @@
           "commitDate": "2026-11-19T11:25:43+01:00"
         },
         {
+          "name": "net",
+          "sha": "839a787e9ba9ceaf9ebb28ec417bf3529553056e",
+          "commitDate": "2026-11-19T11:25:43+01:00"
+        },
+        {
           "name": "iwl-next",
           "sha": "839a787e9ba9ceaf9ebb28ec417bf3529553056e",
           "commitDate": "2026-11-19T11:25:43+01:00"
@@ -489,6 +537,11 @@
         },
         {
           "name": "net-next",
+          "sha": "98b59921757010129fa908937e3aaf549f908868",
+          "commitDate": "2026-11-19T11:25:43+01:00"
+        },
+        {
+          "name": "net",
           "sha": "98b59921757010129fa908937e3aaf549f908868",
           "commitDate": "2026-11-19T11:25:43+01:00"
         },
@@ -537,6 +590,33 @@
         "index": 1
       },
       "patch": "20261102-indep-dig-outs-v1-1-b468f76bdd2e_telaak.dev.patch"
+    },
+    {
+      "subject": "dt-bindings: net: Move nvmem-cells into the bindings that use them",
+      "subsystem": "dt-bindings: net",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-08T22:47:17-05:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "net",
+          "sha": "ac2d0345734b32330c2dcfd32fbe791b2c4529cd",
+          "commitDate": "2026-12-22T11:53:18-08:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev/",
+      "series": {
+        "id": "ethernet-nvmem-cells",
+        "version": 1,
+        "index": 1
+      },
+      "patch": "20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343_telaak.dev.patch"
     },
     {
       "subject": "iio: potentiometer: mcp4018: Add Analog Devices AD5246",
@@ -1463,27 +1543,6 @@
       "patch": "20261211-dwc2-suspend-irq-v1-2-f1ef86da4a7d_telaak.dev.patch"
     },
     {
-      "subject": "dt-bindings: net: Move nvmem-cells into the bindings that use them",
-      "subsystem": "dt-bindings: net",
-      "author": {
-        "name": "Joseph Telaak via B4 Relay",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-09T03:47:46Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev/",
-      "series": {
-        "id": "ethernet-nvmem-cells",
-        "version": 1,
-        "index": 1
-      },
-      "patch": "20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343_telaak.dev.patch"
-    },
-    {
       "subject": "dt-bindings: net: Add Siflower SF19A2890 GMAC",
       "subsystem": "dt-bindings: net",
       "author": {
@@ -1581,6 +1640,11 @@
           "name": "net-next",
           "sha": "efd9670061893525218b1ed1d12112bbf57c9952",
           "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "net",
+          "sha": "efd9670061893525218b1ed1d12112bbf57c9952",
+          "commitDate": "2026-12-11T11:31:28+01:00"
         }
       ],
       "lore": "https://lore.kernel.org/all/20261126-sf19a2890-mips-v3-1-1f808d38ab37@telaak.dev/",
@@ -1620,6 +1684,11 @@
         },
         {
           "name": "net-next",
+          "sha": "941da248d58fd215ef189fcab2ebfdab4f8206ff",
+          "commitDate": "2026-12-11T11:31:28+01:00"
+        },
+        {
+          "name": "net",
           "sha": "941da248d58fd215ef189fcab2ebfdab4f8206ff",
           "commitDate": "2026-12-11T11:31:28+01:00"
         }
