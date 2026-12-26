@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T20:49:25.313Z",
+  "generatedAt": "2026-12-26T05:55:47.425Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -9,6 +9,7 @@
   "excluded": 15,
   "superseded": 3,
   "pruned": 0,
+  "maintained": 17,
   "trees": [
     {
       "name": "mainline",
@@ -17,7 +18,7 @@
       "refs": [
         "master"
       ],
-      "head": "36a892d0dc65d9e8720dba821643dd267079a54e",
+      "head": "a79543c10b2022bbe6bc557a4c2f945f3b959e9e",
       "describe": "v7.4",
       "commits": 11
     },
@@ -86,7 +87,7 @@
       "refs": [
         "for-next"
       ],
-      "head": "649e54c0362dfeaec1a2cd8d41331ffc93a471d4",
+      "head": "eaaf7f79bea5c7341e435014631eea2bdba91ee1",
       "describe": null,
       "commits": 2
     }
@@ -251,7 +252,11 @@
         "version": 3,
         "index": 5
       },
-      "patch": "20261126-sf19a2890-mips-v3-5-1f808d38ab37_telaak.dev.patch"
+      "patch": "20261126-sf19a2890-mips-v3-5-1f808d38ab37_telaak.dev.patch",
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 SOC SUPPORT"
+      ]
     },
     {
       "subject": "MIPS: dts: Add Siflower SF19A2890 and GL.iNet GL-SFT1200",
@@ -288,7 +293,11 @@
         "version": 3,
         "index": 4
       },
-      "patch": "20261126-sf19a2890-mips-v3-4-1f808d38ab37_telaak.dev.patch"
+      "patch": "20261126-sf19a2890-mips-v3-4-1f808d38ab37_telaak.dev.patch",
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 SOC SUPPORT"
+      ]
     },
     {
       "subject": "dt-bindings: mips: Add Siflower SF19A2890 based boards",
@@ -325,7 +334,11 @@
         "version": 3,
         "index": 2
       },
-      "patch": "20261126-sf19a2890-mips-v3-2-1f808d38ab37_telaak.dev.patch"
+      "patch": "20261126-sf19a2890-mips-v3-2-1f808d38ab37_telaak.dev.patch",
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 SOC SUPPORT"
+      ]
     },
     {
       "subject": "pinctrl: Add Siflower SF19A2890 pin controller driver",
@@ -362,7 +375,11 @@
         "version": 2,
         "index": 2
       },
-      "patch": "20261123-sf19a2890-pinctrl-v2-2-a10af32bc844_telaak.dev.patch"
+      "patch": "20261123-sf19a2890-pinctrl-v2-2-a10af32bc844_telaak.dev.patch",
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 PINCTRL DRIVER"
+      ]
     },
     {
       "subject": "dt-bindings: pinctrl: Add Siflower SF19A2890 pin controller",
@@ -399,7 +416,11 @@
         "version": 2,
         "index": 1
       },
-      "patch": "20261123-sf19a2890-pinctrl-v2-1-a10af32bc844_telaak.dev.patch"
+      "patch": "20261123-sf19a2890-pinctrl-v2-1-a10af32bc844_telaak.dev.patch",
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 PINCTRL DRIVER"
+      ]
     },
     {
       "subject": "net: dsa: mxl-gsw1xx: reset the switch through reset-gpios",
@@ -1247,7 +1268,11 @@
         "version": 8,
         "index": 5
       },
-      "patch": "20261213-sf19a2890-sysm-v8-5-7a111a28557f_telaak.dev.patch"
+      "patch": "20261213-sf19a2890-sysm-v8-5-7a111a28557f_telaak.dev.patch",
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 CLOCK DRIVERS"
+      ]
     },
     {
       "subject": "reset: Add Siflower SF19A2890 peripheral reset driver",
@@ -1268,7 +1293,11 @@
         "version": 8,
         "index": 7
       },
-      "patch": "20261213-sf19a2890-sysm-v8-7-7a111a28557f_telaak.dev.patch"
+      "patch": "20261213-sf19a2890-sysm-v8-7-7a111a28557f_telaak.dev.patch",
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 CLOCK DRIVERS"
+      ]
     },
     {
       "subject": "clk: siflower: Add SF19A2890 peripheral clock driver",
@@ -1289,7 +1318,11 @@
         "version": 8,
         "index": 6
       },
-      "patch": "20261213-sf19a2890-sysm-v8-6-7a111a28557f_telaak.dev.patch"
+      "patch": "20261213-sf19a2890-sysm-v8-6-7a111a28557f_telaak.dev.patch",
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 CLOCK DRIVERS"
+      ]
     },
     {
       "subject": "clk: siflower: Add SF19A2890 clock manager driver",
@@ -1310,7 +1343,11 @@
         "version": 8,
         "index": 4
       },
-      "patch": "20261213-sf19a2890-sysm-v8-4-7a111a28557f_telaak.dev.patch"
+      "patch": "20261213-sf19a2890-sysm-v8-4-7a111a28557f_telaak.dev.patch",
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 CLOCK DRIVERS"
+      ]
     },
     {
       "subject": "clk: Forget the clk_core of an unregistered clk_hw",
@@ -1352,7 +1389,11 @@
         "version": 8,
         "index": 3
       },
-      "patch": "20261213-sf19a2890-sysm-v8-3-7a111a28557f_telaak.dev.patch"
+      "patch": "20261213-sf19a2890-sysm-v8-3-7a111a28557f_telaak.dev.patch",
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 CLOCK DRIVERS"
+      ]
     },
     {
       "subject": "clk: Allow handing out a clk_hw before registration is complete",
@@ -1461,7 +1502,11 @@
         "version": 2,
         "index": 2
       },
-      "patch": "20261201-sf19a2890-gmac-v2-2-8d2c513db496_telaak.dev.patch"
+      "patch": "20261201-sf19a2890-gmac-v2-2-8d2c513db496_telaak.dev.patch",
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 DWMAC GLUE LAYER"
+      ]
     },
     {
       "subject": "net: stmmac: Add Siflower SF19A2890 glue",
@@ -1482,7 +1527,11 @@
         "version": 2,
         "index": 3
       },
-      "patch": "20261201-sf19a2890-gmac-v2-3-8d2c513db496_telaak.dev.patch"
+      "patch": "20261201-sf19a2890-gmac-v2-3-8d2c513db496_telaak.dev.patch",
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 DWMAC GLUE LAYER"
+      ]
     },
     {
       "subject": "dt-bindings: net: ethernet-controller: Allow a device-specific nvmem cell",
@@ -1585,7 +1634,11 @@
       "carried": {
         "name": "Chuanhong Guo",
         "email": "gch981213@gmail.com"
-      }
+      },
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 SOC SUPPORT"
+      ]
     },
     {
       "subject": "dt-bindings: gpio: Add Siflower SF19A2890 GPIO controller",
@@ -1610,7 +1663,11 @@
       "carried": {
         "name": "Chuanhong Guo",
         "email": "gch981213@gmail.com"
-      }
+      },
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER GPIO DRIVER"
+      ]
     },
     {
       "subject": "gpio: Add Siflower GPIO controller driver",
@@ -1635,7 +1692,11 @@
       "carried": {
         "name": "Qingfang Deng",
         "email": "qingfang.deng@siflower.com.cn"
-      }
+      },
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER GPIO DRIVER"
+      ]
     },
     {
       "subject": "usb: dwc2: Add Siflower SF19A2890 support",
@@ -1728,7 +1789,11 @@
         "version": 2,
         "index": 1
       },
-      "patch": "20261116-sf19a2890-usb-phy-v2-1-df3ce9d23f5a_telaak.dev.patch"
+      "patch": "20261116-sf19a2890-usb-phy-v2-1-df3ce9d23f5a_telaak.dev.patch",
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 USB PHY DRIVER"
+      ]
     },
     {
       "subject": "phy: siflower: Add SF19A2890 USB 2.0 PHY driver",
@@ -1753,7 +1818,11 @@
       "carried": {
         "name": "Chuanhong Guo",
         "email": "gch981213@gmail.com"
-      }
+      },
+      "maintained": true,
+      "maintains": [
+        "SIFLOWER SF19A2890 USB PHY DRIVER"
+      ]
     },
     {
       "subject": "drm/bridge: adv7511: Accept S32_LE I2S samples",
