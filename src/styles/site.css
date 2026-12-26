@@ -1101,6 +1101,19 @@ a:hover {
   letter-spacing: 0.04em;
 }
 
+/* The pill saying a patch is on code he maintains. Sits in the same rail as
+   the diff and lore controls, so it is sized down to sit on their baseline
+   rather than push the row open. */
+.patch__pill {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 7px;
+  position: relative;
+  top: -1px;
+}
+
 .patch__toggle {
   font: inherit;
   font-weight: 600;

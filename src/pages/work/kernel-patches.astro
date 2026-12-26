@@ -81,6 +81,14 @@ const description = `Linux kernel patches by ${site.name}, and where each one st
                     <div class="patch__row">
                       <span class="patch__subject">{patch.subject}</span>
                       <span class="patch__actions">
+                        {/* Sending a patch to a subsystem and maintaining that
+                            subsystem are different kinds of work, and the row
+                            looks identical either way without this. */}
+                        {patch.maintained && (
+                          <span class="tag tag-accent patch__pill" title={patch.maintains?.join(", ")}>
+                            maintainer
+                          </span>
+                        )}
                         {!group.status && <span class="patch__state text-muted">{short[patch.status]}</span>}
                         {patch.patch && (
                           <button class="patch__toggle" type="button" data-patch={patch.patch} aria-expanded="false">

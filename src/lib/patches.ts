@@ -22,6 +22,10 @@ export interface Patch {
   patch?: string;
   /** Set when the sender did not write it: the patch's own From: line. */
   carried?: { name: string | null; email: string };
+  /** Set when it touches a path MAINTAINERS puts under him. */
+  maintained?: boolean;
+  /** The MAINTAINERS sections it falls under, as they are titled there. */
+  maintains?: string[];
   author: { name: string | null; email: string };
   authorDate: string | null;
   status: PatchStatus;
