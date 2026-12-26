@@ -1101,10 +1101,13 @@ a:hover {
   letter-spacing: 0.04em;
 }
 
-/* The pill saying a patch is on code he maintains. Sits in the same rail as
-   the diff and lore controls, so it is sized down to sit on their baseline
-   rather than push the row open. */
+/* The pill saying a patch is on code he maintains. Filled rather than drawn in
+   outline, because the rest of the rail is red text on the page and a marker
+   that reads as another control is worse than no marker. Sized down to sit on
+   the diff and lore baseline rather than push the row open. */
 .patch__pill {
+  background: var(--color-accent-700);
+  color: var(--color-bg);
   font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;

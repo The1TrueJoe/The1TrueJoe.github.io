@@ -85,7 +85,10 @@ const description = `Linux kernel patches by ${site.name}, and where each one st
                             subsystem are different kinds of work, and the row
                             looks identical either way without this. */}
                         {patch.maintained && (
-                          <span class="tag tag-accent patch__pill" title={patch.maintains?.join(", ")}>
+                          <span
+                            class="tag patch__pill"
+                            title={["Maintainer", patch.maintains?.join(", ")].filter(Boolean).join(": ")}
+                          >
                             maintainer
                           </span>
                         )}
