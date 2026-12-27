@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T06:29:04.719Z",
+  "generatedAt": "2026-12-27T06:29:49.833Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -77,9 +77,9 @@
       "refs": [
         "main"
       ],
-      "head": "4fce10a18a46651e1994b112e8fb44038d1c02b3",
+      "head": "38541e1876059ae879107224d2e9e86d11bb7504",
       "describe": null,
-      "commits": 9
+      "commits": 10
     },
     {
       "name": "iwl-next",
@@ -100,7 +100,7 @@
         "for-next",
         "for-linus"
       ],
-      "head": "eaaf7f79bea5c7341e435014631eea2bdba91ee1",
+      "head": "15f4f7a83fc9080678d04991e00865fcc5fc3535",
       "describe": null,
       "commits": 2
     }
@@ -109,8 +109,8 @@
     "total": 59,
     "released": 0,
     "mainline": 13,
-    "queued": 23,
-    "posted": 23
+    "queued": 24,
+    "posted": 22
   },
   "warnings": [],
   "patches": [
@@ -590,6 +590,33 @@
         "index": 1
       },
       "patch": "20261102-indep-dig-outs-v1-1-b468f76bdd2e_telaak.dev.patch"
+    },
+    {
+      "subject": "e1000: always cancel the reset task in e1000_remove()",
+      "subsystem": "e1000",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-21T12:28:01-05:00",
+      "status": "queued",
+      "release": null,
+      "rc": null,
+      "predictedRelease": null,
+      "trees": [
+        {
+          "name": "net",
+          "sha": "0046ebb6ff54a01cda7371e06b4c922dd8155982",
+          "commitDate": "2026-12-26T15:55:47-08:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261221-e1000-remove-reset-task-v2-1-b1acf20cf888@telaak.dev/",
+      "series": {
+        "id": "e1000-remove-reset-task",
+        "version": 2,
+        "index": 1
+      },
+      "patch": "20261221-e1000-remove-reset-task-v2-1-b1acf20cf888_telaak.dev.patch"
     },
     {
       "subject": "dt-bindings: net: Move nvmem-cells into the bindings that use them",
@@ -1202,27 +1229,6 @@
         "index": 1
       },
       "patch": "20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74_telaak.dev.patch"
-    },
-    {
-      "subject": "e1000: always cancel the reset task in e1000_remove()",
-      "subsystem": "e1000",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-21T17:28:04Z",
-      "status": "posted",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [],
-      "lore": "https://lore.kernel.org/all/20261221-e1000-remove-reset-task-v2-1-b1acf20cf888@telaak.dev/",
-      "series": {
-        "id": "e1000-remove-reset-task",
-        "version": 2,
-        "index": 1
-      },
-      "patch": "20261221-e1000-remove-reset-task-v2-1-b1acf20cf888_telaak.dev.patch"
     },
     {
       "subject": "e1000: disable EEE on a CE4100 PHY under phylink",
