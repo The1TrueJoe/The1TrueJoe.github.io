@@ -107,8 +107,22 @@ jobs:
             exit 0
           fi
           git commit -m "Update kernel patch status"
-          git push
-          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+          # Anything else landing on main in the same minute makes this a
+          # non-fast-forward, and a run that cannot push has thrown away a scan
+          # that took three minutes and several clones. It happened on 26 Dec,
+          # when a manual run pushed two minutes before the nightly one: the
+          # nightly scan was correct, went red on the push, and the page kept
+          # the previous day's answer. Rebase onto whatever landed and retry.
+          for attempt in 1 2 3; do
+            if git push; then
+              echo "committed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "push rejected, rebasing (attempt $attempt)"
+            git pull --rebase origin main
+          done
+          exit 1
 
       # GitHub deliberately does not fire `push` workflows for a push made with
       # GITHUB_TOKEN, to stop a workflow triggering itself for ever. The commit
