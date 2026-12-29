@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T06:29:49.833Z",
+  "generatedAt": "2026-12-29T06:32:34.989Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -18,9 +18,9 @@
       "refs": [
         "master"
       ],
-      "head": "a79543c10b2022bbe6bc557a4c2f945f3b959e9e",
+      "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
       "describe": "v7.4",
-      "commits": 11
+      "commits": 20
     },
     {
       "name": "linux-next",
@@ -77,7 +77,7 @@
       "refs": [
         "main"
       ],
-      "head": "38541e1876059ae879107224d2e9e86d11bb7504",
+      "head": "a786e9f71866ac875e994e166e555e1da57042c4",
       "describe": null,
       "commits": 10
     },
@@ -100,17 +100,17 @@
         "for-next",
         "for-linus"
       ],
-      "head": "15f4f7a83fc9080678d04991e00865fcc5fc3535",
+      "head": "d496a20e49f7b4fe3c376e9364d70e107600b9a4",
       "describe": null,
       "commits": 2
     }
   ],
   "summary": {
-    "total": 59,
+    "total": 60,
     "released": 0,
-    "mainline": 13,
-    "queued": 24,
-    "posted": 22
+    "mainline": 24,
+    "queued": 13,
+    "posted": 23
   },
   "warnings": [],
   "patches": [
@@ -374,6 +374,228 @@
       ]
     },
     {
+      "subject": "iio: potentiometer: mcp4018: Add Analog Devices AD5246",
+      "subsystem": "iio: potentiometer: mcp4018",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-25T15:22:33-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "8bbc156a5b456d7869d43120642c463c5fcd1e78",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "linux-next",
+          "sha": "8bbc156a5b456d7869d43120642c463c5fcd1e78",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "iio",
+          "sha": "8bbc156a5b456d7869d43120642c463c5fcd1e78",
+          "commitDate": "2026-11-26T01:28:40Z"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-6-8feeb630f0b6@telaak.dev/",
+      "series": {
+        "id": "iio-ad5246",
+        "version": 2,
+        "index": 6
+      },
+      "patch": "20261125-iio-ad5246-v2-6-8feeb630f0b6_telaak.dev.patch"
+    },
+    {
+      "subject": "iio: potentiometer: mcp4018: Move the scale divisor into the per-part config",
+      "subsystem": "iio: potentiometer: mcp4018",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-25T15:22:32-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "591e18aa089688fcdced6dfd542f14a3fde52639",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "linux-next",
+          "sha": "591e18aa089688fcdced6dfd542f14a3fde52639",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "iio",
+          "sha": "591e18aa089688fcdced6dfd542f14a3fde52639",
+          "commitDate": "2026-11-26T01:28:40Z"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-5-8feeb630f0b6@telaak.dev/",
+      "series": {
+        "id": "iio-ad5246",
+        "version": 2,
+        "index": 5
+      },
+      "patch": "20261125-iio-ad5246-v2-5-8feeb630f0b6_telaak.dev.patch"
+    },
+    {
+      "subject": "iio: potentiometer: mcp4018: Turn on the vdd supply",
+      "subsystem": "iio: potentiometer: mcp4018",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-25T15:22:31-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "dc0d269763931713ced05bc945ee793049c5fa3b",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "linux-next",
+          "sha": "dc0d269763931713ced05bc945ee793049c5fa3b",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "iio",
+          "sha": "dc0d269763931713ced05bc945ee793049c5fa3b",
+          "commitDate": "2026-11-26T01:28:40Z"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-4-8feeb630f0b6@telaak.dev/",
+      "series": {
+        "id": "iio-ad5246",
+        "version": 2,
+        "index": 4
+      },
+      "patch": "20261125-iio-ad5246-v2-4-8feeb630f0b6_telaak.dev.patch"
+    },
+    {
+      "subject": "dt-bindings: iio: potentiometer: Add Analog Devices AD5246",
+      "subsystem": "dt-bindings: iio: potentiometer",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-25T15:22:30-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "62bbc9c2abf2a0a0c3709786b0916581934acf44",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "linux-next",
+          "sha": "62bbc9c2abf2a0a0c3709786b0916581934acf44",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "iio",
+          "sha": "62bbc9c2abf2a0a0c3709786b0916581934acf44",
+          "commitDate": "2026-11-26T01:28:40Z"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-3-8feeb630f0b6@telaak.dev/",
+      "series": {
+        "id": "iio-ad5246",
+        "version": 2,
+        "index": 3
+      },
+      "patch": "20261125-iio-ad5246-v2-3-8feeb630f0b6_telaak.dev.patch"
+    },
+    {
+      "subject": "iio: potentiometer: mcp4018: Report the available wiper positions",
+      "subsystem": "iio: potentiometer: mcp4018",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-25T15:22:29-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "991bddd8e37a2ac7822aa91d9df13056617b3c99",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "linux-next",
+          "sha": "991bddd8e37a2ac7822aa91d9df13056617b3c99",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "iio",
+          "sha": "991bddd8e37a2ac7822aa91d9df13056617b3c99",
+          "commitDate": "2026-11-26T01:28:40Z"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-2-8feeb630f0b6@telaak.dev/",
+      "series": {
+        "id": "iio-ad5246",
+        "version": 2,
+        "index": 2
+      },
+      "patch": "20261125-iio-ad5246-v2-2-8feeb630f0b6_telaak.dev.patch"
+    },
+    {
+      "subject": "iio: ABI: Move out_resistance_raw_available to sysfs-bus-iio",
+      "subsystem": "iio: ABI",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-25T15:22:28-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "23125c6ee58dc405f835bef15844aca93a25357d",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "linux-next",
+          "sha": "23125c6ee58dc405f835bef15844aca93a25357d",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "iio",
+          "sha": "23125c6ee58dc405f835bef15844aca93a25357d",
+          "commitDate": "2026-11-26T01:28:40Z"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-1-8feeb630f0b6@telaak.dev/",
+      "series": {
+        "id": "iio-ad5246",
+        "version": 2,
+        "index": 1
+      },
+      "patch": "20261125-iio-ad5246-v2-1-8feeb630f0b6_telaak.dev.patch"
+    },
+    {
       "subject": "pinctrl: Add Siflower SF19A2890 pin controller driver",
       "subsystem": "pinctrl",
       "author": {
@@ -464,6 +686,43 @@
       "maintains": [
         "SIFLOWER SF19A2890 PINCTRL DRIVER"
       ]
+    },
+    {
+      "subject": "dt-bindings: usb: dwc2: Add Siflower SF19A2890",
+      "subsystem": "dt-bindings: usb: dwc2",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-11-20T15:31:06-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "70da92d0adcb2bbc6202e3f9365c5415e2f80653",
+          "commitDate": "2026-12-03T22:02:55+01:00"
+        },
+        {
+          "name": "linux-next",
+          "sha": "70da92d0adcb2bbc6202e3f9365c5415e2f80653",
+          "commitDate": "2026-12-03T22:02:55+01:00"
+        },
+        {
+          "name": "usb",
+          "sha": "70da92d0adcb2bbc6202e3f9365c5415e2f80653",
+          "commitDate": "2026-12-03T22:02:55+01:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261120-sf19a2890-dwc2-v3-1-de377bd408a0@telaak.dev/",
+      "series": {
+        "id": "sf19a2890-dwc2",
+        "version": 3,
+        "index": 1
+      },
+      "patch": "20261120-sf19a2890-dwc2-v3-1-de377bd408a0_telaak.dev.patch"
     },
     {
       "subject": "net: dsa: mxl-gsw1xx: reset the switch through reset-gpios",
@@ -592,6 +851,80 @@
       "patch": "20261102-indep-dig-outs-v1-1-b468f76bdd2e_telaak.dev.patch"
     },
     {
+      "subject": "usb: ehci-pci: Set has_hostpc for TDI EHCI on Intel CE5300",
+      "subsystem": "usb: ehci-pci",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-10-27T19:38:35-04:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "6fa258721873ad476e3eaf2e829ce57519a28f80",
+          "commitDate": "2026-12-03T22:30:36+01:00"
+        },
+        {
+          "name": "linux-next",
+          "sha": "6fa258721873ad476e3eaf2e829ce57519a28f80",
+          "commitDate": "2026-12-03T22:30:36+01:00"
+        },
+        {
+          "name": "usb",
+          "sha": "6fa258721873ad476e3eaf2e829ce57519a28f80",
+          "commitDate": "2026-12-03T22:30:36+01:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261027-ehci-ce5300-hostpc-v2-2-375e9d362d74@telaak.dev/",
+      "series": {
+        "id": "ehci-ce5300-hostpc",
+        "version": 2,
+        "index": 2
+      },
+      "patch": "20261027-ehci-ce5300-hostpc-v2-2-375e9d362d74_telaak.dev.patch"
+    },
+    {
+      "subject": "usb: ehci-pci: Skip SBRN and port-wake reads on Intel CE5300",
+      "subsystem": "usb: ehci-pci",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-10-27T19:38:34-04:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "73946512200a7a1c92e7efcea9a67e22fd0d4760",
+          "commitDate": "2026-12-03T22:30:33+01:00"
+        },
+        {
+          "name": "linux-next",
+          "sha": "73946512200a7a1c92e7efcea9a67e22fd0d4760",
+          "commitDate": "2026-12-03T22:30:33+01:00"
+        },
+        {
+          "name": "usb",
+          "sha": "73946512200a7a1c92e7efcea9a67e22fd0d4760",
+          "commitDate": "2026-12-03T22:30:33+01:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74@telaak.dev/",
+      "series": {
+        "id": "ehci-ce5300-hostpc",
+        "version": 2,
+        "index": 1
+      },
+      "patch": "20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74_telaak.dev.patch"
+    },
+    {
       "subject": "e1000: always cancel the reset task in e1000_remove()",
       "subsystem": "e1000",
       "author": {
@@ -644,230 +977,6 @@
         "index": 1
       },
       "patch": "20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343_telaak.dev.patch"
-    },
-    {
-      "subject": "iio: potentiometer: mcp4018: Add Analog Devices AD5246",
-      "subsystem": "iio: potentiometer: mcp4018",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-25T15:22:33-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "8bbc156a5b456d7869d43120642c463c5fcd1e78",
-          "commitDate": "2026-11-26T01:28:40Z"
-        },
-        {
-          "name": "iio",
-          "sha": "8bbc156a5b456d7869d43120642c463c5fcd1e78",
-          "commitDate": "2026-11-26T01:28:40Z"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-6-8feeb630f0b6@telaak.dev/",
-      "series": {
-        "id": "iio-ad5246",
-        "version": 2,
-        "index": 6
-      },
-      "patch": "20261125-iio-ad5246-v2-6-8feeb630f0b6_telaak.dev.patch"
-    },
-    {
-      "subject": "iio: potentiometer: mcp4018: Move the scale divisor into the per-part config",
-      "subsystem": "iio: potentiometer: mcp4018",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-25T15:22:32-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "591e18aa089688fcdced6dfd542f14a3fde52639",
-          "commitDate": "2026-11-26T01:28:40Z"
-        },
-        {
-          "name": "iio",
-          "sha": "591e18aa089688fcdced6dfd542f14a3fde52639",
-          "commitDate": "2026-11-26T01:28:40Z"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-5-8feeb630f0b6@telaak.dev/",
-      "series": {
-        "id": "iio-ad5246",
-        "version": 2,
-        "index": 5
-      },
-      "patch": "20261125-iio-ad5246-v2-5-8feeb630f0b6_telaak.dev.patch"
-    },
-    {
-      "subject": "iio: potentiometer: mcp4018: Turn on the vdd supply",
-      "subsystem": "iio: potentiometer: mcp4018",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-25T15:22:31-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "dc0d269763931713ced05bc945ee793049c5fa3b",
-          "commitDate": "2026-11-26T01:28:40Z"
-        },
-        {
-          "name": "iio",
-          "sha": "dc0d269763931713ced05bc945ee793049c5fa3b",
-          "commitDate": "2026-11-26T01:28:40Z"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-4-8feeb630f0b6@telaak.dev/",
-      "series": {
-        "id": "iio-ad5246",
-        "version": 2,
-        "index": 4
-      },
-      "patch": "20261125-iio-ad5246-v2-4-8feeb630f0b6_telaak.dev.patch"
-    },
-    {
-      "subject": "dt-bindings: iio: potentiometer: Add Analog Devices AD5246",
-      "subsystem": "dt-bindings: iio: potentiometer",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-25T15:22:30-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "62bbc9c2abf2a0a0c3709786b0916581934acf44",
-          "commitDate": "2026-11-26T01:28:40Z"
-        },
-        {
-          "name": "iio",
-          "sha": "62bbc9c2abf2a0a0c3709786b0916581934acf44",
-          "commitDate": "2026-11-26T01:28:40Z"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-3-8feeb630f0b6@telaak.dev/",
-      "series": {
-        "id": "iio-ad5246",
-        "version": 2,
-        "index": 3
-      },
-      "patch": "20261125-iio-ad5246-v2-3-8feeb630f0b6_telaak.dev.patch"
-    },
-    {
-      "subject": "iio: potentiometer: mcp4018: Report the available wiper positions",
-      "subsystem": "iio: potentiometer: mcp4018",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-25T15:22:29-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "991bddd8e37a2ac7822aa91d9df13056617b3c99",
-          "commitDate": "2026-11-26T01:28:40Z"
-        },
-        {
-          "name": "iio",
-          "sha": "991bddd8e37a2ac7822aa91d9df13056617b3c99",
-          "commitDate": "2026-11-26T01:28:40Z"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-2-8feeb630f0b6@telaak.dev/",
-      "series": {
-        "id": "iio-ad5246",
-        "version": 2,
-        "index": 2
-      },
-      "patch": "20261125-iio-ad5246-v2-2-8feeb630f0b6_telaak.dev.patch"
-    },
-    {
-      "subject": "iio: ABI: Move out_resistance_raw_available to sysfs-bus-iio",
-      "subsystem": "iio: ABI",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-25T15:22:28-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "23125c6ee58dc405f835bef15844aca93a25357d",
-          "commitDate": "2026-11-26T01:28:40Z"
-        },
-        {
-          "name": "iio",
-          "sha": "23125c6ee58dc405f835bef15844aca93a25357d",
-          "commitDate": "2026-11-26T01:28:40Z"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-1-8feeb630f0b6@telaak.dev/",
-      "series": {
-        "id": "iio-ad5246",
-        "version": 2,
-        "index": 1
-      },
-      "patch": "20261125-iio-ad5246-v2-1-8feeb630f0b6_telaak.dev.patch"
-    },
-    {
-      "subject": "dt-bindings: usb: dwc2: Add Siflower SF19A2890",
-      "subsystem": "dt-bindings: usb: dwc2",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-11-20T15:31:06-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "70da92d0adcb2bbc6202e3f9365c5415e2f80653",
-          "commitDate": "2026-12-03T22:02:55+01:00"
-        },
-        {
-          "name": "usb",
-          "sha": "70da92d0adcb2bbc6202e3f9365c5415e2f80653",
-          "commitDate": "2026-12-03T22:02:55+01:00"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261120-sf19a2890-dwc2-v3-1-de377bd408a0@telaak.dev/",
-      "series": {
-        "id": "sf19a2890-dwc2",
-        "version": 3,
-        "index": 1
-      },
-      "patch": "20261120-sf19a2890-dwc2-v3-1-de377bd408a0_telaak.dev.patch"
     },
     {
       "subject": "leds: rgb: ktd202x: Don't let a blinking LED retime another one",
@@ -1167,68 +1276,25 @@
       "patch": "20261119-ktd202x-et6326-v3-1-98b836b1cddc_telaak.dev.patch"
     },
     {
-      "subject": "usb: ehci-pci: Set has_hostpc for TDI EHCI on Intel CE5300",
-      "subsystem": "usb: ehci-pci",
+      "subject": "e1000: fix RTL8201N 100 Mb/s detection on CE4100",
+      "subsystem": "e1000",
       "author": {
         "name": "Joseph Telaak",
         "email": "joseph@telaak.dev"
       },
-      "authorDate": "2026-10-27T19:38:35-04:00",
-      "status": "queued",
+      "authorDate": "2026-12-28T22:58:03Z",
+      "status": "posted",
       "release": null,
       "rc": null,
       "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "6fa258721873ad476e3eaf2e829ce57519a28f80",
-          "commitDate": "2026-12-03T22:30:36+01:00"
-        },
-        {
-          "name": "usb",
-          "sha": "6fa258721873ad476e3eaf2e829ce57519a28f80",
-          "commitDate": "2026-12-03T22:30:36+01:00"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261027-ehci-ce5300-hostpc-v2-2-375e9d362d74@telaak.dev/",
+      "trees": [],
+      "lore": "https://lore.kernel.org/all/20261228-e1000-rtl8201n-100mbit-v1-1-824037771309@telaak.dev/",
       "series": {
-        "id": "ehci-ce5300-hostpc",
-        "version": 2,
-        "index": 2
-      },
-      "patch": "20261027-ehci-ce5300-hostpc-v2-2-375e9d362d74_telaak.dev.patch"
-    },
-    {
-      "subject": "usb: ehci-pci: Skip SBRN and port-wake reads on Intel CE5300",
-      "subsystem": "usb: ehci-pci",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-10-27T19:38:34-04:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "73946512200a7a1c92e7efcea9a67e22fd0d4760",
-          "commitDate": "2026-12-03T22:30:33+01:00"
-        },
-        {
-          "name": "usb",
-          "sha": "73946512200a7a1c92e7efcea9a67e22fd0d4760",
-          "commitDate": "2026-12-03T22:30:33+01:00"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74@telaak.dev/",
-      "series": {
-        "id": "ehci-ce5300-hostpc",
-        "version": 2,
+        "id": "e1000-rtl8201n-100mbit",
+        "version": 1,
         "index": 1
       },
-      "patch": "20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74_telaak.dev.patch"
+      "patch": "20261228-e1000-rtl8201n-100mbit-v1-1-824037771309_telaak.dev.patch"
     },
     {
       "subject": "e1000: disable EEE on a CE4100 PHY under phylink",
@@ -1781,11 +1847,16 @@
         "email": "joseph@telaak.dev"
       },
       "authorDate": "2026-11-20T20:31:28Z",
-      "status": "queued",
+      "status": "mainline",
       "release": null,
       "rc": null,
-      "predictedRelease": null,
+      "predictedRelease": "v7.5",
       "trees": [
+        {
+          "name": "mainline",
+          "sha": "53150bee132cbca50725952bf6ef34d86e51f08a",
+          "commitDate": "2026-12-03T22:02:59+01:00"
+        },
         {
           "name": "linux-next",
           "sha": "53150bee132cbca50725952bf6ef34d86e51f08a",
@@ -1817,11 +1888,16 @@
         "email": "joseph@telaak.dev"
       },
       "authorDate": "2026-11-20T20:31:26Z",
-      "status": "queued",
+      "status": "mainline",
       "release": null,
       "rc": null,
-      "predictedRelease": null,
+      "predictedRelease": "v7.5",
       "trees": [
+        {
+          "name": "mainline",
+          "sha": "727c57c88fcb3d82051f6f7f97637e0e3c3f8afe",
+          "commitDate": "2026-12-03T22:03:01+01:00"
+        },
         {
           "name": "linux-next",
           "sha": "727c57c88fcb3d82051f6f7f97637e0e3c3f8afe",
