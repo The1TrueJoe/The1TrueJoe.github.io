@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 
 import Base from "@layouts/Base.astro";
 import Tags from "@components/Tags.astro";
+import UpstreamPatches from "@components/UpstreamPatches.astro";
 import site from "@data/site.json";
 
 export async function getStaticPaths() {
@@ -72,6 +73,11 @@ const standfirst = [category, status === "wip" && "In progress"].filter(Boolean)
     <div class="prose">
       <Content />
     </div>
+
+    {/* Keyed on the page's own slug, so a project gets its upstream work by
+        being named in the tracker's `projects` map and nothing else. Renders
+        nothing when there is none. */}
+    <UpstreamPatches project={entry.id} />
 
     <nav class="article-nav">
       <a class="btn btn-secondary" href="/#work">← All work</a>

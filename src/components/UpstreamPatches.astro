@@ -1,0 +1,105 @@
+---
+/**
+ * What went upstream out of one project.
+ *
+ * The tracker files every patch under a project id, and that id is the slug of
+ * the project's own page, so a page asks for its patches by the name it
+ * already knows itself by — no second mapping to keep in step.
+ *
+ * Renders nothing at all when the project has no patches, which is what makes
+ * it safe to leave on every writeup: a project that never sent anything
+ * upstream shows no empty heading, and one that sends its first patch next
+ * month grows the section on the next sync without anybody editing the page.
+ *
+ * Deliberately not the patch browser. The diff viewer there is 3.6 MB of
+ * Monaco, and a project page is answering "what came out of this", not "show
+ * me the hunks" — so each series links through to the full page instead.
+ */
+import { groupSeries, formatDate, type PatchFile, type PatchStatus } from "@lib/patches";
+import patchFile from "@data/patches.json";
+
+interface Props {
+  /** The project id the tracker writes, which is this page's own slug. */
+  project: string;
+}
+
+const { project } = Astro.props;
+
+const file = patchFile as PatchFile;
+const mine = (file.patches ?? []).filter((patch) => patch.project === project);
+const series = groupSeries({ ...file, patches: mine });
+
+/* Counted in patches rather than series, because "11 patches" is the sentence
+   somebody reads this section to be able to say. */
+const landed = mine.filter((patch) => patch.status === "mainline" || patch.status === "released").length;
+
+const short: Record<PatchStatus, string> = {
+  released: "released",
+  mainline: "in mainline",
+  queued: "queued",
+  posted: "posted",
+};
+---
+
+{
+  series.length > 0 && (
+    <section class="status">
+      <div class="status__head">
+        <h2 class="status__name">Upstream</h2>
+        <div class="status__count text-muted">
+          {landed} of {mine.length} in mainline
+        </div>
+      </div>
+
+      {series.map((group) => (
+        <section class="series">
+          <header class="series__head">
+            <h3 class="series__name">{group.label}</h3>
+            <div class="series__meta text-muted">
+              {[
+                group.patches.length === 1 ? "1 patch" : `${group.patches.length} patches`,
+                group.version && group.version > 1 ? `v${group.version}` : null,
+                group.tree,
+                formatDate(group.date),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </div>
+          </header>
+
+          <ol class="series__list">
+            {group.patches.map((patch) => (
+              <li class="patch">
+                <div class="patch__row">
+                  <span class="patch__subject">{patch.subject}</span>
+                  <span class="patch__actions">
+                    {patch.maintained && (
+                      <span
+                        class="tag patch__pill"
+                        title={["Maintainer", patch.maintains?.join(", ")].filter(Boolean).join(": ")}
+                      >
+                        maintainer
+                      </span>
+                    )}
+                    {/* Always, unlike the browser: here there is no section
+                        heading above it already naming the state. */}
+                    <span class="patch__state text-muted">{short[patch.status]}</span>
+                    {patch.lore && (
+                      <a class="patch__lore" href={patch.lore} target="_blank" rel="noopener">
+                        lore ↗
+                      </a>
+                    )}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+
+      <p class="text-muted" style="margin-top: var(--space-4)">
+        <a href="/work/kernel-patches">All kernel patches, with diffs →</a>
+      </p>
+    </section>
+  )
+}

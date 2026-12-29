@@ -35,7 +35,7 @@ jobs:
           key: kernel-patches-${{ github.run_id }}
           restore-keys: kernel-patches-
 
-      - uses: The1TrueJoe/kernel-patch-tracker@55243252f4bc19ecc963a02706b1cec4a836000f # v0.9.0
+      - uses: The1TrueJoe/kernel-patch-tracker@cd6b6e3ed4952a944e2064658bf2623e329546de # v0.10.0
         id: patches
         with:
           authors: joseph@telaak.dev
@@ -77,6 +77,23 @@ jobs:
             powervr-sgx
             sysfb-dirtyfb
             serial-8250-polled-thre
+          # Which project each patch was worked on under, so a project's own
+          # page can list what went upstream out of it. The id on the left is
+          # that page's slug: `openhc` is src/content/work/openhc.md, and the
+          # writeup layout asks for its patches by its own id.
+          #
+          # `siflower` has no page here yet. It is still worth a name: the id
+          # is also how another repository filters this feed, and the gateway
+          # work is tracked in one.
+          #
+          # Series not named here come out with no project rather than a
+          # guessed one. A subject prefix is not a project — the next e1000-
+          # or b53- series could belong to either of these — so a new slug
+          # gets added deliberately, by somebody who knows whose work it was.
+          # dwc2-suspend-irq is unassigned on purpose until that is settled.
+          projects: |
+            openhc: adv7511-s32, b53-bpdu-mirror, b53-leds, e1000-phylink, e1000-remove-reset-task, e1000-rtl8201n-100mbit, ehci-ce5300-hostpc, iio-ad5246, indep-dig-outs, omap-mcbsp-tdm-slot
+            siflower: sf19a2890-*, ethernet-nvmem-cells, mxl-gsw1xx-reset, ktd202x-et6326
           output: src/data/patches.json
           # lore sends no CORS header, so the page cannot fetch a patch itself.
           # Each one is fetched here and served from this site's own origin.

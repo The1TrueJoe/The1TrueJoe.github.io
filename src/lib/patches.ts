@@ -26,6 +26,8 @@ export interface Patch {
   maintained?: boolean;
   /** The MAINTAINERS sections it falls under, as they are titled there. */
   maintains?: string[];
+  /** The project it was worked on under: the slug of that project's page. */
+  project?: string;
   author: { name: string | null; email: string };
   authorDate: string | null;
   status: PatchStatus;
