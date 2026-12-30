@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T19:50:40.443Z",
+  "generatedAt": "2026-12-30T06:32:17.343Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -8,7 +8,7 @@
   "carriedForward": 0,
   "excluded": 15,
   "superseded": 3,
-  "pruned": 0,
+  "pruned": 1,
   "maintained": 17,
   "projects": {
     "openhc": 20,
@@ -23,7 +23,7 @@
       "refs": [
         "master"
       ],
-      "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+      "head": "f69035c81d74357401522b7e4275fa6d7f482a85",
       "describe": "v7.4",
       "commits": 20
     },
@@ -82,7 +82,7 @@
       "refs": [
         "main"
       ],
-      "head": "a786e9f71866ac875e994e166e555e1da57042c4",
+      "head": "a522a9955927556602df5ed2d8be68cd72531f16",
       "describe": null,
       "commits": 10
     },
@@ -1485,19 +1485,19 @@
         "name": "Joseph Telaak",
         "email": "joseph@telaak.dev"
       },
-      "authorDate": "2026-12-28T22:58:03Z",
+      "authorDate": "2026-12-29T23:00:34Z",
       "status": "posted",
       "release": null,
       "rc": null,
       "predictedRelease": null,
       "trees": [],
-      "lore": "https://lore.kernel.org/all/20261228-e1000-rtl8201n-100mbit-v1-1-824037771309@telaak.dev/",
+      "lore": "https://lore.kernel.org/all/20261229-e1000-rtl8201n-100mbit-v2-1-ede5cd656454@telaak.dev/",
       "series": {
         "id": "e1000-rtl8201n-100mbit",
-        "version": 1,
+        "version": 2,
         "index": 1
       },
-      "patch": "20261228-e1000-rtl8201n-100mbit-v1-1-824037771309_telaak.dev.patch",
+      "patch": "20261229-e1000-rtl8201n-100mbit-v2-1-ede5cd656454_telaak.dev.patch",
       "project": "openhc"
     },
     {

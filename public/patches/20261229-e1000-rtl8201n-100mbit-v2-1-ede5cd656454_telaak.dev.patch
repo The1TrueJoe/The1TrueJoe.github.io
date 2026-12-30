@@ -1,0 +1,67 @@
+e1000_config_mac_to_phy() reads the RTL8201N's BMCR into a u16 and
+tests it against RTL_PHY_CTRL_SPD_100, which is 0x200000. No bit of a
+16-bit register matches, so the MAC is always forced to 10 Mb/s. When
+the PHY negotiates 100 Mb/s, the MAC and PHY disagree on the speed and
+no frame gets through, though the link is reported up at 10 Mb/s.
+
+The RTL8201N updates the speed and duplex bits of BMCR with the
+negotiated result: it reads 0x3101 at 100 Mb/s full duplex, 0x3001 at
+100 Mb/s half duplex and 0x1101 at 10 Mb/s full duplex. Test them with
+BMCR_SPEED100 and BMCR_FULLDPLX from mii.h, and drop the driver's own
+RTL_PHY_CTRL_* defines.
+
+Tested on a CE4100 board with an RTL8201N: the link comes up at
+100 Mb/s full duplex and passes traffic.
+
+Fixes: 5377a4160bb6 ("e1000: Add support for the CE4100 reference platform")
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+---
+Changes in v2:
+- Use BMCR_SPEED100 and BMCR_FULLDPLX from mii.h and drop the
+  RTL_PHY_CTRL_* defines (Andrew).
+- Link to v1: https://patch.msgid.link/20261228-e1000-rtl8201n-100mbit-v1-1-824037771309@telaak.dev
+---
+ drivers/net/ethernet/intel/e1000/e1000_hw.c | 4 ++--
+ drivers/net/ethernet/intel/e1000/e1000_hw.h | 2 --
+ 2 files changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.c b/drivers/net/ethernet/intel/e1000/e1000_hw.c
+index 0e5de52b10670..c018d443b5a6f 100644
+--- a/drivers/net/ethernet/intel/e1000/e1000_hw.c
++++ b/drivers/net/ethernet/intel/e1000/e1000_hw.c
+@@ -1927,12 +1927,12 @@ static s32 e1000_config_mac_to_phy(struct e1000_hw *hw)
+ 		if (ret_val)
+ 			return ret_val;
+ 
+-		if (phy_data & RTL_PHY_CTRL_FD)
++		if (phy_data & BMCR_FULLDPLX)
+ 			ctrl |= E1000_CTRL_FD;
+ 		else
+ 			ctrl &= ~E1000_CTRL_FD;
+ 
+-		if (phy_data & RTL_PHY_CTRL_SPD_100)
++		if (phy_data & BMCR_SPEED100)
+ 			ctrl |= E1000_CTRL_SPD_100;
+ 		else
+ 			ctrl |= E1000_CTRL_SPD_10;
+diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.h b/drivers/net/ethernet/intel/e1000/e1000_hw.h
+index 95cdd17134e5e..8d134bdd31b45 100644
+--- a/drivers/net/ethernet/intel/e1000/e1000_hw.h
++++ b/drivers/net/ethernet/intel/e1000/e1000_hw.h
+@@ -2901,8 +2901,6 @@ struct e1000_host_command_info {
+ 
+ #define RTL8211B_PHY_ID    0x001CC910
+ #define RTL8201N_PHY_ID    0x8200
+-#define RTL_PHY_CTRL_FD    0x0100 /* Full duplex.0=half; 1=full */
+-#define RTL_PHY_CTRL_SPD_100    0x200000 /* Force 100Mb */
+ 
+ /* Bits...
+  * 15-5: page
+
+---
+base-commit: efbde24d4ad31c5bcf05e082a1fb1d932b1c35c3
+change-id: 20261228-e1000-rtl8201n-100mbit-905eef1f8864
+
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
