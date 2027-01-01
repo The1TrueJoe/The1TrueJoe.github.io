@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T06:32:17.343Z",
+  "generatedAt": "2027-01-01T06:33:51.523Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -8,7 +8,7 @@
   "carriedForward": 0,
   "excluded": 15,
   "superseded": 3,
-  "pruned": 1,
+  "pruned": 0,
   "maintained": 17,
   "projects": {
     "openhc": 20,
@@ -23,9 +23,9 @@
       "refs": [
         "master"
       ],
-      "head": "f69035c81d74357401522b7e4275fa6d7f482a85",
+      "head": "4282ca8931bb8199f569bb2bb46752b22b6b31f4",
       "describe": "v7.4",
-      "commits": 20
+      "commits": 22
     },
     {
       "name": "linux-next",
@@ -47,7 +47,7 @@
         "togreg",
         "fixes-togreg"
       ],
-      "head": "0531f18b3cf9074eba0455214951a50fda55ea2a",
+      "head": "a999f037d999464714494a93d3c784a0b8014c43",
       "describe": null,
       "commits": 20
     },
@@ -71,9 +71,9 @@
       "refs": [
         "main"
       ],
-      "head": "52ea7895c537e60cb3b6e15831ab729d3f9fac2e",
+      "head": "5bfc6aa65567b002c9671c48d4bf13b9e6497291",
       "describe": null,
-      "commits": 8
+      "commits": 22
     },
     {
       "name": "net",
@@ -82,9 +82,9 @@
       "refs": [
         "main"
       ],
-      "head": "a522a9955927556602df5ed2d8be68cd72531f16",
+      "head": "a3aa9c4fb37098bc972a552399045aedb911300c",
       "describe": null,
-      "commits": 10
+      "commits": 22
     },
     {
       "name": "iwl-next",
@@ -113,12 +113,55 @@
   "summary": {
     "total": 60,
     "released": 0,
-    "mainline": 24,
-    "queued": 13,
+    "mainline": 26,
+    "queued": 11,
     "posted": 23
   },
   "warnings": [],
   "patches": [
+    {
+      "subject": "e1000: always cancel the reset task in e1000_remove()",
+      "subsystem": "e1000",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-21T12:28:01-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "0046ebb6ff54a01cda7371e06b4c922dd8155982",
+          "commitDate": "2026-12-26T15:55:47-08:00"
+        },
+        {
+          "name": "linux-next",
+          "sha": "0046ebb6ff54a01cda7371e06b4c922dd8155982",
+          "commitDate": "2026-12-26T15:55:47-08:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "0046ebb6ff54a01cda7371e06b4c922dd8155982",
+          "commitDate": "2026-12-26T15:55:47-08:00"
+        },
+        {
+          "name": "net",
+          "sha": "0046ebb6ff54a01cda7371e06b4c922dd8155982",
+          "commitDate": "2026-12-26T15:55:47-08:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261221-e1000-remove-reset-task-v2-1-b1acf20cf888@telaak.dev/",
+      "series": {
+        "id": "e1000-remove-reset-task",
+        "version": 2,
+        "index": 1
+      },
+      "patch": "20261221-e1000-remove-reset-task-v2-1-b1acf20cf888_telaak.dev.patch",
+      "project": "openhc"
+    },
     {
       "subject": "net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused",
       "subsystem": "net: dsa: b53",
@@ -178,6 +221,49 @@
       "project": "openhc"
     },
     {
+      "subject": "dt-bindings: net: Move nvmem-cells into the bindings that use them",
+      "subsystem": "dt-bindings: net",
+      "author": {
+        "name": "Joseph Telaak",
+        "email": "joseph@telaak.dev"
+      },
+      "authorDate": "2026-12-08T22:47:17-05:00",
+      "status": "mainline",
+      "release": null,
+      "rc": null,
+      "predictedRelease": "v7.5",
+      "trees": [
+        {
+          "name": "mainline",
+          "sha": "ac2d0345734b32330c2dcfd32fbe791b2c4529cd",
+          "commitDate": "2026-12-22T11:53:18-08:00"
+        },
+        {
+          "name": "linux-next",
+          "sha": "ac2d0345734b32330c2dcfd32fbe791b2c4529cd",
+          "commitDate": "2026-12-22T11:53:18-08:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "ac2d0345734b32330c2dcfd32fbe791b2c4529cd",
+          "commitDate": "2026-12-22T11:53:18-08:00"
+        },
+        {
+          "name": "net",
+          "sha": "ac2d0345734b32330c2dcfd32fbe791b2c4529cd",
+          "commitDate": "2026-12-22T11:53:18-08:00"
+        }
+      ],
+      "lore": "https://lore.kernel.org/all/20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev/",
+      "series": {
+        "id": "ethernet-nvmem-cells",
+        "version": 1,
+        "index": 1
+      },
+      "patch": "20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343_telaak.dev.patch",
+      "project": "siflower"
+    },
+    {
       "subject": "ASoC: ti: omap-mcbsp: Implement set_tdm_slot",
       "subsystem": "ASoC: ti: omap-mcbsp",
       "author": {
@@ -207,6 +293,16 @@
         },
         {
           "name": "usb",
+          "sha": "81cc0254cecd76353037d4ec7ec394110119bfe1",
+          "commitDate": "2026-12-08T12:28:47Z"
+        },
+        {
+          "name": "net-next",
+          "sha": "81cc0254cecd76353037d4ec7ec394110119bfe1",
+          "commitDate": "2026-12-08T12:28:47Z"
+        },
+        {
+          "name": "net",
           "sha": "81cc0254cecd76353037d4ec7ec394110119bfe1",
           "commitDate": "2026-12-08T12:28:47Z"
         },
@@ -255,6 +351,16 @@
         },
         {
           "name": "usb",
+          "sha": "313b4535416a45fcb1ec9e45d6addfe251cfe873",
+          "commitDate": "2026-12-08T12:28:47Z"
+        },
+        {
+          "name": "net-next",
+          "sha": "313b4535416a45fcb1ec9e45d6addfe251cfe873",
+          "commitDate": "2026-12-08T12:28:47Z"
+        },
+        {
+          "name": "net",
           "sha": "313b4535416a45fcb1ec9e45d6addfe251cfe873",
           "commitDate": "2026-12-08T12:28:47Z"
         },
@@ -476,6 +582,16 @@
           "name": "usb",
           "sha": "8bbc156a5b456d7869d43120642c463c5fcd1e78",
           "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "net-next",
+          "sha": "8bbc156a5b456d7869d43120642c463c5fcd1e78",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "net",
+          "sha": "8bbc156a5b456d7869d43120642c463c5fcd1e78",
+          "commitDate": "2026-11-26T01:28:40Z"
         }
       ],
       "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-6-8feeb630f0b6@telaak.dev/",
@@ -517,6 +633,16 @@
         },
         {
           "name": "usb",
+          "sha": "591e18aa089688fcdced6dfd542f14a3fde52639",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "net-next",
+          "sha": "591e18aa089688fcdced6dfd542f14a3fde52639",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "net",
           "sha": "591e18aa089688fcdced6dfd542f14a3fde52639",
           "commitDate": "2026-11-26T01:28:40Z"
         }
@@ -562,6 +688,16 @@
           "name": "usb",
           "sha": "dc0d269763931713ced05bc945ee793049c5fa3b",
           "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "net-next",
+          "sha": "dc0d269763931713ced05bc945ee793049c5fa3b",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "net",
+          "sha": "dc0d269763931713ced05bc945ee793049c5fa3b",
+          "commitDate": "2026-11-26T01:28:40Z"
         }
       ],
       "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-4-8feeb630f0b6@telaak.dev/",
@@ -603,6 +739,16 @@
         },
         {
           "name": "usb",
+          "sha": "62bbc9c2abf2a0a0c3709786b0916581934acf44",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "net-next",
+          "sha": "62bbc9c2abf2a0a0c3709786b0916581934acf44",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "net",
           "sha": "62bbc9c2abf2a0a0c3709786b0916581934acf44",
           "commitDate": "2026-11-26T01:28:40Z"
         }
@@ -648,6 +794,16 @@
           "name": "usb",
           "sha": "991bddd8e37a2ac7822aa91d9df13056617b3c99",
           "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "net-next",
+          "sha": "991bddd8e37a2ac7822aa91d9df13056617b3c99",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "net",
+          "sha": "991bddd8e37a2ac7822aa91d9df13056617b3c99",
+          "commitDate": "2026-11-26T01:28:40Z"
         }
       ],
       "lore": "https://lore.kernel.org/all/20261125-iio-ad5246-v2-2-8feeb630f0b6@telaak.dev/",
@@ -689,6 +845,16 @@
         },
         {
           "name": "usb",
+          "sha": "23125c6ee58dc405f835bef15844aca93a25357d",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "net-next",
+          "sha": "23125c6ee58dc405f835bef15844aca93a25357d",
+          "commitDate": "2026-11-26T01:28:40Z"
+        },
+        {
+          "name": "net",
           "sha": "23125c6ee58dc405f835bef15844aca93a25357d",
           "commitDate": "2026-11-26T01:28:40Z"
         }
@@ -846,6 +1012,16 @@
         },
         {
           "name": "usb",
+          "sha": "70da92d0adcb2bbc6202e3f9365c5415e2f80653",
+          "commitDate": "2026-12-03T22:02:55+01:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "70da92d0adcb2bbc6202e3f9365c5415e2f80653",
+          "commitDate": "2026-12-03T22:02:55+01:00"
+        },
+        {
+          "name": "net",
           "sha": "70da92d0adcb2bbc6202e3f9365c5415e2f80653",
           "commitDate": "2026-12-03T22:02:55+01:00"
         }
@@ -1007,6 +1183,16 @@
           "name": "usb",
           "sha": "dddc85c161758963d7d9aced4882e3cd6f2e8c61",
           "commitDate": "2026-11-05T08:55:10+01:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "dddc85c161758963d7d9aced4882e3cd6f2e8c61",
+          "commitDate": "2026-11-05T08:55:10+01:00"
+        },
+        {
+          "name": "net",
+          "sha": "dddc85c161758963d7d9aced4882e3cd6f2e8c61",
+          "commitDate": "2026-11-05T08:55:10+01:00"
         }
       ],
       "lore": "https://lore.kernel.org/all/20261102-indep-dig-outs-v1-1-b468f76bdd2e@telaak.dev/",
@@ -1048,6 +1234,16 @@
         },
         {
           "name": "usb",
+          "sha": "6fa258721873ad476e3eaf2e829ce57519a28f80",
+          "commitDate": "2026-12-03T22:30:36+01:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "6fa258721873ad476e3eaf2e829ce57519a28f80",
+          "commitDate": "2026-12-03T22:30:36+01:00"
+        },
+        {
+          "name": "net",
           "sha": "6fa258721873ad476e3eaf2e829ce57519a28f80",
           "commitDate": "2026-12-03T22:30:36+01:00"
         }
@@ -1093,6 +1289,16 @@
           "name": "usb",
           "sha": "73946512200a7a1c92e7efcea9a67e22fd0d4760",
           "commitDate": "2026-12-03T22:30:33+01:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "73946512200a7a1c92e7efcea9a67e22fd0d4760",
+          "commitDate": "2026-12-03T22:30:33+01:00"
+        },
+        {
+          "name": "net",
+          "sha": "73946512200a7a1c92e7efcea9a67e22fd0d4760",
+          "commitDate": "2026-12-03T22:30:33+01:00"
         }
       ],
       "lore": "https://lore.kernel.org/all/20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74@telaak.dev/",
@@ -1103,72 +1309,6 @@
       },
       "patch": "20261027-ehci-ce5300-hostpc-v2-1-375e9d362d74_telaak.dev.patch",
       "project": "openhc"
-    },
-    {
-      "subject": "e1000: always cancel the reset task in e1000_remove()",
-      "subsystem": "e1000",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-21T12:28:01-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "0046ebb6ff54a01cda7371e06b4c922dd8155982",
-          "commitDate": "2026-12-26T15:55:47-08:00"
-        },
-        {
-          "name": "net",
-          "sha": "0046ebb6ff54a01cda7371e06b4c922dd8155982",
-          "commitDate": "2026-12-26T15:55:47-08:00"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261221-e1000-remove-reset-task-v2-1-b1acf20cf888@telaak.dev/",
-      "series": {
-        "id": "e1000-remove-reset-task",
-        "version": 2,
-        "index": 1
-      },
-      "patch": "20261221-e1000-remove-reset-task-v2-1-b1acf20cf888_telaak.dev.patch",
-      "project": "openhc"
-    },
-    {
-      "subject": "dt-bindings: net: Move nvmem-cells into the bindings that use them",
-      "subsystem": "dt-bindings: net",
-      "author": {
-        "name": "Joseph Telaak",
-        "email": "joseph@telaak.dev"
-      },
-      "authorDate": "2026-12-08T22:47:17-05:00",
-      "status": "queued",
-      "release": null,
-      "rc": null,
-      "predictedRelease": null,
-      "trees": [
-        {
-          "name": "linux-next",
-          "sha": "ac2d0345734b32330c2dcfd32fbe791b2c4529cd",
-          "commitDate": "2026-12-22T11:53:18-08:00"
-        },
-        {
-          "name": "net",
-          "sha": "ac2d0345734b32330c2dcfd32fbe791b2c4529cd",
-          "commitDate": "2026-12-22T11:53:18-08:00"
-        }
-      ],
-      "lore": "https://lore.kernel.org/all/20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev/",
-      "series": {
-        "id": "ethernet-nvmem-cells",
-        "version": 1,
-        "index": 1
-      },
-      "patch": "20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343_telaak.dev.patch",
-      "project": "siflower"
     },
     {
       "subject": "leds: rgb: ktd202x: Don't let a blinking LED retime another one",
@@ -2114,6 +2254,16 @@
           "name": "usb",
           "sha": "53150bee132cbca50725952bf6ef34d86e51f08a",
           "commitDate": "2026-12-03T22:02:59+01:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "53150bee132cbca50725952bf6ef34d86e51f08a",
+          "commitDate": "2026-12-03T22:02:59+01:00"
+        },
+        {
+          "name": "net",
+          "sha": "53150bee132cbca50725952bf6ef34d86e51f08a",
+          "commitDate": "2026-12-03T22:02:59+01:00"
         }
       ],
       "lore": "https://lore.kernel.org/all/20261120-sf19a2890-dwc2-v3-2-de377bd408a0@telaak.dev/",
@@ -2159,6 +2309,16 @@
         },
         {
           "name": "usb",
+          "sha": "727c57c88fcb3d82051f6f7f97637e0e3c3f8afe",
+          "commitDate": "2026-12-03T22:03:01+01:00"
+        },
+        {
+          "name": "net-next",
+          "sha": "727c57c88fcb3d82051f6f7f97637e0e3c3f8afe",
+          "commitDate": "2026-12-03T22:03:01+01:00"
+        },
+        {
+          "name": "net",
           "sha": "727c57c88fcb3d82051f6f7f97637e0e3c3f8afe",
           "commitDate": "2026-12-03T22:03:01+01:00"
         }
