@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T06:33:51.523Z",
+  "generatedAt": "2027-01-02T06:30:39.132Z",
   "authors": [
     "joseph@telaak.dev"
   ],
@@ -60,9 +60,9 @@
         "usb-next",
         "usb-linus"
       ],
-      "head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+      "head": "4282ca8931bb8199f569bb2bb46752b22b6b31f4",
       "describe": null,
-      "commits": 20
+      "commits": 22
     },
     {
       "name": "net-next",
@@ -139,6 +139,11 @@
         },
         {
           "name": "linux-next",
+          "sha": "0046ebb6ff54a01cda7371e06b4c922dd8155982",
+          "commitDate": "2026-12-26T15:55:47-08:00"
+        },
+        {
+          "name": "usb",
           "sha": "0046ebb6ff54a01cda7371e06b4c922dd8155982",
           "commitDate": "2026-12-26T15:55:47-08:00"
         },
@@ -240,6 +245,11 @@
         },
         {
           "name": "linux-next",
+          "sha": "ac2d0345734b32330c2dcfd32fbe791b2c4529cd",
+          "commitDate": "2026-12-22T11:53:18-08:00"
+        },
+        {
+          "name": "usb",
           "sha": "ac2d0345734b32330c2dcfd32fbe791b2c4529cd",
           "commitDate": "2026-12-22T11:53:18-08:00"
         },
